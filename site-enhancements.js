@@ -50,7 +50,7 @@ function addStyles(){
     .home-btn.active{background:linear-gradient(90deg,#b51635,#203fa7)!important;color:#fff!important}
     .myguys-btn{border-color:#35d07f66!important}.myguys-btn.active{background:#145c3d!important;color:#fff!important;border-color:#35d07f!important}
     .dnd-btn{border-color:#ff174466!important}.dnd-btn.active{background:#681b2a!important;color:#fff!important;border-color:#ff1744!important}
-    .tagged-controls{display:none;gap:7px;flex-wrap:wrap;margin:12px 0}.tagged-controls.open{display:flex}.tagged-controls button{border:1px solid var(--l);background:transparent;color:var(--m);border-radius:8px;padding:8px 12px;font-weight:900}.tagged-controls button.active{background:#183d63;color:#fff}.tagged-count{margin-left:auto;color:var(--m);align-self:center;font-weight:800}
+    .tagged-controls{display:none;gap:7px;flex-wrap:wrap;margin:12px 0}#taggedControls.tagged-controls.open{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px;width:100%;max-width:620px;padding:6px;background:#0b2436;border:1px solid #315266;border-radius:12px;box-sizing:border-box}.tagged-controls.open button{min-width:0;min-height:38px;padding:8px 4px;font-size:14px;border:0;border-radius:7px;background:transparent;color:#a8c3d4}.tagged-controls.open button.active{background:#17533f;color:#eafff5;box-shadow:inset 0 0 0 1px #55cda1}.tagged-controls.open .tagged-count{grid-column:1/-1;margin:2px 3px 0;text-align:right;font-size:12px}.tagged-controls button{border:1px solid var(--l);background:transparent;color:var(--m);border-radius:8px;padding:8px 12px;font-weight:900}.tagged-controls button.active{background:#183d63;color:#fff}.tagged-count{margin-left:auto;color:var(--m);align-self:center;font-weight:800}
     .tag-group td{background:transparent!important;color:var(--m)!important;font-weight:950!important;letter-spacing:.08em;padding:9px 14px!important;border-left:0!important}
     .team-abbr{display:inline-flex;align-items:center;gap:7px;font-weight:800;white-space:nowrap}.team-mini-logo{width:22px;height:22px;object-fit:contain;vertical-align:middle;flex:0 0 22px}.team-mini-logo.sm{width:18px;height:18px;flex-basis:18px}
     .tagged-player-copy{display:grid;gap:4px;min-width:0}
@@ -191,7 +191,7 @@ function ensureControls(){
   if(c)return c;
   c=document.createElement('div');
   c.id='taggedControls';c.className='tagged-controls';
-  c.innerHTML=`<button data-tagpos="ALL" class="active">All</button><button data-tagpos="FLEX">FLEX</button><button data-tagpos="QB">QB</button><button data-tagpos="RB">RB</button><button data-tagpos="WR">WR</button><button data-tagpos="TE">TE</button><span id="taggedCount" class="tagged-count"></span>`;
+  c.innerHTML=`<button data-tagpos="ALL" class="active">All</button><button data-tagpos="QB">QB</button><button data-tagpos="RB">RB</button><button data-tagpos="WR">WR</button><button data-tagpos="TE">TE</button><button data-tagpos="FLEX">FLEX</button><span id="taggedCount" class="tagged-count"></span>`;
   const anchor=document.getElementById('overallToggle');
   (anchor?.parentNode||document.querySelector('main'))?.insertBefore(c,anchor?anchor.nextSibling:null);
   c.querySelectorAll('[data-tagpos]').forEach(b=>b.onclick=()=>{

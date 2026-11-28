@@ -4,6 +4,7 @@
 import importlib.util
 import json
 import unittest
+from tempfile import TemporaryDirectory
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
@@ -114,6 +115,28 @@ class TestWeather(unittest.TestCase):
         self.assertEqual(result[1]["away"]["abbr"], "JAX")
         self.assertEqual(result[1]["forecast"]["windMph"], 17)
         self.assertIsNone(result[2]["forecast"])
+
+    def test_history_retains_forecast_when_game_leaves_current_slate(self):
+        fixture = {"id": "old", "week": 1, "kickoffUtc": "2026-09-13T17:00:00Z",
+                   "away": {"abbr": "NYJ"}, "home": {"abbr": "TEN"}, "forecast": {"tempF": 70}}
+        old = {"season": 2026, "generatedAt": "saved", "games": [fixture]}
+        new = {"season": 2026, "generatedAt": "new", "games": []}
+        with TemporaryDirectory() as folder, patch.object(weather, "OUTPUT", Path(folder) / "nfl.json"):
+            weather.save_history(old, new)
+            rows = json.loads((Path(folder) / "history.json").read_text())["games"]
+        self.assertEqual(rows[0]["forecast"]["tempF"], 70)
+        self.assertEqual(rows[0]["savedForecastAt"], "saved")
+
+    def test_history_deduplicates_aliases_and_preserves_missing_forecast(self):
+        fixture = {"id": "old", "week": 1, "kickoffUtc": "2026-09-13T17:00:00Z",
+                   "away": {"abbr": "WSH"}, "home": {"abbr": "TEN"}, "forecast": {"tempF": 70}}
+        replacement = {**fixture, "id": "new", "away": {"abbr": "WAS"}, "forecast": None}
+        with TemporaryDirectory() as folder, patch.object(weather, "OUTPUT", Path(folder) / "nfl.json"):
+            weather.save_history({"season": 2026, "games": [fixture]}, {"season": 2026, "games": [replacement]})
+            rows = json.loads((Path(folder) / "history.json").read_text())["games"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["id"], "new")
+        self.assertEqual(rows[0]["forecast"]["tempF"], 70)
 
     def test_published_snapshot(self):
         content = json.loads((ROOT / "weather" / "data" / "nfl.json").read_text(encoding="utf-8"))

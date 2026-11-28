@@ -26,6 +26,20 @@
   const safeLogo=url=>/^https:\/\/a\.espncdn\.com\/i\/teamlogos\/nfl\//.test(url||'')?url:'';
   const logo=team=>safeLogo(team.logo)?'<img class="wx-team-logo" src="'+escape(safeLogo(team.logo))+'" alt="" loading="lazy">':'';
   let snapshot=null,loading=false,visible=false,error='',lastFetchedAt=0,refreshTimer=null;
+  let selectedWeek='current',archive=null,archivePromise=null;
+  const fixtureTeam=t=>({WSH:'WAS',JAC:'JAX',GNB:'GB',KAN:'KC',LVR:'LV',NWE:'NE',NOR:'NO',SFO:'SF',TAM:'TB'}[t]||t);
+  const fixtureKey=g=>g.kickoffUtc.slice(0,10)+'|'+fixtureTeam(g.away.abbr)+'|'+fixtureTeam(g.home.abbr);
+  async function selectWeek(value){
+    selectedWeek=value;
+    if(value!=='current'&&!archive){
+      section.querySelector('#wxGames').innerHTML='<p class="wx-empty">Loading previous weeks…</p>';
+      try{
+        if(!archivePromise)archivePromise=fetch('weather/data/history.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('archive');return r.json()});
+        archive=await archivePromise;
+      }catch(e){archivePromise=null;section.querySelector('#wxGames').innerHTML='<p class="wx-empty">Previous weeks could not load. Select a week to try again.</p>';return;}
+    }
+    renderList();
+  }
 
   // Independent fantasy-football guidance. These thresholds are OUR heuristic,
   // not a forecast or a betting recommendation from MySportsWeather/Kevin Roth.
@@ -186,13 +200,15 @@
 
   function gameCard(game){
     const f=game.forecast,r=risk(game),isPending=!f&&!game.indoor;
+    const historical=Date.parse(game.kickoffUtc)+4*60*60*1000<Date.now();
     // Keep unavailable forecasts explicit; never invent temperature or wind.
     if(isPending)return '<article class="wx-game wx-pending-game" data-weather-game="'+escape(game.id)+'" aria-label="'+escape(game.away.name+' at '+game.home.name+', forecast pending')+'">'+
       '<div class="wx-pending-fixture"><div class="wx-pending-matchup">'+logo(game.away)+'<strong>'+escape(game.away.abbr)+'</strong><span class="wx-pending-at">at</span>'+logo(game.home)+'<strong>'+escape(game.home.abbr)+'</strong></div>'+
       '<div class="wx-pending-context"><strong>'+escape(formatKickoffTime(game.kickoffUtc))+'</strong><small>'+escape(game.venue||'Venue TBA')+'</small></div></div>'+
-      '<span class="wx-impact wx-impact-pending">Forecast pending</span></article>';
+      '<span class="wx-impact wx-impact-pending">'+(historical?'Weather unavailable':'Forecast pending')+'</span></article>';
     const fixture='<div class="wx-matchup"><div class="wx-team">'+logo(game.away)+'<span><b>'+escape(game.away.abbr)+'</b><small>'+escape(game.away.name)+'</small></span></div><span class="wx-versus">AT</span><div class="wx-team">'+logo(game.home)+'<span><b>'+escape(game.home.abbr)+'</b><small>'+escape(game.home.name)+'</small></span></div></div>';
-    const venue='<div class="wx-venue">'+escape(game.venue||'Venue TBA')+(game.city?' · '+escape(game.city):'')+'</div>';
+    const venue='<div class="wx-venue">'+escape(game.venue||'Venue TBA')+(game.city?' · '+escape(game.city):'')+'</div>'+
+      (historical&&f?'<div class="wx-saved-note">Saved pregame forecast</div>':'');
     const header='<div class="wx-game-top"><strong class="wx-game-time">'+escape(formatKickoffTime(game.kickoffUtc))+'</strong><div class="wx-game-conditions">'+gameSkyIcon(game)+'<span class="wx-impact wx-impact-'+r.level+'">'+escape(r.label)+'</span></div></div>';
     // All fixed-roof venues, including the Saints at Caesars Superdome, use
     // the identical compact indoor layout regardless of stray forecast fields.
@@ -247,6 +263,17 @@
 
   function renderList(){
     if(!snapshot)return;
+    const select=section.querySelector('#wxWeek');
+    const latest=Math.max(1,...snapshot.games.map(g=>Number(g.week)||1));
+    select.innerHTML='<option value="current">Current games</option>'+Array.from({length:latest},(_,i)=>latest-i).map(w=>'<option value="'+w+'">Week '+w+'</option>').join('');
+    select.value=selectedWeek;
+    if(selectedWeek!=='current'){
+      const games=new Map((archive?.games||[]).map(g=>[fixtureKey(g),g]));
+      for(const g of snapshot.games)games.set(fixtureKey(g),g);
+      const chosen=[...games.values()].filter(g=>Number(g.week)===Number(selectedWeek));
+      section.querySelector('#wxGames').innerHTML=chosen.length?groupedGames(chosen):'<p class="wx-empty">No saved games for this week.</p>';
+      return;
+    }
     const all=snapshot.games||[];
     // A game can last longer than three hours; retain it in the active slate
     // until four hours after scheduled kickoff. Past games remain one tap away.
@@ -262,8 +289,10 @@
 
   function renderShell(){
     section.innerHTML='<div class="wx-container wx-games-only">'+
+      '<div class="wx-week-picker"><label for="wxWeek">Week</label><select id="wxWeek" aria-label="Weather week"><option value="current">Current games</option></select></div>'+
       '<div class="wx-games" id="wxGames"></div>'+
-      '<footer class="wx-footer"><p>Forecasts: <a href="https://mysportsweather.com/nfl" target="_blank" rel="noopener noreferrer">MySportsWeather by Kevin Roth</a>. Fantasy impact labels are our own estimates; conditions can change before kickoff.</p></footer></div>';
+      '<footer class="wx-footer"><p>Forecasts: <a href="https://mysportsweather.com/nfl" target="_blank" rel="noopener noreferrer">MySportsWeather by Kevin Roth</a>. Previous weeks show saved pregame forecasts when available; historical schedules use ESPN. Fantasy impact labels are our own estimates.</p></footer></div>';
+    section.querySelector('#wxWeek').onchange=e=>void selectWeek(e.target.value);
   }
 
   async function load(force=false){

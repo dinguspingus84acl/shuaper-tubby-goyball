@@ -565,6 +565,22 @@ body #modal .profile:has(#unifiedPlayerProfilePanel:not([hidden])) > #playerStic
 body #modal .profile:has(#unifiedPlayerProfilePanel:not([hidden])) > :is(#unifiedProfileTabs,#rankingPlayerNav,#playerDepthAction,#stReturnToAnalytics){
   position:static!important;top:auto!important;bottom:auto!important;z-index:auto!important;
 }
+/* Overview controls scroll away; arrows have their own top row above the hero. */
+body #modal .profile:has(#unifiedOverviewPanel:not([hidden])) > :is(#unifiedProfileTabs,#playerDepthAction,#stReturnToAnalytics){
+  position:static!important;top:auto!important;bottom:auto!important;z-index:auto!important;
+}
+body.shua-clean #modal:has(#featuredPlayerCard.broadcast-card) .profile.featured-player-profile #rankingPlayerNav:not([hidden]){
+  position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;
+  width:calc(100% - 16px)!important;height:36px!important;display:flex!important;justify-content:space-between!important;gap:6px!important;
+  margin:4px 8px!important;padding:2px 44px 2px 0!important;box-sizing:border-box;z-index:50!important;pointer-events:none;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+body.shua-clean #modal:has(#featuredPlayerCard.broadcast-card) .profile.featured-player-profile #rankingPlayerNav button:not([hidden]){
+  width:32px!important;min-width:32px!important;height:30px!important;min-height:30px!important;
+  display:grid!important;place-items:center!important;padding:0!important;pointer-events:auto;
+}
+body.shua-clean #modal:has(#featuredPlayerCard.broadcast-card) .profile.featured-player-profile #rankingPlayerNav .ranking-nav-copy{display:none!important}
+body.shua-clean #modal:has(#featuredPlayerCard.broadcast-card) .profile.featured-player-profile #rankingPlayerNav button[data-player-step="next"]{margin-left:auto!important}
 /* One vertical scroll surface, with room beyond the final row on every tab. */
 body #modal .profile.featured-player-profile{
   box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;
@@ -689,7 +705,9 @@ function ensurePlayerNav(){
     nav=document.createElement('div');nav.id='rankingPlayerNav';
     nav.innerHTML='<button type="button" data-player-step="prev"></button><button type="button" data-player-step="next"></button>';
   }
-  if(nav.parentNode!==box||nav.nextSibling!==tabs)box.insertBefore(nav,tabs);
+  const hero=document.getElementById('featuredPlayerCard');
+  const anchor=hero||tabs;
+  if(nav.parentNode!==box||nav.nextSibling!==anchor)box.insertBefore(nav,anchor);
   return nav;
 }
 function paintPlayerNav(id){

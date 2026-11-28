@@ -292,9 +292,32 @@ def build_snapshot(now: datetime | None = None) -> dict:
     }
 
 
+def save_history(*snapshots: dict | None) -> None:
+    path = OUTPUT.with_name("history.json")
+    previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    season = next((s["season"] for s in reversed(snapshots) if s), None)
+    rows = previous.get("games", []) if previous.get("season") == season else []
+    def key(game):
+        return (game["kickoffUtc"][:10], normalize(game["away"]["abbr"]), normalize(game["home"]["abbr"]))
+    games = {key(g): g for g in rows}
+    for snapshot in snapshots:
+        if not snapshot or snapshot.get("season") != season:
+            continue
+        for game in snapshot.get("games", []):
+            old = games.get(key(game), {})
+            games[key(game)] = {**old, **game, "forecast": game.get("forecast") or old.get("forecast"),
+                               "savedForecastAt": snapshot.get("generatedAt") if game.get("forecast") else old.get("savedForecastAt")}
+    result = {"season": season, "scheduleSource": "ESPN NFL scoreboards / MySportsWeather",
+              "weatherSource": "Saved MySportsWeather snapshots", "games": sorted(games.values(), key=lambda g: g["kickoffUtc"])}
+    if result != previous:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(result, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     snapshot = build_snapshot()
     previous = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else None
+    save_history(previous, snapshot)
     # Skip no-op commits: the generatedAt field is informational, not a data change.
     if previous and {k: v for k, v in previous.items() if k != "generatedAt"} == {k: v for k, v in snapshot.items() if k != "generatedAt"}:
         print(f"Weather unchanged: {len(snapshot['games'])} upcoming games")

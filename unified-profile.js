@@ -1361,8 +1361,8 @@ function ensureUi(){
   tabs.className='unified-profile-tabs';
   tabs.innerHTML=[
     ['overview','Overview'],
-    ['history','History'],
-    ['stats','Stats'],
+    ['history','Game Log'],
+    ['stats','History'],
     ['performance','Analytics']
   ].map(([k,l])=>'<button type="button" class="unified-profile-tab" data-profile-tab="'+k+'">'+l+'</button>').join('');
 

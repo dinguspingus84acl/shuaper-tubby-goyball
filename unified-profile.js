@@ -553,7 +553,7 @@ body #modal .profile:has(#unifiedPlayerProfilePanel:not([hidden])) > :is(#unifie
 /* One vertical scroll surface, with room beyond the final row on every tab. */
 body #modal .profile.featured-player-profile{
   box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;
-  padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important;
+  padding-bottom:16px!important;
   scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px));
   -webkit-overflow-scrolling:touch;
 }
@@ -561,6 +561,14 @@ body #modal .profile.featured-player-profile #unifiedProfilePanels,
 body #modal .profile.featured-player-profile #unifiedProfilePanels > .unified-profile-panel{
   height:auto!important;max-height:none!important;min-height:0!important;
   overflow:visible!important;flex-shrink:0!important;
+}
+/* A real trailing block survives the phone sheet's padding:0 override and
+   lets the final row clear the fixed bottom navigation on iOS. */
+body #modal .profile.featured-player-profile #unifiedProfilePanels::after{
+  content:''!important;display:block!important;
+  height:calc(112px + env(safe-area-inset-bottom,0px))!important;
+  min-height:calc(112px + env(safe-area-inset-bottom,0px))!important;
+  width:1px;flex-shrink:0!important;pointer-events:none;
 }
 body.phone-mode #modal.modal.open{
   height:100dvh!important;min-height:0!important;max-height:100dvh!important;

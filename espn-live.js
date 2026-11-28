@@ -1310,12 +1310,25 @@ function canonicalGameLogTeam(opp){
 }
 function gameLogDifficulty(year,position){
   const season=Number(year),pos=String(position||'').toUpperCase();
-  // No ESPN historical OPRK feed is currently archived: do not relabel local
-  // estimates as ESPN grades for older seasons.
-  if(season!==SEASON||!['QB','RB','WR','TE'].includes(pos))return Promise.resolve(null);
+  if(!['QB','RB','WR','TE'].includes(pos))return Promise.resolve(null);
   const key=season+'|'+pos;
   if(gameLogDifficultyCache.has(key))return gameLogDifficultyCache.get(key);
   const promise=(async()=>{
+    if(season!==SEASON){
+      const board=await fetchHistoricalSeason(season),totals=new Map();
+      for(const player of board){
+        for(const game of Array.isArray(player.games)?player.games:[]){
+          const team=canonicalGameLogTeam(cleanGameLogOpponent(game.opponent));
+          if(!TEAM_SLUGS[team]||!game.hasStats)continue;
+          if(!totals.has(team))totals.set(team,{points:0,weeks:new Set()});
+          const total=totals.get(team);total.weeks.add(Number(game.week));
+          if(player.position===pos&&Number.isFinite(Number(game.totalPoints)))total.points+=Number(game.totalPoints);
+        }
+      }
+      const allowed=[...totals].map(([team,x])=>({team,allowed:x.points/x.weeks.size}));
+      const grades=Object.fromEntries(allowed.map(x=>[x.team,{...x,rank:1+allowed.filter(y=>y.allowed>x.allowed+1e-8).length}]));
+      return {grades,source:'historical',season};
+    }
     if(!window.ShuaStudio?.Data?.espnMatchups)await window.ShuaStudioLoader?.load?.();
     const data=window.ShuaStudio?.Data;
     if(!data?.espnMatchups||!data?.espnDefense)return null;
@@ -1327,7 +1340,6 @@ function gameLogDifficulty(year,position){
   return promise;
 }
 function colorGameLogMatchups(panel,year,position){
-  if(panel?.closest('#unifiedHistoryPanel'))return;
   const items=panel?.querySelectorAll?.('.espn-game-log-opponent[data-gl-opponent]');
   if(!items?.length)return;
   const token=Number(year)+'|'+String(position||'').toUpperCase();
@@ -1340,7 +1352,8 @@ function colorGameLogMatchups(panel,year,position){
       const rank=Number(data.grades?.[team]?.rank);
       if(!Number.isFinite(rank)||rank<=0)continue;
       item.classList.add(rank<=10?'gl-sos-easy':rank<=20?'gl-sos-neutral':'gl-sos-tough');
-      item.title='ESPN '+position+' opponent rank '+data.grades[team].espnRank+' of 32 (32 easiest; 1 hardest), ESPN full-PPR matchup snapshot, period '+data.through;
+      item.title=data.source==='historical'?year+' '+position+' matchup ease rank '+rank+' of '+Object.keys(data.grades).length+' (1 easiest), season full-PPR points allowed per game from the historical archive':
+        'ESPN '+position+' opponent rank '+data.grades[team].espnRank+' of 32 (32 easiest; 1 hardest), ESPN full-PPR matchup snapshot, period '+data.through;
     }
   });
 }

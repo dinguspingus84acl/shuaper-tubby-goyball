@@ -531,6 +531,16 @@ body #modal .profile #unifiedHistoryPanel .espn-game-log-table thead th{
   background:#193749!important;
   box-shadow:0 2px 0 #52768a!important;
 }
+/* Analytics scrolls all controls with its content; only the player stays pinned. */
+body #modal .profile:has(#unifiedPerformancePanel:not([hidden])) > #featuredPlayerCard{
+  position:sticky!important;top:0!important;z-index:45!important;
+  isolation:isolate;box-shadow:0 5px 14px #0007;
+}
+body #modal .profile:has(#unifiedPerformancePanel:not([hidden])) > #playerStickyIdentity{display:none!important}
+body #modal .profile:has(#unifiedPerformancePanel:not([hidden])) > :is(#unifiedProfileTabs,#rankingPlayerNav,#playerDepthAction,#stReturnToAnalytics),
+body #modal .profile #unifiedPerformancePanel :is(header,thead,th,.st-navigation,.st-panel-head){
+  position:static!important;top:auto!important;bottom:auto!important;z-index:auto!important;
+}
 `;
 document.head.appendChild(style);
 
@@ -1278,7 +1288,6 @@ function ensureUi(){
   tabs.className='unified-profile-tabs';
   tabs.innerHTML=[
     ['overview','Overview'],
-    ['gamelog','Game Log'],
     ['history','History'],
     ['stats','Stats'],
     ['performance','Analytics']
@@ -1311,7 +1320,7 @@ function ensureUi(){
 }
 function activateTab(key){
   if(key==='notes')key='overview';
-  if(key==='snaps')key='gamelog'; // Migrate previously saved Snap Rates tab choices.
+  if(key==='snaps'||key==='gamelog')key='history'; // Weekly logs now live inside History.
   if(!['overview','gamelog','history','stats','performance'].includes(key))key='overview';
   preferredProfileTab=key;
   try{sessionStorage.setItem('shuaProfileTab',key)}catch(e){}
@@ -1322,7 +1331,7 @@ function activateTab(key){
   if(!name)return;
   if(key==='performance'&&['K','D/ST'].includes(document.getElementById('modal')?.dataset.unifiedPosition)){
     const panel=document.getElementById('unifiedPerformancePanel');
-    if(panel)panel.innerHTML='<div class="unified-profile-loading">'+(document.getElementById('modal')?.dataset.unifiedPosition==='K'?'Kicker':'Defense')+' analytics are not available in the QB/RB/WR/TE model. Use Game Log for weekly fantasy points.</div>';
+    if(panel)panel.innerHTML='<div class="unified-profile-loading">'+(document.getElementById('modal')?.dataset.unifiedPosition==='K'?'Kicker':'Defense')+' analytics are not available in the QB/RB/WR/TE model. Use History for weekly fantasy points.</div>';
     return;
   }
   if(key==='gamelog')loadGameLog(name);

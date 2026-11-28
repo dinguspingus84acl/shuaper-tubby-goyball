@@ -41,7 +41,7 @@ style.textContent=`
 .ps-team img{width:17px;height:17px;object-fit:contain}
 .ps-table .ps-group-start{padding-left:9px!important;width:73px;min-width:73px}
 #modal .profile:has(#unifiedPlayerStatsPanel:not([hidden])){touch-action:pan-x pan-y!important}
-#modal .profile #unifiedProfileTabs:has([data-profile-tab="stats"]){grid-template-columns:repeat(7,minmax(0,1fr))!important}
+#modal .profile #unifiedProfileTabs:has([data-profile-tab="stats"]){grid-template-columns:repeat(6,minmax(0,1fr))!important}
 @media(max-width:760px){
  #modal .profile #unifiedProfileTabs:has([data-profile-tab="stats"]){grid-template-columns:repeat(4,minmax(0,1fr))!important;overflow:visible!important}
  #modal .profile #unifiedProfileTabs:has([data-profile-tab="stats"]) .unified-profile-tab{font-size:.62rem!important;padding:7px 2px!important;white-space:nowrap}

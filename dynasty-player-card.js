@@ -61,6 +61,7 @@ style.textContent=`
 .dpc-profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .dpc-list{display:grid;gap:0}
 .dpc-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #ffffff0d;font-size:.64rem}
+.dpc-profile-value{display:flex;align-items:center;justify-content:flex-end;gap:7px}.dpc-profile-logo{width:26px;height:26px;object-fit:contain;flex:0 0 26px}
 .dpc-row:first-child{border-top:0}.dpc-row span{color:#8297aa}.dpc-row b{text-align:right}
 .dpc-adp-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .dpc-empty{padding:18px;text-align:center;color:#7f93aa;font-size:.65rem}
@@ -246,8 +247,15 @@ function tradeBars(rows){
     return '<div class="dpc-bar-col"><b>'+Math.round(x.count)+'</b><div class="dpc-bar" style="height:'+h+'px"></div><small>'+label+'</small></div>';
   }).join('')+'</div>';
 }
-function profileRows(obj,formatter=v=>v){
-  return Object.entries(obj).filter(([,v])=>v!==null&&v!==undefined&&v!=='').map(([k,v])=>'<div class="dpc-row"><span>'+esc(k)+'</span><b>'+esc(formatter(v))+'</b></div>').join('');
+// ESPN college team IDs, matched to the schools in the cached player profiles.
+const COLLEGE_LOGO_IDS={"alabama":"333","arizona":"12","arizonastate":"9","arkansas":"8","auburn":"2","byu":"252","baylor":"239","boisestate":"68","bostoncollege":"103","bowlinggreen":"189","california":"25","centralflorida":"2116","centralmichigan":"2117","cincinnati":"2132","clemson":"228","coastalcarolina":"324","colorado":"38","coloradostate":"36","connecticut":"41","dayton":"2168","duke":"150","eastcarolina":"151","eastcentralokla":"2191","eastillinois":"2197","eastwashington":"331","florida":"57","floridaatlantic":"2226","floridainternational":"2229","floridastate":"52","fordham":"2230","fresnostate":"278","georgia":"61","georgiastate":"2247","georgiatech":"59","holycross":"107","houston":"248","illinois":"356","indiana":"84","iowa":"2294","iowastate":"66","kansas":"2305","kansasstate":"2306","kentucky":"96","kutztown":"2315","lsu":"99","liberty":"2335","louisiana":"309","louisville":"97","marshall":"276","maryland":"120","memphis":"235","miami":"2390","miamifl":"2390","michigan":"130","michiganstate":"127","minnesota":"135","minnesotastate":"2364","mississippi":"145","mississippistate":"344","missouri":"142","navy":"2426","nebraska":"158","nevada":"2440","newhampshire":"160","northcarolina":"153","northdakotastate":"2449","northtexas":"249","notredame":"87","ohiostate":"194","oklahoma":"201","oklahomastate":"197","oregon":"2483","oregonstate":"204","pennstate":"213","pennsylvania":"219","pittsburgh":"221","princeton":"163","purdue":"2509","rice":"242","rutgers":"164","smu":"2567","sacredheart":"2529","sandiegostate":"21","shepherd":"2974","southalabama":"6","southcarolina":"2579","southdakotastate":"2571","southflorida":"58","southeastmissouristate":"2546","stanford":"24","syracuse":"183","tcu":"2628","tennessee":"2633","texas":"251","texasam":"245","texastech":"2641","texaselpaso":"2638","texassanantonio":"2636","toledo":"2649","tulane":"2655","ucf":"2116","ucla":"26","usc":"30","usf":"58","utah":"254","utahstate":"328","vanderbilt":"238","virginia":"258","virginiatech":"259","wakeforest":"154","washington":"264","washingtonstate":"265","weberstate":"2692","westalabama":"2695","westvirginia":"277","westernkentucky":"98","westernmichigan":"2711","westernstate":"2714","wisconsin":"275","wyoming":"2751","northcarolinastate":"152","sanjosestate":"23","troy":"2653"};
+function collegeLogoUrl(name){
+  const key=norm(String(name||'').replace(/ St\./g,' State').replace(/ Col\./g,' College'));
+  const id=COLLEGE_LOGO_IDS[key];
+  return id?'https://a.espncdn.com/i/teamlogos/ncaa/500/'+id+'.png':'';
+}
+function profileRows(obj,formatter=v=>v,logos={}){
+  return Object.entries(obj).filter(([,v])=>v!==null&&v!==undefined&&v!=='').map(([k,v])=>'<div class="dpc-row"><span>'+esc(k)+'</span><b class="dpc-profile-value">'+(logos[k]?'<img class="dpc-profile-logo" src="'+esc(logos[k])+'" alt="'+esc(v)+' logo" loading="lazy">':'')+esc(formatter(v))+'</b></div>').join('');
 }
 function combineMap(profile){
   const list=profile?.profile_json?.profile?.combine_metrics||[];
@@ -331,15 +339,14 @@ function renderPlayerProfile(panel,p){
     'Fully Guaranteed':contract.guaranteed_fully,
     'Total Guaranteed':contract.guaranteed_free
   };
-  const rost=detail.rostership||{};
-  const rosterRows={'Sleeper Rostership':rost.sleeper,'ESPN Rostership':rost.espn,'Yahoo Rostership':rost.yahoo};
+  const logos={Team:window.ShuaEspnLive?.getTeamLogoUrl?.(p?.team)||'',College:collegeLogoUrl(base.College)};
   panel.innerHTML=
     '<div class="dpc-profile-grid">'+
-      '<div class="dpc-card"><div class="dpc-title"><strong>Player Profile</strong></div><div class="dpc-list">'+(profileRows(basics)||'<div class="dpc-empty">Basic profile unavailable.</div>')+'</div></div>'+
-      '<div class="dpc-card"><div class="dpc-title"><strong>Athletic / Draft Profile</strong></div><div class="dpc-list">'+(profileRows(athletic)||'<div class="dpc-empty">Athletic profile unavailable.</div>')+'</div></div>'+
+      '<div class="dpc-card"><div class="dpc-title"><strong>Player Profile</strong></div><div class="dpc-list">'+(profileRows(basics,v=>v,logos)||'<div class="dpc-empty">Basic profile unavailable.</div>')+'</div></div>'+
+      '<div class="dpc-card"><div class="dpc-title"><strong>Athletic / Draft Profile</strong></div><div class="dpc-list">'+(profileRows(athletic,v=>v,logos)||'<div class="dpc-empty">Athletic profile unavailable.</div>')+'</div></div>'+
       '<div class="dpc-card"><div class="dpc-title"><strong>Contract</strong></div><div class="dpc-list">'+(profileRows(contractRows)||'<div class="dpc-empty">Contract data unavailable.</div>')+'</div></div>'+
-      '<div class="dpc-card"><div class="dpc-title"><strong>Rostership</strong></div><div class="dpc-list">'+(profileRows(rosterRows)||'<div class="dpc-empty">Rostership data unavailable.</div>')+'</div></div>'+
     '</div>';
+  panel.querySelectorAll('.dpc-profile-logo').forEach(img=>{img.onerror=()=>{img.hidden=true};});
 }
 function renderDynasty(){
   const panel=document.getElementById('unifiedDynastyPanel');if(!panel)return;

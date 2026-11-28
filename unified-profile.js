@@ -696,40 +696,8 @@ function activeSequenceIndex(id){
   }
   return {seq,index:seq.findIndex(x=>String(x.id)===String(id))};
 }
-function ensurePlayerNav(){
-  const box=document.querySelector('#modal .profile');
-  const tabs=document.getElementById('unifiedProfileTabs');
-  if(!box||!tabs)return null;
-  let nav=document.getElementById('rankingPlayerNav');
-  if(!nav){
-    nav=document.createElement('div');nav.id='rankingPlayerNav';
-    nav.innerHTML='<button type="button" data-player-step="prev"></button><button type="button" data-player-step="next"></button>';
-  }
-  const hero=document.getElementById('featuredPlayerCard');
-  const anchor=hero||tabs;
-  if(nav.parentNode!==box||nav.nextSibling!==anchor)box.insertBefore(nav,anchor);
-  return nav;
-}
-function paintPlayerNav(id){
-  const nav=ensurePlayerNav();if(!nav)return;
-  if(historicalSeed()){nav.hidden=true;return}
-  const {seq,index}=activeSequenceIndex(id);
-  if(index<0||!seq.length){nav.hidden=true;return}
-  nav.hidden=false;
-  const prev=seq[index-1]||null,next=seq[index+1]||null;
-  const paint=(btn,item,dir)=>{
-    btn.disabled=!item;btn.hidden=!item;btn.dataset.targetId=item?.id||'';
-    if(!item){btn.replaceChildren();return;}
-    btn.innerHTML='<span class="ranking-nav-arrow" aria-hidden="true">'+(dir==='prev'?'←':'→')+'</span><span class="ranking-nav-copy"><span class="ranking-nav-rank"></span><span class="ranking-nav-name"></span></span>';
-    btn.querySelector('.ranking-nav-rank').textContent=String(item.rank).replace(/^#(?=\d)/,'');
-    btn.querySelector('.ranking-nav-name').textContent=item.name;
-    btn.setAttribute('aria-label',(dir==='prev'?'Previous':'Next')+' player: '+item.name);
-  };
-  paint(nav.querySelector('[data-player-step="prev"]'),prev,'prev');
-  paint(nav.querySelector('[data-player-step="next"]'),next,'next');
-  nav.querySelectorAll('button[data-target-id]').forEach(btn=>btn.onclick=()=>{
-    const target=btn.dataset.targetId;if(target)openAdjacentPlayer(target,btn.dataset.playerStep==='next'?'next':'prev',false);
-  });
+function paintPlayerNav(){
+  document.getElementById('rankingPlayerNav')?.remove();
 }
 function markSelectedRankingRow(id){
   document.querySelectorAll('#rows tr.selected-player-row').forEach(tr=>tr.classList.remove('selected-player-row'));

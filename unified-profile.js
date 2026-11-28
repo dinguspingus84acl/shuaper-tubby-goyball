@@ -541,6 +541,33 @@ body #modal .profile:has(#unifiedPerformancePanel:not([hidden])) > :is(#unifiedP
 body #modal .profile #unifiedPerformancePanel :is(header,thead,th,.st-navigation,.st-panel-head){
   position:static!important;top:auto!important;bottom:auto!important;z-index:auto!important;
 }
+/* Profile keeps the compact player header above scrolling tab controls. */
+body #modal .profile:has(#unifiedPlayerProfilePanel:not([hidden])) > #featuredPlayerCard{
+  position:sticky!important;top:0!important;z-index:45!important;
+  isolation:isolate;box-shadow:0 5px 14px #0007;
+}
+body #modal .profile:has(#unifiedPlayerProfilePanel:not([hidden])) > #playerStickyIdentity{display:none!important}
+body #modal .profile:has(#unifiedPlayerProfilePanel:not([hidden])) > :is(#unifiedProfileTabs,#rankingPlayerNav,#playerDepthAction,#stReturnToAnalytics){
+  position:static!important;top:auto!important;bottom:auto!important;z-index:auto!important;
+}
+/* One vertical scroll surface, with room beyond the final row on every tab. */
+body #modal .profile.featured-player-profile{
+  box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;
+  padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important;
+  scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px));
+  -webkit-overflow-scrolling:touch;
+}
+body #modal .profile.featured-player-profile #unifiedProfilePanels,
+body #modal .profile.featured-player-profile #unifiedProfilePanels > .unified-profile-panel{
+  height:auto!important;max-height:none!important;min-height:0!important;
+  overflow:visible!important;flex-shrink:0!important;
+}
+body.phone-mode #modal.modal.open{
+  height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+}
+body.phone-mode #modal .profile.featured-player-profile{
+  height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+}
 `;
 document.head.appendChild(style);
 

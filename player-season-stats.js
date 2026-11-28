@@ -15,8 +15,7 @@ const rushing=[col('ATT','rushAtt'),col('YD','rushYds'),calc('YPC','rushYpc',r=>
 const receiving=[col('TAR','targets'),col('REC','receptions'),col('YD','recYds'),calc('YPT','recYpt',r=>ratio(r.recYds,r.targets),2),calc('YPC','recYpc',r=>ratio(r.recYds,r.receptions),2),col('TD','recTD'),calc('CATCH%','catchPct',r=>ratio(r.receptions,r.targets,100),1)];
 const fantasy=[calc('GM','gp',gp,0),col('FPTS','points',1),calc('PPG','ppg',r=>num(r.ppg??r.average)??ratio(r.points,gp(r)))];
 const ranks=[col('PPR','rank',0,true),col('PPG','ppgRank',0,true)];
-const misc=[col('FL','fumblesLost',0,true)];
-const allCols=[...fantasy,...ranks,...passing,...rushing,...receiving,...misc];
+const allCols=[...fantasy,...ranks,...passing,...rushing,...receiving];
 const style=document.createElement('style');
 style.id='playerSeasonStatsStyles';
 style.textContent=`
@@ -41,11 +40,6 @@ style.textContent=`
 .ps-team{display:flex;align-items:center;justify-content:center;gap:3px;color:#e5effb;font-size:.66rem;font-weight:900}
 .ps-team img{width:17px;height:17px;object-fit:contain}
 .ps-table .ps-group-start{padding-left:9px!important;width:73px;min-width:73px}
-.ps-note{font-size:.58rem;color:#9cb4c6;line-height:1.45;padding:0 4px}
-.ps-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.56rem;color:#a8c7d7;padding:0 4px}
-.ps-legend span{display:inline-flex;align-items:center;gap:4px}
-.ps-legend i{display:inline-block;width:9px;height:9px;border-radius:2px}
-.ps-legend .good{background:#bddda1}.ps-legend .mid{background:#ffdf86}.ps-legend .low{background:#ee999a}
 #modal .profile:has(#unifiedPlayerStatsPanel:not([hidden])){touch-action:pan-x pan-y!important}
 #modal .profile #unifiedProfileTabs:has([data-profile-tab="stats"]){grid-template-columns:repeat(7,minmax(0,1fr))!important}
 @media(max-width:760px){
@@ -76,6 +70,7 @@ body #modal .profile #unifiedPlayerStatsPanel .ps-table .ps-stat-head{font-size:
 body #modal .profile #unifiedPlayerStatsPanel .ps-table .ps-year-cell{position:sticky!important;left:0!important;z-index:6!important;text-align:left!important;background:#0b1a2b!important}
 body #modal .profile #unifiedPlayerStatsPanel .ps-table .ps-year-cell:after{content:''!important;display:block!important}
 body #modal .profile #unifiedPlayerStatsPanel .ps-table .ps-value{display:flex!important}
+body #modal .profile #unifiedPlayerStatsPanel .ps-table thead th:is(.ps-year-cell,.ps-team-cell,.ps-group-head,.ps-stat-head){font-size:.75rem!important;font-weight:950!important}
 `;
 // Explicit rank bands take precedence over the site's general stat-cell styles.
 style.textContent += `
@@ -97,6 +92,10 @@ function rankLimits(position){
 function rankColor(rank,position){
  const limits=rankLimits(position),n=num(rank);
  return !limits||n===null||n<1?'':n<=limits[0]?'good':n<=limits[1]?'mid':'low';
+}
+function gamesColor(value){
+ const n=num(value);
+ return n===null||n<0?'neutral':n>=15?'good':n>=10?'mid':'low';
 }
 function statRank(value,values,lower=false){
  if(value===null||!values.length)return null;
@@ -123,16 +122,20 @@ function build(rows,pos){
  if(!rows.length)return '<div class="unified-profile-loading">No season statistics available.</div>';
  const has=k=>rows.some(r=>num(r[k])!==null&&num(r[k])!==0);
  const special=['K','D/ST'].includes(pos);
- const limits=rankLimits(pos);
- const legend=limits?'<div class="ps-legend"><span><i class="good"></i>1–'+limits[0]+'</span><span><i class="mid"></i>'+(limits[0]+1)+'–'+limits[1]+'</span><span><i class="low"></i>'+(limits[1]+1)+'+</span></div>':'';
-
  const groups=[{label:'Fantasy',cols:fantasy}];
  if(!special){
   groups.push({label:'Position Rank',cols:ranks});
-  if(pos==='QB'||has('passAtt'))groups.push({label:'Passing',cols:passing});
-  if(['QB','RB'].includes(pos)||has('rushAtt'))groups.push({label:'Rushing',cols:rushing});
-  if(['RB','WR','TE'].includes(pos)||has('targets')||has('receptions'))groups.push({label:'Receiving',cols:receiving});
-  groups.push({label:'Misc',cols:misc});
+  if(pos!=='RB'&&(pos==='QB'||has('passAtt')))groups.push({label:'Passing',cols:passing});
+  const rushGroup={label:'Rushing',cols:rushing},recGroup={label:'Receiving',cols:receiving};
+  const hasRushing=['QB','RB'].includes(pos)||has('rushAtt');
+  const hasReceiving=['RB','WR','TE'].includes(pos)||has('targets')||has('receptions');
+  if(['WR','TE'].includes(pos)){
+   if(hasReceiving)groups.push(recGroup);
+   if(hasRushing)groups.push(rushGroup);
+  }else{
+   if(hasRushing)groups.push(rushGroup);
+   if(hasReceiving)groups.push(recGroup);
+  }
  }
  const cols=groups.flatMap(g=>g.cols.map((c,i)=>({...c,start:i===0})));
  const width=105+cols.reduce((n,c)=>n+(c.start?73:66),0);
@@ -140,12 +143,12 @@ function build(rows,pos){
  const groupHead='<tr><th class="ps-year-cell" rowspan="2" scope="col">Year</th><th class="ps-team-cell" rowspan="2" scope="col">Team</th>'+groups.map(g=>'<th class="ps-group-head ps-group-start" colspan="'+g.cols.length+'" scope="colgroup">'+esc(g.label)+'</th>').join('')+'</tr>';
  const statHead='<tr>'+cols.map(c=>'<th scope="col" class="ps-stat-head'+(c.start?' ps-group-start':'')+'">'+esc(c.label)+'</th>').join('')+'</tr>';
  const body=rows.map(r=>'<tr><th scope="row" class="ps-year-cell">'+esc(r.year)+'</th><td class="ps-team-cell">'+teamCell(r)+'</td>'+cols.map(c=>{
-  const v=c.value(r),rank=r.psRanks?.[c.key]??((c.key==='rank'||c.key==='ppgRank')?v:null);
-  const color=v===null?'neutral':(rankColor(rank,r.position||pos)||'neutral');
+  const v=c.value(r),rank=c.key==='gp'?null:r.psRanks?.[c.key]??((c.key==='rank'||c.key==='ppgRank')?v:null);
+  const color=c.key==='gp'?gamesColor(v):v===null?'neutral':(rankColor(rank,r.position||pos)||'neutral');
   const title=rank!=null?' title="'+esc((r.position||pos)+' '+c.label+' rank: '+rank)+'" data-stat-rank="'+esc(rank)+'"':'';
   return '<td'+(c.start?' class="ps-group-start"':'')+'><span class="ps-value '+esc(color)+'" data-stat-key="'+esc(c.key)+'" data-rank-band="'+color+'"'+title+'>'+fmt(v,c.d)+'</span></td>';
  }).join('')+'</tr>').join('');
- return '<div class="ps-shell"><h3 class="ps-heading">Career</h3><div class="ps-table-wrap" tabindex="0" role="region" aria-label="Career statistics, scroll horizontally"><table class="ps-table" style="--ps-width:'+width+'px" aria-label="Season by season statistics">'+colgroup+'<thead>'+groupHead+statHead+'</thead><tbody>'+body+'</tbody></table></div>'+legend+'<div class="ps-note">Colors reflect each statistic’s rank among players at the same position in that season. Current season totals are year-to-date. — means unavailable.'+(special?' Kicker and defense coverage includes fantasy scoring only.':'')+'</div></div>';
+ return '<div class="ps-shell"><h3 class="ps-heading">Career</h3><div class="ps-table-wrap" tabindex="0" role="region" aria-label="Career statistics, scroll horizontally"><table class="ps-table" style="--ps-width:'+width+'px" aria-label="Season by season statistics">'+colgroup+'<thead>'+groupHead+statHead+'</thead><tbody>'+body+'</tbody></table></div></div>';
 }
 async function load(name,seed){
  const api=window.ShuaEspnLive;

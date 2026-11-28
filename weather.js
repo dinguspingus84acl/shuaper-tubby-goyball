@@ -257,7 +257,7 @@
       const grouped=[...buckets.values()].map(group=>'<section class="wx-kickoff-group" aria-label="'+escape(group.label)+'">'+
         '<header class="wx-kickoff-heading"><h3>'+escape(group.label)+'</h3></header>'+
         '<div class="wx-day-games">'+group.games.map(gameCard).join('')+'</div></section>').join('');
-      return '<div class="wx-week-bar" role="heading" aria-level="2">Week '+escape(week)+'</div>'+grouped;
+      return grouped;
     }).join('');
   }
 
@@ -265,8 +265,8 @@
     if(!snapshot)return;
     const select=section.querySelector('#wxWeek');
     const latest=Math.max(1,...snapshot.games.map(g=>Number(g.week)||1));
-    select.innerHTML='<option value="current">Current games</option>'+Array.from({length:latest},(_,i)=>latest-i).map(w=>'<option value="'+w+'">Week '+w+'</option>').join('');
-    select.value=selectedWeek;
+    select.innerHTML=Array.from({length:latest},(_,i)=>latest-i).map(w=>'<option value="'+w+'">Week '+w+'</option>').join('');
+    select.value=selectedWeek==='current'?String(latest):selectedWeek;
     if(selectedWeek!=='current'){
       const games=new Map((archive?.games||[]).map(g=>[fixtureKey(g),g]));
       for(const g of snapshot.games)games.set(fixtureKey(g),g);
@@ -289,7 +289,7 @@
 
   function renderShell(){
     section.innerHTML='<div class="wx-container wx-games-only">'+
-      '<div class="wx-week-picker"><label for="wxWeek">Week</label><select id="wxWeek" aria-label="Weather week"><option value="current">Current games</option></select></div>'+
+      '<select id="wxWeek" class="wx-week-bar" aria-label="Weather week"><option value="current">Loading weeks…</option></select>'+
       '<div class="wx-games" id="wxGames"></div>'+
       '<footer class="wx-footer"><p>Forecasts: <a href="https://mysportsweather.com/nfl" target="_blank" rel="noopener noreferrer">MySportsWeather by Kevin Roth</a>. Previous weeks show saved pregame forecasts when available; historical schedules use ESPN. Fantasy impact labels are our own estimates.</p></footer></div>';
     section.querySelector('#wxWeek').onchange=e=>void selectWeek(e.target.value);

@@ -526,10 +526,25 @@ body #modal .profile #unifiedHistoryPanel :is(.player-history-card,.player-histo
   overflow:visible!important;
 }
 body #modal .profile #unifiedHistoryPanel .espn-game-log-table thead th{
-  position:sticky!important;top:var(--history-player-header-height,91px)!important;
+  position:sticky!important;top:calc(var(--history-player-header-height,91px) + var(--history-column-header-height,0px))!important;
   left:auto!important;right:auto!important;z-index:30!important;
   background:#193749!important;
   box-shadow:0 2px 0 #52768a!important;
+}
+body #modal .profile #unifiedHistoryPanel .player-history-head{
+  position:sticky!important;top:var(--history-player-header-height,91px)!important;
+  z-index:35!important;background:#193749!important;
+  box-shadow:0 2px 0 #52768a!important;
+}
+/* Dynasty follows the same player-only sticky header as Profile. */
+body #modal .profile:has(#unifiedDynastyPanel:not([hidden])) > #featuredPlayerCard{
+  position:sticky!important;top:0!important;z-index:45!important;
+  isolation:isolate;box-shadow:0 5px 14px #0007;
+}
+body #modal .profile:has(#unifiedDynastyPanel:not([hidden])) > #playerStickyIdentity{display:none!important}
+body #modal .profile:has(#unifiedDynastyPanel:not([hidden])) > :is(#unifiedProfileTabs,#rankingPlayerNav,#playerDepthAction,#stReturnToAnalytics),
+body #modal .profile #unifiedDynastyPanel :is(.dpc-toolbar,.dpc-title,.dpc-range){
+  position:static!important;top:auto!important;bottom:auto!important;z-index:auto!important;
 }
 /* Analytics scrolls all controls with its content; only the player stays pinned. */
 body #modal .profile:has(#unifiedPerformancePanel:not([hidden])) > #featuredPlayerCard{
@@ -1223,17 +1238,22 @@ async function openPlayerComparison(a,b){
 }
 let historyHeaderObserver=null;
 function measureHistoryHeader(box){
+  if(!box)return;
   historyHeaderObserver?.disconnect();
   const hero=box.querySelector('#featuredPlayerCard');
   if(!hero)return;
   const syncHeight=()=>{
     const height=hero.getBoundingClientRect().height;
     if(height>0)box.style.setProperty('--history-player-header-height',Math.ceil(height)+'px');
+    const columns=box.querySelector('#unifiedHistoryPanel .player-history-head');
+    box.style.setProperty('--history-column-header-height',Math.ceil(columns?.getBoundingClientRect().height||0)+'px');
   };
   syncHeight();
   if(typeof ResizeObserver==='function'){
     historyHeaderObserver=new ResizeObserver(syncHeight);
     historyHeaderObserver.observe(hero);
+    const columns=box.querySelector('#unifiedHistoryPanel .player-history-head');
+    if(columns)historyHeaderObserver.observe(columns);
   }
 }
 function ensureStickyIdentity(name){
@@ -1429,6 +1449,7 @@ async function loadHistory(name){
   }
   if(window.ShuaPlayerHistory?.render){
     await window.ShuaPlayerHistory.render(name,panel);
+    measureHistoryHeader(panel.closest('.profile'));
     panel.dataset.ready='1';
   }else{
     panel.innerHTML='<div class="unified-profile-loading">ESPN history is unavailable right now.</div>';

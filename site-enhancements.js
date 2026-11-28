@@ -424,45 +424,8 @@ function rankingRowInfo(tr){
     name:(tr.querySelector('.photo-cell b')?.textContent||'Player').trim()
   };
 }
-function ensureRankingPlayerNav(){
-  const profileBox=document.querySelector('#modal .profile');if(!profileBox)return null;
-  let nav=document.getElementById('rankingPlayerNav');
-  if(!nav){
-    nav=document.createElement('div');nav.id='rankingPlayerNav';nav.className='ranking-player-nav';
-    nav.innerHTML='<button type="button" data-ranking-nav="prev"></button><button type="button" data-ranking-nav="next"></button>';
-  }
-  const tabs=profileBox.querySelector('.unified-profile-tabs');
-  if(tabs&&nav.parentNode!==profileBox)profileBox.insertBefore(nav,tabs);
-  else if(tabs&&nav.nextSibling!==tabs)profileBox.insertBefore(nav,tabs);
-  else if(!nav.parentNode){
-    const pm=document.getElementById('pm');
-    if(pm?.parentNode===profileBox)pm.insertAdjacentElement('afterend',nav);else profileBox.appendChild(nav);
-  }
-  return nav;
-}
 function updateRankingPlayerNav(){
-  const currentNav=document.getElementById('rankingPlayerNav');
-  if(currentNav&&!currentNav.querySelector('[data-ranking-nav]'))return;
-  const modal=document.getElementById('modal');if(!modal?.classList.contains('open'))return;
-  const rows=rankingRows();
-  const id=String(selectedPlayerId||modal.dataset.id||'');
-  const idx=rows.findIndex(tr=>String(tr.dataset.id)===id);
-  const nav=ensureRankingPlayerNav();if(!nav)return;
-  if(idx<0||!rows.length){nav.hidden=true;return}
-  nav.hidden=false;
-  const prev=rankingRowInfo(rows[idx-1]),next=rankingRowInfo(rows[idx+1]);
-  const prevBtn=nav.querySelector('[data-ranking-nav="prev"]'),nextBtn=nav.querySelector('[data-ranking-nav="next"]');
-  const paint=(btn,item,dir)=>{
-    btn.disabled=!item;btn.dataset.targetId=item?.id||'';
-    const html=item?'<span class="ranking-nav-rank">'+(dir==='prev'?'← ':'')+item.rank+(dir==='next'?' →':'')+'</span><span class="ranking-nav-name">'+item.name+'</span>':'<span class="ranking-nav-rank">'+(dir==='prev'?'← Start':'End →')+'</span><span class="ranking-nav-name">No more players</span>';
-    if(btn.innerHTML!==html)btn.innerHTML=html;
-  };
-  paint(prevBtn,prev,'prev');paint(nextBtn,next,'next');
-  nav.querySelectorAll('button[data-target-id]').forEach(btn=>btn.onclick=()=>{
-    const target=btn.dataset.targetId;if(!target)return;
-    if(typeof window.profile==='function')window.profile(target);
-    requestAnimationFrame(()=>{const p=document.querySelector('#modal .profile');if(p)p.scrollTop=0;updateRankingPlayerNav()});
-  });
+  document.getElementById('rankingPlayerNav')?.remove();
 }
 const PAGE_STATE_KEY='shuaPageStateV2';
 function readPageState(){try{return JSON.parse(localStorage.getItem(PAGE_STATE_KEY)||'null')}catch(e){return null}}

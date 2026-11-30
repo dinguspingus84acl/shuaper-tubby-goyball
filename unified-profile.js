@@ -531,7 +531,12 @@ body #modal .profile #unifiedHistoryPanel .espn-game-log-table thead th{
   background:#193749!important;
   box-shadow:0 2px 0 #52768a!important;
 }
-body #modal .profile #unifiedHistoryPanel .player-history-head{
+body #modal .profile #unifiedHistoryPanel .player-history-card:not(:has(.player-history-detail.open)) .player-history-head{
+  position:sticky!important;top:var(--history-player-header-height,91px)!important;
+  z-index:35!important;background:#193749!important;
+  box-shadow:0 2px 0 #52768a!important;
+}
+body #modal .profile #unifiedHistoryPanel .player-history-card:has(.player-history-detail.open) .player-history-head{
   position:static!important;top:auto!important;
   z-index:auto!important;background:#193749!important;
   box-shadow:none!important;

@@ -42,6 +42,39 @@ function organize(){
  document.querySelectorAll('.st-position,.st-team-opportunity-pos,#stUsagePos,[data-myteams-wire-filters],.myteams-wire-filters').forEach(sortPositions);
  overview();leaguePicker();
 }
+// Preserve the originating list and any independently scrolling table.
+const playerRows='tr:has([data-st-open]),.st-rank-row,.st-team-snap-row,.st-team-share-item,.st-injury-item,.st-schedule-best-row,.myteams-wire-line,.myteams-boxscore-player,.ls-log tbody tr';
+const playerTrigger='[data-st-open],[data-myteams-player],[data-ls-player]';
+let returnPosition=null,wasOpen=false;
+function rememberPosition(target){
+ if(document.getElementById('modal')?.classList.contains('open'))return;
+ const scrolls=[];
+ for(let el=target;el&&el!==document.body;el=el.parentElement){
+  if(el!==document.scrollingElement&&(el.scrollHeight>el.clientHeight||el.scrollWidth>el.clientWidth))scrolls.push([el,el.scrollTop,el.scrollLeft]);
+ }
+ returnPosition={x:window.scrollX,y:window.scrollY,scrolls};
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#modal'))return;
+ if(e.target.closest('#rows tr[data-id],#board [data-id],'+playerTrigger+','+playerRows))rememberPosition(e.target);
+},true);
+document.addEventListener('click',e=>{
+ if(e.target.closest('button,a,input,select,textarea,summary,[role="button"],label'))return;
+ const row=e.target.closest(playerRows);if(!row)return;
+ const triggers=row.querySelectorAll(playerTrigger);
+ if(triggers.length===1)triggers[0].click();
+});
+function restoreListPosition(){
+ const modal=document.getElementById('modal');const open=!!modal?.classList.contains('open');
+ if(wasOpen&&!open&&returnPosition){
+  const saved=returnPosition;returnPosition=null;
+  const restore=()=>{window.scrollTo({left:saved.x,top:saved.y,behavior:'instant'});for(const [el,top,left] of saved.scrolls)if(el.isConnected){el.scrollTo({top,left,behavior:'instant'});}};
+  requestAnimationFrame(()=>{restore();requestAnimationFrame(restore);});
+ }
+ wasOpen=open;
+}
+const modal=document.getElementById('modal');
+if(modal)new MutationObserver(restoreListPosition).observe(modal,{attributes:true,attributeFilter:['class']});
 let queued=false;
 const observer=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;observer.disconnect();organize();observe();});});
 function observe(){observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-expanded']});}

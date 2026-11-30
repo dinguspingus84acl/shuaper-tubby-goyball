@@ -25,3 +25,11 @@ body.shua-clean .head small:empty,body.shua-clean .st-controls:empty{display:non
 body.shua-clean #modal .profile.featured-player-profile #unifiedProfileTabs > button{box-sizing:border-box!important;min-height:38px!important;max-width:100%!important;letter-spacing:0!important;overflow:hidden!important;text-overflow:clip!important;flex:none!important}
 body.shua-clean #modal .profile.featured-player-profile #unifiedProfileTabs > button.active{background:#244d7b!important;border:1px solid #78b7f5!important;color:#fff!important;box-shadow:inset 0 -2px 0 #78b7f5!important}
 body.shua-clean #modal .profile.featured-player-profile #unifiedProfileTabs > button:not(.active){background:#0d2236!important;color:#b8cadd!important;border:1px solid #ffffff18!important;box-shadow:none!important}
+
+/* Group labels and the expanded season remain clear without repeating titles. */
+body.shua-clean #tableCard .tag-group td{font-size:12px!important;padding:12px 10px!important;color:#d6e5f4!important;border-left:0!important;background:#10263b!important}
+.tag-group-count{font-size:10px;opacity:.65;margin-left:7px;font-weight:500}
+body #modal .profile #unifiedHistoryPanel .player-history-row.open{background:#173a58!important;box-shadow:inset 3px 0 0 #78b7f5!important}
+body #modal .profile #unifiedHistoryPanel .player-history-row.open .player-history-year{color:#b9dcff!important;font-weight:950!important}
+:is(.st-rank-row,.st-team-snap-row,.st-team-share-item,.st-injury-item,.myteams-wire-line,.myteams-boxscore-player,.ls-log tbody tr):has(button){cursor:pointer}
+#unifiedPlayerProfilePanel .dpc-profile-grid{grid-template-columns:minmax(0,1fr)!important}

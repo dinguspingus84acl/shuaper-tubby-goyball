@@ -274,9 +274,9 @@ function renderTagged(){
   document.getElementById('board').hidden=true;
   document.getElementById('tableCard').hidden=false;
   document.getElementById('taggedCount').textContent=`${arr.length} player${arr.length===1?'':'s'}`;
-  const grouped=currentPos==='ALL';let last='',html='';
+  const grouped=currentPos==='ALL'||(my&&currentPos==='FLEX');let last='',html='';
   arr.forEach(p=>{
-    if(grouped&&p.position!==last){last=p.position;html+=`<tr class="tag-group"><td colspan="6">${p.position}</td></tr>`}
+    if(grouped&&p.position!==last){last=p.position;html+=`<tr class="tag-group"><td colspan="6">${p.position} <span class="tag-group-count">${arr.filter(x=>x.position===p.position).length}</span></td></tr>`}
     const a=p.additionalStats||{};
     html+=`<tr class="tagged-player-row" data-id="${idFor(p)}"><td class="rank">#${p.positionRank}</td><td><div class="photo-cell">${typeof pic==='function'?pic(p.name,'',p.team,p.position):''}<span class="tagged-player-copy"><b class="${my?'draft-name':'do-not-draft-name'}">${p.name}</b>${taggedTeamIdentity(p.team,p.position)}</span></div></td><td><span class="badge">${p.position}</span></td><td>${p.team}</td><td>${a.espnAdp||'—'}</td><td class="notes">${a.notes||'—'}</td></tr>`;
   });
@@ -516,7 +516,7 @@ function installRankingPolish(){
         clearSelectedPlayerRow();
         document.getElementById('rankingPlayerNav')?.remove();
         const y=rankingScrollY;
-        requestAnimationFrame(()=>window.scrollTo({top:y,left:0,behavior:'auto'}));
+        requestAnimationFrame(()=>window.scrollTo({top:y,left:0,behavior:'instant'}));
       }
     });
     modalObserver.observe(modal,{attributes:true,attributeFilter:['class']});

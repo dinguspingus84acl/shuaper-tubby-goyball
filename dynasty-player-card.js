@@ -323,10 +323,10 @@ function renderPlayerProfile(panel,p){
     'Team':p?.team,
     'Position':p?.position,
     'Age':p?.age,
+    'College':base.College,
     'Experience':num(p?.experience)!==null?(num(p.experience)===0?'Rookie':num(p.experience)+' Years'):null
   };
   const athletic={
-    'College':base.College,
     'Draft Round':base['Draft Round'],
     'Draft Pick':base['Draft Pick'],
     'RAS':ras.ras,
@@ -342,8 +342,8 @@ function renderPlayerProfile(panel,p){
   const logos={Team:window.ShuaEspnLive?.getTeamLogoUrl?.(p?.team)||'',College:collegeLogoUrl(base.College)};
   panel.innerHTML=
     '<div class="dpc-profile-grid">'+
-      '<div class="dpc-card"><div class="dpc-title"><strong>Player Profile</strong></div><div class="dpc-list">'+(profileRows(basics,v=>v,logos)||'<div class="dpc-empty">Basic profile unavailable.</div>')+'</div></div>'+
-      '<div class="dpc-card"><div class="dpc-title"><strong>Athletic / Draft Profile</strong></div><div class="dpc-list">'+(profileRows(athletic,v=>v,logos)||'<div class="dpc-empty">Athletic profile unavailable.</div>')+'</div></div>'+
+      '<div class="dpc-card"><div class="dpc-title"><strong>Background</strong></div><div class="dpc-list">'+(profileRows(basics,v=>v,logos)||'<div class="dpc-empty">Basic profile unavailable.</div>')+'</div></div>'+
+      '<div class="dpc-card"><div class="dpc-title"><strong>Draft &amp; Combine</strong></div><div class="dpc-list">'+(profileRows(athletic,v=>v,logos)||'<div class="dpc-empty">Athletic profile unavailable.</div>')+'</div></div>'+
       '<div class="dpc-card"><div class="dpc-title"><strong>Contract</strong></div><div class="dpc-list">'+(profileRows(contractRows)||'<div class="dpc-empty">Contract data unavailable.</div>')+'</div></div>'+
     '</div>';
   panel.querySelectorAll('.dpc-profile-logo').forEach(img=>{img.onerror=()=>{img.hidden=true};});

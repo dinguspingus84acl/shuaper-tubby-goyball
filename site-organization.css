@@ -1,0 +1,33 @@
+/* Shared spacing and selection color. Performance colors retain their meaning. */
+body.shua-clean{--org-selected:#244d7b;--org-selected-border:#78b7f5;--org-gap:12px}
+body.shua-clean :is(.head,.myteams-header,.org-page-header){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+body.shua-clean :is(.head,.myteams-header,.org-page-header) h2{margin:0;font-size:22px!important;line-height:1.25;letter-spacing:-.025em}
+.org-page-header h2{margin-right:auto!important}
+.org-page-header label,.org-league-picker{display:flex;align-items:center;gap:8px;color:#a9bed1;font-size:12px}
+.org-page-header select,.org-league-picker select{background:#102a40;border:1px solid #365471;border-radius:8px;color:#edf6ff;min-height:38px;padding:7px 10px;max-width:100%}
+.org-league-picker{margin:0 0 14px}.org-league-picker select{min-width:0;width:min(480px,85%)}
+body.shua-clean :is(.st-controls,.st-position,.st-usage-controls){display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+body.shua-clean :is(.view-toggle button.active,.team-btn.active,.mock-btn.primary,.st-position button[aria-pressed="true"],.st-team-opportunity-pos button[aria-pressed="true"],.myteams-subnav button[aria-selected="true"],#unifiedProfileTabs button.active,#unifiedProfileTabs button[aria-selected="true"],.shua-clean-popup button.is-selected,.shua-clean-group.is-active>.shua-clean-trigger){background:var(--org-selected)!important;border-color:var(--org-selected-border)!important;color:#f2f8ff!important;box-shadow:inset 0 -2px 0 var(--org-selected-border)!important}
+body #modal .profile #unifiedProfileTabs{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:3px!important;padding:7px 3px!important;position:static!important;overflow:visible!important}
+body #modal .profile #unifiedProfileTabs button{min-width:0!important;width:100%!important;padding:10px 1px!important;font-size:clamp(9px,2.6vw,13px)!important;line-height:1.25!important;white-space:nowrap!important;border-radius:7px!important}
+.org-overview-section{padding:12px!important;margin:0 0 12px!important;border:1px solid #ffffff19;border-radius:10px;background:#0b2032}
+.org-overview-section h3,.org-overview-section.note-box>span{display:block;margin:0 0 10px;color:#c1d3e5;font-size:13px;font-weight:800;letter-spacing:.02em}
+.org-matchup-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.org-overview-section #stats{margin:0!important}.org-overview-section .stat{border:0!important;background:#102b41!important}
+body #modal .profile :is(#unifiedPerformancePanel,#unifiedDynastyPanel,#unifiedDynastyProfilePanel) :is(.st-controls,.dpc-toolbar,.dpc-title,.dpc-range){position:static!important}
+body.shua-clean :is(#rows tr,.st-rank-row,.myteams-roster-line){min-height:60px}
+body.shua-clean :is(.photo-cell,.st-person,.myteams-player-open){gap:10px!important;align-items:center}
+body.shua-clean :is(.photo-cell img:not(.team-logo),.st-person .st-face,.myteams-player-face){width:40px!important;height:40px!important;min-width:40px!important;border-radius:50%!important;object-fit:cover!important;object-position:top!important}
+body.shua-clean :is(.st-person strong,.myteams-player-open b,.photo-cell .name){font-size:14px!important;line-height:1.25!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important}
+body.shua-clean :is(.st-person .st-logo,.myteams-nfl-logo){width:18px!important;height:18px!important;object-fit:contain}
+body.shua-clean #shuaMyTeams .myteams-subnav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;padding:0!important}
+body.shua-clean #shuaMyTeams .myteams-subnav button{flex:1 0 auto;min-height:38px;padding:8px 10px;font-size:12px}
+/* The league and year are already in the picker and card identity. */
+body.shua-clean #shuaMyTeams .myteams-platform{display:none!important}
+body.shua-clean .head small:empty,body.shua-clean .st-controls:empty{display:none}
+@media(max-width:700px){
+ body.shua-clean :is(.head,.myteams-header,.org-page-header) h2{font-size:20px!important}
+ .org-page-header{gap:8px!important}.org-page-header label{font-size:11px}.org-page-header select{max-width:125px}
+ .org-overview-section{padding:10px!important}.org-matchup-stats{grid-template-columns:minmax(0,1fr)}
+ body.shua-clean :is(.st-person strong,.myteams-player-open b,.photo-cell .name){font-size:13px!important}
+}

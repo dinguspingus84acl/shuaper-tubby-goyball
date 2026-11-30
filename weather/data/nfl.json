@@ -1,351 +1,9 @@
 {
   "season": 2026,
-  "generatedAt": "2026-11-30T00:30:36Z",
+  "generatedAt": "2026-11-30T11:55:02Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
-    {
-      "id": "msw-2026-11-29-ne-lac",
-      "week": 12,
-      "kickoffUtc": "2026-11-29T21:05:00Z",
-      "away": {
-        "abbr": "NE",
-        "name": "New England Patriots",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
-      },
-      "home": {
-        "abbr": "LAC",
-        "name": "Los Angeles Chargers",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
-      },
-      "venue": "SoFi Stadium",
-      "city": "Inglewood, CA",
-      "indoor": false,
-      "forecast": {
-        "tempF": 75,
-        "precipPct": 0,
-        "precipType": "Rain",
-        "windMph": 10,
-        "gustMph": 9,
-        "windDirection": "WSW",
-        "hourly": [
-          {
-            "time": "6 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 73,
-            "windMph": 10,
-            "gustMph": 9,
-            "windDirection": "WSW"
-          },
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "sky": "sun",
-            "precipPct": 4,
-            "tempF": 72,
-            "windMph": 10,
-            "gustMph": 12,
-            "windDirection": "WSW"
-          }
-        ],
-        "nbmHourly": [
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "precipPct": 0,
-            "tempF": 70,
-            "windMph": 7,
-            "gustMph": 11,
-            "windDirection": "WSW"
-          }
-        ],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-ne-lac"
-      }
-    },
-    {
-      "id": "msw-2026-11-29-sea-sf",
-      "week": 12,
-      "kickoffUtc": "2026-11-29T21:25:00Z",
-      "away": {
-        "abbr": "SEA",
-        "name": "Seattle Seahawks",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
-      },
-      "home": {
-        "abbr": "SF",
-        "name": "San Francisco 49ers",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
-      },
-      "venue": "Levi's Stadium",
-      "city": "Santa Clara, CA",
-      "indoor": false,
-      "forecast": {
-        "tempF": 66,
-        "precipPct": 60,
-        "precipType": "Rain",
-        "windMph": 17,
-        "gustMph": 30,
-        "windDirection": "SSE",
-        "hourly": [
-          {
-            "time": "6 PM",
-            "inGame": true,
-            "sky": "rain",
-            "precipPct": 60,
-            "tempF": 65,
-            "windMph": 17,
-            "gustMph": 30,
-            "windDirection": "SSE"
-          },
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "sky": "storm",
-            "precipPct": 85,
-            "tempF": 64,
-            "windMph": 16,
-            "gustMph": 30,
-            "windDirection": "S"
-          }
-        ],
-        "nbmHourly": [
-          {
-            "time": "3 PM",
-            "inGame": false,
-            "precipPct": 2,
-            "tempF": 64,
-            "windMph": 15,
-            "gustMph": 29,
-            "windDirection": "S"
-          },
-          {
-            "time": "4 PM",
-            "inGame": true,
-            "precipPct": 4,
-            "tempF": 64,
-            "windMph": 16,
-            "gustMph": 30,
-            "windDirection": "S"
-          },
-          {
-            "time": "5 PM",
-            "inGame": true,
-            "precipPct": 12,
-            "tempF": 64,
-            "windMph": 18,
-            "gustMph": 31,
-            "windDirection": "S"
-          },
-          {
-            "time": "6 PM",
-            "inGame": true,
-            "precipPct": 23,
-            "tempF": 65,
-            "windMph": 17,
-            "gustMph": 30,
-            "windDirection": "SSE"
-          },
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "precipPct": 37,
-            "tempF": 64,
-            "windMph": 16,
-            "gustMph": 28,
-            "windDirection": "S"
-          }
-        ],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-sea-sf"
-      }
-    },
-    {
-      "id": "msw-2026-11-29-was-ari",
-      "week": 12,
-      "kickoffUtc": "2026-11-29T21:25:00Z",
-      "away": {
-        "abbr": "WAS",
-        "name": "Washington Commanders",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
-      },
-      "home": {
-        "abbr": "ARI",
-        "name": "Arizona Cardinals",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png"
-      },
-      "venue": "State Farm Stadium",
-      "city": "Glendale, AZ",
-      "indoor": true,
-      "forecast": {
-        "tempF": 75,
-        "precipPct": 0,
-        "precipType": "Rain",
-        "windMph": 5,
-        "gustMph": 7,
-        "windDirection": "E",
-        "hourly": [
-          {
-            "time": "6 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 75,
-            "windMph": 5,
-            "gustMph": 7,
-            "windDirection": "E"
-          },
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 74,
-            "windMph": 2,
-            "gustMph": 3,
-            "windDirection": "N"
-          }
-        ],
-        "nbmHourly": [
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "precipPct": 0,
-            "tempF": 73,
-            "windMph": 2,
-            "gustMph": 3,
-            "windDirection": "SE"
-          }
-        ],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-was-ari"
-      }
-    },
-    {
-      "id": "msw-2026-11-30-lv-cle",
-      "week": 12,
-      "kickoffUtc": "2026-11-30T01:20:00Z",
-      "away": {
-        "abbr": "LV",
-        "name": "Las Vegas Raiders",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png"
-      },
-      "home": {
-        "abbr": "CLE",
-        "name": "Cleveland Browns",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
-      },
-      "venue": "Huntington Bank Field",
-      "city": "Cleveland, OH",
-      "indoor": false,
-      "forecast": {
-        "tempF": 45,
-        "precipPct": 98,
-        "precipType": "Rain",
-        "windMph": 9,
-        "gustMph": 18,
-        "windDirection": "SE",
-        "hourly": [
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "sky": "storm",
-            "precipPct": 99,
-            "tempF": 45,
-            "windMph": 9,
-            "gustMph": 20,
-            "windDirection": "SE"
-          },
-          {
-            "time": "8 PM",
-            "inGame": true,
-            "sky": "storm",
-            "precipPct": 98,
-            "tempF": 45,
-            "windMph": 9,
-            "gustMph": 18,
-            "windDirection": "SE"
-          },
-          {
-            "time": "9 PM",
-            "inGame": true,
-            "sky": "storm",
-            "precipPct": 98,
-            "tempF": 46,
-            "windMph": 8,
-            "gustMph": 18,
-            "windDirection": "S"
-          },
-          {
-            "time": "10 PM",
-            "inGame": true,
-            "sky": "storm",
-            "precipPct": 98,
-            "tempF": 46,
-            "windMph": 8,
-            "gustMph": 16,
-            "windDirection": "S"
-          },
-          {
-            "time": "11 PM",
-            "inGame": false,
-            "sky": "storm",
-            "precipPct": 99,
-            "tempF": 46,
-            "windMph": 7,
-            "gustMph": 15,
-            "windDirection": "S"
-          }
-        ],
-        "nbmHourly": [
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "precipPct": 73,
-            "tempF": 48,
-            "windMph": 8,
-            "gustMph": 17,
-            "windDirection": "SSE"
-          },
-          {
-            "time": "8 PM",
-            "inGame": true,
-            "precipPct": 62,
-            "tempF": 48,
-            "windMph": 8,
-            "gustMph": 16,
-            "windDirection": "SSE"
-          },
-          {
-            "time": "9 PM",
-            "inGame": true,
-            "precipPct": 79,
-            "tempF": 48,
-            "windMph": 7,
-            "gustMph": 16,
-            "windDirection": "S"
-          },
-          {
-            "time": "10 PM",
-            "inGame": true,
-            "precipPct": 88,
-            "tempF": 48,
-            "windMph": 6,
-            "gustMph": 13,
-            "windDirection": "S"
-          },
-          {
-            "time": "11 PM",
-            "inGame": false,
-            "precipPct": 96,
-            "tempF": 48,
-            "windMph": 5,
-            "gustMph": 11,
-            "windDirection": "S"
-          }
-        ],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-lv-cle"
-      }
-    },
     {
       "id": "msw-2026-12-01-car-tb",
       "week": 12,
@@ -364,20 +22,20 @@
       "city": "Tampa, FL",
       "indoor": false,
       "forecast": {
-        "tempF": 66,
-        "precipPct": 9,
+        "tempF": 67,
+        "precipPct": 10,
         "precipType": "Rain",
         "windMph": 3,
         "gustMph": 9,
-        "windDirection": "NNW",
+        "windDirection": "N",
         "hourly": [
           {
             "time": "7 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 10,
-            "tempF": 67,
-            "windMph": 3,
+            "precipPct": 9,
+            "tempF": 68,
+            "windMph": 5,
             "gustMph": 9,
             "windDirection": "NNW"
           },
@@ -385,17 +43,17 @@
             "time": "8 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 9,
-            "tempF": 66,
+            "precipPct": 10,
+            "tempF": 67,
             "windMph": 3,
             "gustMph": 9,
-            "windDirection": "NNW"
+            "windDirection": "N"
           },
           {
             "time": "9 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 1,
+            "precipPct": 10,
             "tempF": 66,
             "windMph": 3,
             "gustMph": 9,
@@ -405,8 +63,8 @@
             "time": "10 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 1,
-            "tempF": 65,
+            "precipPct": 8,
+            "tempF": 66,
             "windMph": 3,
             "gustMph": 9,
             "windDirection": "N"
@@ -415,11 +73,11 @@
             "time": "11 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 2,
-            "tempF": 64,
+            "precipPct": 8,
+            "tempF": 65,
             "windMph": 3,
             "gustMph": 9,
-            "windDirection": "N"
+            "windDirection": "NNE"
           }
         ],
         "nbmHourly": [
@@ -427,7 +85,7 @@
             "time": "7 PM",
             "inGame": false,
             "precipPct": 12,
-            "tempF": 67,
+            "tempF": 69,
             "windMph": 4,
             "gustMph": 9,
             "windDirection": "NNW"
@@ -435,17 +93,17 @@
           {
             "time": "8 PM",
             "inGame": true,
-            "precipPct": 6,
-            "tempF": 67,
-            "windMph": 4,
+            "precipPct": 9,
+            "tempF": 68,
+            "windMph": 3,
             "gustMph": 9,
             "windDirection": "N"
           },
           {
             "time": "9 PM",
             "inGame": true,
-            "precipPct": 7,
-            "tempF": 66,
+            "precipPct": 8,
+            "tempF": 68,
             "windMph": 4,
             "gustMph": 9,
             "windDirection": "N"
@@ -453,8 +111,8 @@
           {
             "time": "10 PM",
             "inGame": true,
-            "precipPct": 6,
-            "tempF": 66,
+            "precipPct": 10,
+            "tempF": 67,
             "windMph": 4,
             "gustMph": 9,
             "windDirection": "N"
@@ -462,11 +120,11 @@
           {
             "time": "11 PM",
             "inGame": false,
-            "precipPct": 5,
-            "tempF": 65,
+            "precipPct": 10,
+            "tempF": 66,
             "windMph": 4,
             "gustMph": 9,
-            "windDirection": "NNE"
+            "windDirection": "N"
           }
         ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-car-tb"

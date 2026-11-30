@@ -526,15 +526,15 @@ body #modal .profile #unifiedHistoryPanel :is(.player-history-card,.player-histo
   overflow:visible!important;
 }
 body #modal .profile #unifiedHistoryPanel .espn-game-log-table thead th{
-  position:sticky!important;top:calc(var(--history-player-header-height,91px) + var(--history-column-header-height,0px))!important;
+  position:sticky!important;top:var(--history-player-header-height,91px)!important;
   left:auto!important;right:auto!important;z-index:30!important;
   background:#193749!important;
   box-shadow:0 2px 0 #52768a!important;
 }
 body #modal .profile #unifiedHistoryPanel .player-history-head{
-  position:sticky!important;top:var(--history-player-header-height,91px)!important;
-  z-index:35!important;background:#193749!important;
-  box-shadow:0 2px 0 #52768a!important;
+  position:static!important;top:auto!important;
+  z-index:auto!important;background:#193749!important;
+  box-shadow:none!important;
 }
 /* Dynasty follows the same player-only sticky header as Profile. */
 body #modal .profile:has(#unifiedDynastyPanel:not([hidden])) > #featuredPlayerCard{
@@ -1231,15 +1231,11 @@ function measureHistoryHeader(box){
   const syncHeight=()=>{
     const height=hero.getBoundingClientRect().height;
     if(height>0)box.style.setProperty('--history-player-header-height',Math.ceil(height)+'px');
-    const columns=box.querySelector('#unifiedHistoryPanel .player-history-head');
-    box.style.setProperty('--history-column-header-height',Math.ceil(columns?.getBoundingClientRect().height||0)+'px');
   };
   syncHeight();
   if(typeof ResizeObserver==='function'){
     historyHeaderObserver=new ResizeObserver(syncHeight);
     historyHeaderObserver.observe(hero);
-    const columns=box.querySelector('#unifiedHistoryPanel .player-history-head');
-    if(columns)historyHeaderObserver.observe(columns);
   }
 }
 function ensureStickyIdentity(name){

@@ -38,15 +38,9 @@ function leaguePicker(){
  const active=triggers.find(el=>el.getAttribute('aria-expanded')==='true');
  const selected=active?.dataset.myteamsOpen||'';if(select.value!==selected)select.value=selected;
 }
-function pageHeaders(){
- const content=document.getElementById('stContent');if(!content)return;
- let header=content.querySelector(':scope > .org-page-header');
- if(!header){header=document.createElement('header');header.className='org-page-header';const title=document.createElement('h2');title.textContent=document.getElementById('stWorkspace')?.getAttribute('aria-label')||'Analytics';header.append(title);content.prepend(header);}
- content.querySelectorAll('#stSeason,#stWeek').forEach(select=>{const label=select.closest('label');if(label&&!header.contains(label))header.append(label);});
-}
 function organize(){
  document.querySelectorAll('.st-position,.st-team-opportunity-pos,#stUsagePos,[data-myteams-wire-filters],.myteams-wire-filters').forEach(sortPositions);
- overview();leaguePicker();pageHeaders();
+ overview();leaguePicker();
 }
 let queued=false;
 const observer=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;observer.disconnect();organize();observe();});});

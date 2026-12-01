@@ -1,13 +1,13 @@
 {
   "season": 2026,
-  "generatedAt": "2026-11-30T11:55:02Z",
+  "generatedAt": "2026-12-01T02:42:14Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
     {
       "id": "msw-2026-12-01-car-tb",
       "week": 12,
-      "kickoffUtc": "2026-12-01T01:15:00Z",
+      "kickoffUtc": "2026-12-01T01:16:00Z",
       "away": {
         "abbr": "CAR",
         "name": "Carolina Panthers",
@@ -22,25 +22,25 @@
       "city": "Tampa, FL",
       "indoor": false,
       "forecast": {
-        "tempF": 67,
-        "precipPct": 10,
+        "tempF": 68,
+        "precipPct": 16,
         "precipType": "Rain",
         "windMph": 3,
         "gustMph": 9,
         "windDirection": "N",
         "hourly": [
           {
-            "time": "7 PM",
-            "inGame": false,
+            "time": "9 PM",
+            "inGame": true,
             "sky": "sun",
-            "precipPct": 9,
-            "tempF": 68,
-            "windMph": 5,
+            "precipPct": 13,
+            "tempF": 67,
+            "windMph": 3,
             "gustMph": 9,
-            "windDirection": "NNW"
+            "windDirection": "N"
           },
           {
-            "time": "8 PM",
+            "time": "10 PM",
             "inGame": true,
             "sky": "sun",
             "precipPct": 10,
@@ -50,60 +50,40 @@
             "windDirection": "N"
           },
           {
-            "time": "9 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 10,
-            "tempF": 66,
-            "windMph": 3,
-            "gustMph": 9,
-            "windDirection": "N"
-          },
-          {
-            "time": "10 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 8,
-            "tempF": 66,
-            "windMph": 3,
-            "gustMph": 9,
-            "windDirection": "N"
-          },
-          {
             "time": "11 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 8,
-            "tempF": 65,
+            "precipPct": 11,
+            "tempF": 66,
             "windMph": 3,
             "gustMph": 9,
-            "windDirection": "NNE"
+            "windDirection": "N"
           }
         ],
         "nbmHourly": [
           {
             "time": "7 PM",
             "inGame": false,
-            "precipPct": 12,
+            "precipPct": 24,
             "tempF": 69,
             "windMph": 4,
-            "gustMph": 9,
-            "windDirection": "NNW"
+            "gustMph": 8,
+            "windDirection": "NW"
           },
           {
             "time": "8 PM",
             "inGame": true,
-            "precipPct": 9,
+            "precipPct": 19,
             "tempF": 68,
-            "windMph": 3,
-            "gustMph": 9,
-            "windDirection": "N"
+            "windMph": 4,
+            "gustMph": 8,
+            "windDirection": "NNW"
           },
           {
             "time": "9 PM",
             "inGame": true,
-            "precipPct": 8,
-            "tempF": 68,
+            "precipPct": 9,
+            "tempF": 67,
             "windMph": 4,
             "gustMph": 9,
             "windDirection": "N"
@@ -111,7 +91,7 @@
           {
             "time": "10 PM",
             "inGame": true,
-            "precipPct": 10,
+            "precipPct": 12,
             "tempF": 67,
             "windMph": 4,
             "gustMph": 9,
@@ -120,10 +100,10 @@
           {
             "time": "11 PM",
             "inGame": false,
-            "precipPct": 10,
+            "precipPct": 9,
             "tempF": 66,
             "windMph": 4,
-            "gustMph": 9,
+            "gustMph": 10,
             "windDirection": "N"
           }
         ],

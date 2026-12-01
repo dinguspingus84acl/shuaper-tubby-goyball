@@ -1,17 +1,356 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-01T02:42:14Z",
+  "generatedAt": "2026-12-01T22:53:36Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
     {
-      "id": "msw-2026-12-01-car-tb",
-      "week": 12,
-      "kickoffUtc": "2026-12-01T01:16:00Z",
+      "id": "msw-2026-12-04-kc-lar",
+      "week": 13,
+      "kickoffUtc": "2026-12-04T01:15:00Z",
       "away": {
-        "abbr": "CAR",
-        "name": "Carolina Panthers",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png"
+        "abbr": "KC",
+        "name": "Kansas City Chiefs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+      },
+      "home": {
+        "abbr": "LAR",
+        "name": "Los Angeles Rams",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+      },
+      "venue": "SoFi Stadium",
+      "city": "Inglewood, CA",
+      "indoor": false,
+      "forecast": {
+        "tempF": 65,
+        "precipPct": 55,
+        "precipType": "Rain",
+        "windMph": 5,
+        "gustMph": 10,
+        "windDirection": "SW",
+        "hourly": [
+          {
+            "time": "7 PM",
+            "inGame": false,
+            "sky": "rain",
+            "precipPct": 55,
+            "tempF": 66,
+            "windMph": 5,
+            "gustMph": 10,
+            "windDirection": "SW"
+          },
+          {
+            "time": "8 PM",
+            "inGame": true,
+            "sky": "rain",
+            "precipPct": 55,
+            "tempF": 65,
+            "windMph": 5,
+            "gustMph": 10,
+            "windDirection": "SW"
+          },
+          {
+            "time": "9 PM",
+            "inGame": true,
+            "sky": "rain",
+            "precipPct": 55,
+            "tempF": 63,
+            "windMph": 5,
+            "gustMph": 10,
+            "windDirection": "SW"
+          },
+          {
+            "time": "10 PM",
+            "inGame": true,
+            "sky": "rain",
+            "precipPct": 55,
+            "tempF": 62,
+            "windMph": 5,
+            "gustMph": 10,
+            "windDirection": "WSW"
+          },
+          {
+            "time": "11 PM",
+            "inGame": false,
+            "sky": "rain",
+            "precipPct": 55,
+            "tempF": 61,
+            "windMph": 5,
+            "gustMph": 10,
+            "windDirection": "WSW"
+          }
+        ],
+        "nbmHourly": [],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-kc-lar"
+      }
+    },
+    {
+      "id": "msw-2026-12-06-cin-cle",
+      "week": 13,
+      "kickoffUtc": "2026-12-06T18:00:00Z",
+      "away": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+      },
+      "home": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+      },
+      "venue": "Huntington Bank Field",
+      "city": "Cleveland, OH",
+      "indoor": false,
+      "forecast": {
+        "tempF": 51,
+        "precipPct": 61,
+        "precipType": "Rain",
+        "windMph": 9,
+        "gustMph": 14,
+        "windDirection": "SE",
+        "hourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "sky": "sun",
+            "precipPct": 11,
+            "tempF": 50,
+            "windMph": 8,
+            "gustMph": 13,
+            "windDirection": "SE"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "sky": "rain",
+            "precipPct": 61,
+            "tempF": 51,
+            "windMph": 9,
+            "gustMph": 14,
+            "windDirection": "SE"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "sky": "rain",
+            "precipPct": 61,
+            "tempF": 52,
+            "windMph": 9,
+            "gustMph": 14,
+            "windDirection": "SE"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "sky": "rain",
+            "precipPct": 61,
+            "tempF": 52,
+            "windMph": 10,
+            "gustMph": 15,
+            "windDirection": "SE"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "sky": "rain",
+            "precipPct": 61,
+            "tempF": 52,
+            "windMph": 10,
+            "gustMph": 16,
+            "windDirection": "SE"
+          }
+        ],
+        "nbmHourly": [],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-cin-cle"
+      }
+    },
+    {
+      "id": "msw-2026-12-06-det-atl",
+      "week": 13,
+      "kickoffUtc": "2026-12-06T18:00:00Z",
+      "away": {
+        "abbr": "DET",
+        "name": "Detroit Lions",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+      },
+      "home": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+      },
+      "venue": "Mercedes-Benz Stadium",
+      "city": "Atlanta, GA",
+      "indoor": true,
+      "forecast": {
+        "tempF": 67,
+        "precipPct": 57,
+        "precipType": "Rain",
+        "windMph": 10,
+        "gustMph": 20,
+        "windDirection": "SE",
+        "hourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "sky": "sun",
+            "precipPct": 16,
+            "tempF": 65,
+            "windMph": 10,
+            "gustMph": 18,
+            "windDirection": "SE"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "sky": "rain",
+            "precipPct": 57,
+            "tempF": 67,
+            "windMph": 10,
+            "gustMph": 20,
+            "windDirection": "SE"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "sky": "rain",
+            "precipPct": 57,
+            "tempF": 68,
+            "windMph": 10,
+            "gustMph": 21,
+            "windDirection": "SE"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "sky": "rain",
+            "precipPct": 57,
+            "tempF": 68,
+            "windMph": 10,
+            "gustMph": 21,
+            "windDirection": "SE"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "sky": "rain",
+            "precipPct": 57,
+            "tempF": 68,
+            "windMph": 10,
+            "gustMph": 21,
+            "windDirection": "SE"
+          }
+        ],
+        "nbmHourly": [],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-det-atl"
+      }
+    },
+    {
+      "id": "msw-2026-12-06-gb-no",
+      "week": 13,
+      "kickoffUtc": "2026-12-06T18:00:00Z",
+      "away": {
+        "abbr": "GB",
+        "name": "Green Bay Packers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+      },
+      "home": {
+        "abbr": "NO",
+        "name": "New Orleans Saints",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+      },
+      "venue": "Caesars Superdome",
+      "city": "New Orleans, LA",
+      "indoor": true,
+      "forecast": null
+    },
+    {
+      "id": "msw-2026-12-06-jax-chi",
+      "week": 13,
+      "kickoffUtc": "2026-12-06T18:00:00Z",
+      "away": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+      },
+      "home": {
+        "abbr": "CHI",
+        "name": "Chicago Bears",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png"
+      },
+      "venue": "Soldier Field",
+      "city": "Chicago, IL",
+      "indoor": false,
+      "forecast": {
+        "tempF": 51,
+        "precipPct": 68,
+        "precipType": "Rain",
+        "windMph": 10,
+        "gustMph": 14,
+        "windDirection": "E",
+        "hourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "sky": "rain",
+            "precipPct": 54,
+            "tempF": 50,
+            "windMph": 5,
+            "gustMph": 14,
+            "windDirection": "E"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "sky": "storm",
+            "precipPct": 68,
+            "tempF": 51,
+            "windMph": 10,
+            "gustMph": 14,
+            "windDirection": "E"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "sky": "storm",
+            "precipPct": 68,
+            "tempF": 51,
+            "windMph": 10,
+            "gustMph": 15,
+            "windDirection": "E"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "sky": "storm",
+            "precipPct": 68,
+            "tempF": 51,
+            "windMph": 10,
+            "gustMph": 15,
+            "windDirection": "E"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "sky": "storm",
+            "precipPct": 68,
+            "tempF": 51,
+            "windMph": 10,
+            "gustMph": 16,
+            "windDirection": "E"
+          }
+        ],
+        "nbmHourly": [],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-jax-chi"
+      }
+    },
+    {
+      "id": "msw-2026-12-06-lac-tb",
+      "week": 13,
+      "kickoffUtc": "2026-12-06T18:00:00Z",
+      "away": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
       },
       "home": {
         "abbr": "TB",
@@ -22,92 +361,645 @@
       "city": "Tampa, FL",
       "indoor": false,
       "forecast": {
-        "tempF": 68,
-        "precipPct": 16,
+        "tempF": 80,
+        "precipPct": 1,
         "precipType": "Rain",
-        "windMph": 3,
-        "gustMph": 9,
-        "windDirection": "N",
+        "windMph": 7,
+        "gustMph": 12,
+        "windDirection": "SSE",
         "hourly": [
           {
-            "time": "9 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 13,
-            "tempF": 67,
-            "windMph": 3,
-            "gustMph": 9,
-            "windDirection": "N"
-          },
-          {
-            "time": "10 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 10,
-            "tempF": 67,
-            "windMph": 3,
-            "gustMph": 9,
-            "windDirection": "N"
-          },
-          {
-            "time": "11 PM",
+            "time": "12 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 11,
-            "tempF": 66,
-            "windMph": 3,
-            "gustMph": 9,
-            "windDirection": "N"
+            "precipPct": 0,
+            "tempF": 79,
+            "windMph": 7,
+            "gustMph": 12,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 1,
+            "tempF": 80,
+            "windMph": 7,
+            "gustMph": 12,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 1,
+            "tempF": 81,
+            "windMph": 7,
+            "gustMph": 12,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 1,
+            "tempF": 82,
+            "windMph": 7,
+            "gustMph": 12,
+            "windDirection": "S"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "sky": "sun",
+            "precipPct": 1,
+            "tempF": 81,
+            "windMph": 6,
+            "gustMph": 10,
+            "windDirection": "S"
           }
         ],
-        "nbmHourly": [
+        "nbmHourly": [],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-lac-tb"
+      }
+    },
+    {
+      "id": "msw-2026-12-06-mia-den",
+      "week": 13,
+      "kickoffUtc": "2026-12-06T18:00:00Z",
+      "away": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png"
+      },
+      "home": {
+        "abbr": "DEN",
+        "name": "Denver Broncos",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png"
+      },
+      "venue": "Empower Field at Mile High",
+      "city": "Denver, CO",
+      "indoor": false,
+      "forecast": {
+        "tempF": 33,
+        "precipPct": 26,
+        "precipType": "Rain",
+        "windMph": 5,
+        "gustMph": 10,
+        "windDirection": "NNE",
+        "hourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "sky": "storm",
+            "precipPct": 71,
+            "tempF": 31,
+            "windMph": 6,
+            "gustMph": 13,
+            "windDirection": "N"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "sky": "partly",
+            "precipPct": 26,
+            "tempF": 33,
+            "windMph": 5,
+            "gustMph": 10,
+            "windDirection": "NNE"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "sky": "partly",
+            "precipPct": 26,
+            "tempF": 34,
+            "windMph": 3,
+            "gustMph": 9,
+            "windDirection": "NNE"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "sky": "partly",
+            "precipPct": 26,
+            "tempF": 35,
+            "windMph": 3,
+            "gustMph": 8,
+            "windDirection": "NNE"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "sky": "partly",
+            "precipPct": 26,
+            "tempF": 35,
+            "windMph": 3,
+            "gustMph": 8,
+            "windDirection": "NE"
+          }
+        ],
+        "nbmHourly": [],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-mia-den"
+      }
+    },
+    {
+      "id": "msw-2026-12-06-sf-nyg",
+      "week": 13,
+      "kickoffUtc": "2026-12-06T18:00:00Z",
+      "away": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+      },
+      "home": {
+        "abbr": "NYG",
+        "name": "New York Giants",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+      },
+      "venue": "MetLife Stadium",
+      "city": "East Rutherford, NJ",
+      "indoor": false,
+      "forecast": {
+        "tempF": 50,
+        "precipPct": 2,
+        "precipType": "Rain",
+        "windMph": 5,
+        "gustMph": 9,
+        "windDirection": "NE",
+        "hourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "sky": "sun",
+            "precipPct": 2,
+            "tempF": 49,
+            "windMph": 6,
+            "gustMph": 10,
+            "windDirection": "NE"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 2,
+            "tempF": 50,
+            "windMph": 5,
+            "gustMph": 9,
+            "windDirection": "NE"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 2,
+            "tempF": 50,
+            "windMph": 5,
+            "gustMph": 8,
+            "windDirection": "NE"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 2,
+            "tempF": 50,
+            "windMph": 5,
+            "gustMph": 8,
+            "windDirection": "E"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "sky": "sun",
+            "precipPct": 2,
+            "tempF": 50,
+            "windMph": 5,
+            "gustMph": 7,
+            "windDirection": "E"
+          }
+        ],
+        "nbmHourly": [],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-sf-nyg"
+      }
+    },
+    {
+      "id": "msw-2026-12-06-was-ten",
+      "week": 13,
+      "kickoffUtc": "2026-12-06T18:00:00Z",
+      "away": {
+        "abbr": "WAS",
+        "name": "Washington Commanders",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+      },
+      "home": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png"
+      },
+      "venue": "Nissan Stadium",
+      "city": "Nashville, TN",
+      "indoor": false,
+      "forecast": {
+        "tempF": 65,
+        "precipPct": 91,
+        "precipType": "Rain",
+        "windMph": 15,
+        "gustMph": 25,
+        "windDirection": "S",
+        "hourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "sky": "storm",
+            "precipPct": 68,
+            "tempF": 63,
+            "windMph": 15,
+            "gustMph": 24,
+            "windDirection": "S"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "sky": "storm",
+            "precipPct": 91,
+            "tempF": 65,
+            "windMph": 15,
+            "gustMph": 25,
+            "windDirection": "S"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "sky": "storm",
+            "precipPct": 91,
+            "tempF": 66,
+            "windMph": 15,
+            "gustMph": 26,
+            "windDirection": "S"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "sky": "storm",
+            "precipPct": 91,
+            "tempF": 67,
+            "windMph": 15,
+            "gustMph": 26,
+            "windDirection": "S"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "sky": "storm",
+            "precipPct": 91,
+            "tempF": 67,
+            "windMph": 15,
+            "gustMph": 26,
+            "windDirection": "S"
+          }
+        ],
+        "nbmHourly": [],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-was-ten"
+      }
+    },
+    {
+      "id": "msw-2026-12-06-phi-ari",
+      "week": 13,
+      "kickoffUtc": "2026-12-06T21:05:00Z",
+      "away": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+      },
+      "home": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png"
+      },
+      "venue": "State Farm Stadium",
+      "city": "Glendale, AZ",
+      "indoor": true,
+      "forecast": {
+        "tempF": 62,
+        "precipPct": 0,
+        "precipType": "Rain",
+        "windMph": 2,
+        "gustMph": 6,
+        "windDirection": "ENE",
+        "hourly": [
+          {
+            "time": "3 PM",
+            "inGame": false,
+            "sky": "sun",
+            "precipPct": 0,
+            "tempF": 62,
+            "windMph": 2,
+            "gustMph": 6,
+            "windDirection": "ENE"
+          },
+          {
+            "time": "4 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 0,
+            "tempF": 62,
+            "windMph": 2,
+            "gustMph": 6,
+            "windDirection": "ENE"
+          },
+          {
+            "time": "5 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 0,
+            "tempF": 62,
+            "windMph": 2,
+            "gustMph": 5,
+            "windDirection": "NE"
+          },
+          {
+            "time": "6 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 0,
+            "tempF": 61,
+            "windMph": 2,
+            "gustMph": 5,
+            "windDirection": "N"
+          },
           {
             "time": "7 PM",
             "inGame": false,
-            "precipPct": 24,
-            "tempF": 69,
-            "windMph": 4,
-            "gustMph": 8,
+            "sky": "sun",
+            "precipPct": 0,
+            "tempF": 60,
+            "windMph": 2,
+            "gustMph": 3,
             "windDirection": "NW"
+          }
+        ],
+        "nbmHourly": [],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-phi-ari"
+      }
+    },
+    {
+      "id": "msw-2026-12-06-buf-ne",
+      "week": 13,
+      "kickoffUtc": "2026-12-06T21:25:00Z",
+      "away": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+      },
+      "home": {
+        "abbr": "NE",
+        "name": "New England Patriots",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+      },
+      "venue": "Gillette Stadium",
+      "city": "Foxborough, MA",
+      "indoor": false,
+      "forecast": {
+        "tempF": 43,
+        "precipPct": 2,
+        "precipType": "Rain",
+        "windMph": 2,
+        "gustMph": 6,
+        "windDirection": "NE",
+        "hourly": [
+          {
+            "time": "3 PM",
+            "inGame": false,
+            "sky": "sun",
+            "precipPct": 1,
+            "tempF": 44,
+            "windMph": 3,
+            "gustMph": 8,
+            "windDirection": "NE"
+          },
+          {
+            "time": "4 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 1,
+            "tempF": 43,
+            "windMph": 2,
+            "gustMph": 6,
+            "windDirection": "NE"
+          },
+          {
+            "time": "5 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 2,
+            "tempF": 41,
+            "windMph": 2,
+            "gustMph": 5,
+            "windDirection": "NE"
+          },
+          {
+            "time": "6 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 2,
+            "tempF": 40,
+            "windMph": 1,
+            "gustMph": 5,
+            "windDirection": "E"
+          },
+          {
+            "time": "7 PM",
+            "inGame": false,
+            "sky": "sun",
+            "precipPct": 2,
+            "tempF": 38,
+            "windMph": 1,
+            "gustMph": 5,
+            "windDirection": "E"
+          }
+        ],
+        "nbmHourly": [],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-buf-ne"
+      }
+    },
+    {
+      "id": "msw-2026-12-06-car-min",
+      "week": 13,
+      "kickoffUtc": "2026-12-06T21:25:00Z",
+      "away": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png"
+      },
+      "home": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png"
+      },
+      "venue": "U.S. Bank Stadium",
+      "city": "Minneapolis, MN",
+      "indoor": true,
+      "forecast": null
+    },
+    {
+      "id": "msw-2026-12-07-hou-pit",
+      "week": 13,
+      "kickoffUtc": "2026-12-07T01:20:00Z",
+      "away": {
+        "abbr": "HOU",
+        "name": "Houston Texans",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png"
+      },
+      "home": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+      },
+      "venue": "Acrisure Stadium",
+      "city": "Pittsburgh, PA",
+      "indoor": false,
+      "forecast": {
+        "tempF": 49,
+        "precipPct": 90,
+        "precipType": "Rain",
+        "windMph": 10,
+        "gustMph": 20,
+        "windDirection": "SE",
+        "hourly": [
+          {
+            "time": "7 PM",
+            "inGame": false,
+            "sky": "storm",
+            "precipPct": 90,
+            "tempF": 50,
+            "windMph": 10,
+            "gustMph": 20,
+            "windDirection": "SE"
           },
           {
             "time": "8 PM",
             "inGame": true,
-            "precipPct": 19,
-            "tempF": 68,
-            "windMph": 4,
-            "gustMph": 8,
-            "windDirection": "NNW"
+            "sky": "storm",
+            "precipPct": 90,
+            "tempF": 49,
+            "windMph": 10,
+            "gustMph": 20,
+            "windDirection": "SE"
           },
           {
             "time": "9 PM",
             "inGame": true,
-            "precipPct": 9,
-            "tempF": 67,
-            "windMph": 4,
-            "gustMph": 9,
-            "windDirection": "N"
+            "sky": "storm",
+            "precipPct": 90,
+            "tempF": 49,
+            "windMph": 10,
+            "gustMph": 20,
+            "windDirection": "SE"
           },
           {
             "time": "10 PM",
             "inGame": true,
-            "precipPct": 12,
-            "tempF": 67,
-            "windMph": 4,
-            "gustMph": 9,
-            "windDirection": "N"
+            "sky": "storm",
+            "precipPct": 90,
+            "tempF": 48,
+            "windMph": 10,
+            "gustMph": 20,
+            "windDirection": "SE"
           },
           {
             "time": "11 PM",
             "inGame": false,
-            "precipPct": 9,
-            "tempF": 66,
-            "windMph": 4,
-            "gustMph": 10,
-            "windDirection": "N"
+            "sky": "storm",
+            "precipPct": 90,
+            "tempF": 48,
+            "windMph": 10,
+            "gustMph": 20,
+            "windDirection": "SE"
           }
         ],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-car-tb"
+        "nbmHourly": [],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-hou-pit"
+      }
+    },
+    {
+      "id": "msw-2026-12-08-dal-sea",
+      "week": 13,
+      "kickoffUtc": "2026-12-08T01:15:00Z",
+      "away": {
+        "abbr": "DAL",
+        "name": "Dallas Cowboys",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+      },
+      "home": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+      },
+      "venue": "Lumen Field",
+      "city": "Seattle, WA",
+      "indoor": false,
+      "forecast": {
+        "tempF": 44,
+        "precipPct": 4,
+        "precipType": "Rain",
+        "windMph": 1,
+        "gustMph": 1,
+        "windDirection": "SSE",
+        "hourly": [
+          {
+            "time": "7 PM",
+            "inGame": false,
+            "sky": "sun",
+            "precipPct": 4,
+            "tempF": 44,
+            "windMph": 1,
+            "gustMph": 1,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "8 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 4,
+            "tempF": 44,
+            "windMph": 1,
+            "gustMph": 1,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "9 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 4,
+            "tempF": 43,
+            "windMph": 1,
+            "gustMph": 1,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "10 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 4,
+            "tempF": 43,
+            "windMph": 0,
+            "gustMph": 1,
+            "windDirection": "—"
+          },
+          {
+            "time": "11 PM",
+            "inGame": false,
+            "sky": "sun",
+            "precipPct": 4,
+            "tempF": 43,
+            "windMph": 0,
+            "gustMph": 1,
+            "windDirection": "—"
+          }
+        ],
+        "nbmHourly": [],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-dal-sea"
       }
     }
   ]

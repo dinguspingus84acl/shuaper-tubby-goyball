@@ -52,7 +52,8 @@ if(!button){
 function sync(){
   const eligible=['QB','RB','WR','TE'].includes(position);
   button.hidden=!eligible;
-  if(eligible){toggle.hidden=false;button.style.setProperty('display','inline-flex','important');}else{button.style.removeProperty('display');}
+  if(eligible)toggle.hidden=false;
+  button.style.removeProperty('display');
   button.classList.toggle('active',eligible && positionView==='2027');
 }
 

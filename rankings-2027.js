@@ -52,6 +52,7 @@ if(!button){
 function sync(){
   const eligible=['QB','RB','WR','TE'].includes(position);
   button.hidden=!eligible;
+  if(eligible){toggle.hidden=false;button.style.setProperty('display','inline-flex','important');}else{button.style.removeProperty('display');}
   button.classList.toggle('active',eligible && positionView==='2027');
 }
 
@@ -77,6 +78,8 @@ document.querySelector('.positions')?.addEventListener('click',()=>{
 },true);
 
 toggle.addEventListener('click',()=>requestAnimationFrame(sync),true);
+const previousRender=render;
+render=function(){if(positionView==='2027'&&!['QB','RB','WR','TE'].includes(position)){positionView='ROS';toggle.querySelectorAll('[data-posview]').forEach(b=>b.classList.toggle('active',b.dataset.posview==='ROS'));}const result=previousRender.apply(this,arguments);sync();return result;};
 window.addEventListener('pageshow',sync);
 window.addEventListener('load',sync);
 sync();

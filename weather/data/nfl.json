@@ -1,115 +1,9 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-07T03:37:58Z",
+  "generatedAt": "2026-12-07T15:47:53Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
-    {
-      "id": "msw-2026-12-07-hou-pit",
-      "week": 13,
-      "kickoffUtc": "2026-12-07T01:22:00Z",
-      "away": {
-        "abbr": "HOU",
-        "name": "Houston Texans",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png"
-      },
-      "home": {
-        "abbr": "PIT",
-        "name": "Pittsburgh Steelers",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
-      },
-      "venue": "Acrisure Stadium",
-      "city": "Pittsburgh, PA",
-      "indoor": false,
-      "forecast": {
-        "tempF": 58,
-        "precipPct": 94,
-        "precipType": "Rain",
-        "windMph": 16,
-        "gustMph": 30,
-        "windDirection": "S",
-        "hourly": [
-          {
-            "time": "9 PM",
-            "inGame": true,
-            "sky": "rain",
-            "precipPct": 57,
-            "tempF": 58,
-            "windMph": 16,
-            "gustMph": 30,
-            "windDirection": "S"
-          },
-          {
-            "time": "10 PM",
-            "inGame": true,
-            "sky": "partly",
-            "precipPct": 34,
-            "tempF": 59,
-            "windMph": 16,
-            "gustMph": 31,
-            "windDirection": "S"
-          },
-          {
-            "time": "11 PM",
-            "inGame": false,
-            "sky": "partly",
-            "precipPct": 30,
-            "tempF": 58,
-            "windMph": 16,
-            "gustMph": 30,
-            "windDirection": "S"
-          }
-        ],
-        "nbmHourly": [
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "precipPct": 97,
-            "tempF": 57,
-            "windMph": 15,
-            "gustMph": 30,
-            "windDirection": "SSE"
-          },
-          {
-            "time": "8 PM",
-            "inGame": true,
-            "precipPct": 97,
-            "tempF": 58,
-            "windMph": 16,
-            "gustMph": 30,
-            "windDirection": "S"
-          },
-          {
-            "time": "9 PM",
-            "inGame": true,
-            "precipPct": 89,
-            "tempF": 58,
-            "windMph": 16,
-            "gustMph": 30,
-            "windDirection": "S"
-          },
-          {
-            "time": "10 PM",
-            "inGame": true,
-            "precipPct": 49,
-            "tempF": 59,
-            "windMph": 16,
-            "gustMph": 30,
-            "windDirection": "S"
-          },
-          {
-            "time": "11 PM",
-            "inGame": false,
-            "precipPct": 17,
-            "tempF": 59,
-            "windMph": 16,
-            "gustMph": 30,
-            "windDirection": "S"
-          }
-        ],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-hou-pit"
-      }
-    },
     {
       "id": "msw-2026-12-08-dal-sea",
       "week": 13,
@@ -129,60 +23,60 @@
       "indoor": false,
       "forecast": {
         "tempF": 50,
-        "precipPct": 25,
+        "precipPct": 27,
         "precipType": "Rain",
-        "windMph": 13,
-        "gustMph": 18,
+        "windMph": 10,
+        "gustMph": 14,
         "windDirection": "S",
         "hourly": [
           {
             "time": "7 PM",
             "inGame": false,
             "sky": "partly",
-            "precipPct": 27,
+            "precipPct": 29,
             "tempF": 50,
-            "windMph": 13,
-            "gustMph": 18,
+            "windMph": 10,
+            "gustMph": 14,
             "windDirection": "S"
           },
           {
             "time": "8 PM",
             "inGame": true,
             "sky": "partly",
-            "precipPct": 25,
+            "precipPct": 22,
             "tempF": 50,
-            "windMph": 13,
-            "gustMph": 18,
+            "windMph": 10,
+            "gustMph": 14,
             "windDirection": "S"
           },
           {
             "time": "9 PM",
             "inGame": true,
-            "sky": "sun",
-            "precipPct": 13,
+            "sky": "partly",
+            "precipPct": 26,
             "tempF": 50,
-            "windMph": 13,
-            "gustMph": 18,
+            "windMph": 10,
+            "gustMph": 14,
             "windDirection": "S"
           },
           {
             "time": "10 PM",
             "inGame": true,
-            "sky": "sun",
-            "precipPct": 9,
+            "sky": "partly",
+            "precipPct": 27,
             "tempF": 50,
-            "windMph": 16,
-            "gustMph": 23,
+            "windMph": 12,
+            "gustMph": 15,
             "windDirection": "S"
           },
           {
             "time": "11 PM",
             "inGame": false,
-            "sky": "sun",
-            "precipPct": 14,
+            "sky": "partly",
+            "precipPct": 26,
             "tempF": 50,
-            "windMph": 16,
-            "gustMph": 23,
+            "windMph": 14,
+            "gustMph": 18,
             "windDirection": "S"
           }
         ],
@@ -190,26 +84,26 @@
           {
             "time": "7 PM",
             "inGame": false,
-            "precipPct": 23,
+            "precipPct": 33,
             "tempF": 50,
-            "windMph": 10,
-            "gustMph": 18,
+            "windMph": 11,
+            "gustMph": 19,
             "windDirection": "S"
           },
           {
             "time": "8 PM",
             "inGame": true,
-            "precipPct": 20,
+            "precipPct": 31,
             "tempF": 50,
-            "windMph": 11,
+            "windMph": 12,
             "gustMph": 20,
             "windDirection": "S"
           },
           {
             "time": "9 PM",
             "inGame": true,
-            "precipPct": 23,
-            "tempF": 50,
+            "precipPct": 20,
+            "tempF": 51,
             "windMph": 12,
             "gustMph": 20,
             "windDirection": "S"
@@ -217,16 +111,16 @@
           {
             "time": "10 PM",
             "inGame": true,
-            "precipPct": 26,
+            "precipPct": 17,
             "tempF": 51,
             "windMph": 13,
-            "gustMph": 21,
+            "gustMph": 20,
             "windDirection": "S"
           },
           {
             "time": "11 PM",
             "inGame": false,
-            "precipPct": 28,
+            "precipPct": 21,
             "tempF": 51,
             "windMph": 14,
             "gustMph": 24,

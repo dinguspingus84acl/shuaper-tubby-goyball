@@ -1,366 +1,9 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-13T23:55:26Z",
+  "generatedAt": "2026-12-14T14:33:58Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
-    {
-      "id": "msw-2026-12-13-lac-lv",
-      "week": 14,
-      "kickoffUtc": "2026-12-13T21:05:00Z",
-      "away": {
-        "abbr": "LAC",
-        "name": "Los Angeles Chargers",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
-      },
-      "home": {
-        "abbr": "LV",
-        "name": "Las Vegas Raiders",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png"
-      },
-      "venue": "Allegiant Stadium",
-      "city": "Paradise, NV",
-      "indoor": true,
-      "forecast": null
-    },
-    {
-      "id": "msw-2026-12-13-lar-sf",
-      "week": 14,
-      "kickoffUtc": "2026-12-13T21:26:00Z",
-      "away": {
-        "abbr": "LAR",
-        "name": "Los Angeles Rams",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
-      },
-      "home": {
-        "abbr": "SF",
-        "name": "San Francisco 49ers",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
-      },
-      "venue": "Levi's Stadium",
-      "city": "Santa Clara, CA",
-      "indoor": false,
-      "forecast": {
-        "tempF": 58,
-        "precipPct": 0,
-        "precipType": "Rain",
-        "windMph": 6,
-        "gustMph": 10,
-        "windDirection": "NW",
-        "hourly": [
-          {
-            "time": "5 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 58,
-            "windMph": 6,
-            "gustMph": 10,
-            "windDirection": "NW"
-          },
-          {
-            "time": "6 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 59,
-            "windMph": 6,
-            "gustMph": 10,
-            "windDirection": "NW"
-          },
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 58,
-            "windMph": 5,
-            "gustMph": 8,
-            "windDirection": "NW"
-          }
-        ],
-        "nbmHourly": [
-          {
-            "time": "3 PM",
-            "inGame": false,
-            "precipPct": 0,
-            "tempF": 55,
-            "windMph": 4,
-            "gustMph": 9,
-            "windDirection": "NW"
-          },
-          {
-            "time": "4 PM",
-            "inGame": true,
-            "precipPct": 0,
-            "tempF": 57,
-            "windMph": 6,
-            "gustMph": 10,
-            "windDirection": "NW"
-          },
-          {
-            "time": "5 PM",
-            "inGame": true,
-            "precipPct": 0,
-            "tempF": 58,
-            "windMph": 6,
-            "gustMph": 10,
-            "windDirection": "NW"
-          },
-          {
-            "time": "6 PM",
-            "inGame": true,
-            "precipPct": 0,
-            "tempF": 58,
-            "windMph": 6,
-            "gustMph": 10,
-            "windDirection": "NW"
-          },
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "precipPct": 0,
-            "tempF": 57,
-            "windMph": 5,
-            "gustMph": 8,
-            "windDirection": "N"
-          }
-        ],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-lar-sf"
-      }
-    },
-    {
-      "id": "msw-2026-12-13-nyg-sea",
-      "week": 14,
-      "kickoffUtc": "2026-12-13T21:26:00Z",
-      "away": {
-        "abbr": "NYG",
-        "name": "New York Giants",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
-      },
-      "home": {
-        "abbr": "SEA",
-        "name": "Seattle Seahawks",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
-      },
-      "venue": "Lumen Field",
-      "city": "Seattle, WA",
-      "indoor": false,
-      "forecast": {
-        "tempF": 47,
-        "precipPct": 83,
-        "precipType": "Rain",
-        "windMph": 5,
-        "gustMph": 8,
-        "windDirection": "S",
-        "hourly": [
-          {
-            "time": "5 PM",
-            "inGame": true,
-            "sky": "storm",
-            "precipPct": 79,
-            "tempF": 47,
-            "windMph": 5,
-            "gustMph": 8,
-            "windDirection": "S"
-          },
-          {
-            "time": "6 PM",
-            "inGame": true,
-            "sky": "storm",
-            "precipPct": 81,
-            "tempF": 48,
-            "windMph": 3,
-            "gustMph": 7,
-            "windDirection": "S"
-          },
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "sky": "storm",
-            "precipPct": 67,
-            "tempF": 47,
-            "windMph": 3,
-            "gustMph": 7,
-            "windDirection": "S"
-          }
-        ],
-        "nbmHourly": [
-          {
-            "time": "3 PM",
-            "inGame": false,
-            "precipPct": 47,
-            "tempF": 48,
-            "windMph": 5,
-            "gustMph": 10,
-            "windDirection": "SSW"
-          },
-          {
-            "time": "4 PM",
-            "inGame": true,
-            "precipPct": 40,
-            "tempF": 48,
-            "windMph": 5,
-            "gustMph": 9,
-            "windDirection": "S"
-          },
-          {
-            "time": "5 PM",
-            "inGame": true,
-            "precipPct": 39,
-            "tempF": 48,
-            "windMph": 4,
-            "gustMph": 8,
-            "windDirection": "SSE"
-          },
-          {
-            "time": "6 PM",
-            "inGame": true,
-            "precipPct": 42,
-            "tempF": 49,
-            "windMph": 4,
-            "gustMph": 8,
-            "windDirection": "SSE"
-          },
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "precipPct": 50,
-            "tempF": 48,
-            "windMph": 4,
-            "gustMph": 7,
-            "windDirection": "SSE"
-          }
-        ],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-nyg-sea"
-      }
-    },
-    {
-      "id": "msw-2026-12-14-buf-gb",
-      "week": 14,
-      "kickoffUtc": "2026-12-14T01:20:00Z",
-      "away": {
-        "abbr": "BUF",
-        "name": "Buffalo Bills",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
-      },
-      "home": {
-        "abbr": "GB",
-        "name": "Green Bay Packers",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
-      },
-      "venue": "Lambeau Field",
-      "city": "Green Bay, WI",
-      "indoor": false,
-      "forecast": {
-        "tempF": 33,
-        "precipPct": 0,
-        "precipType": "Rain",
-        "windMph": 3,
-        "gustMph": 12,
-        "windDirection": "SW",
-        "hourly": [
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 34,
-            "windMph": 3,
-            "gustMph": 13,
-            "windDirection": "WSW"
-          },
-          {
-            "time": "8 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 33,
-            "windMph": 3,
-            "gustMph": 12,
-            "windDirection": "SW"
-          },
-          {
-            "time": "9 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 31,
-            "windMph": 5,
-            "gustMph": 12,
-            "windDirection": "SW"
-          },
-          {
-            "time": "10 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 28,
-            "windMph": 6,
-            "gustMph": 12,
-            "windDirection": "SW"
-          },
-          {
-            "time": "11 PM",
-            "inGame": false,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 28,
-            "windMph": 6,
-            "gustMph": 12,
-            "windDirection": "SW"
-          }
-        ],
-        "nbmHourly": [
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "precipPct": 0,
-            "tempF": 32,
-            "windMph": 5,
-            "gustMph": 13,
-            "windDirection": "SW"
-          },
-          {
-            "time": "8 PM",
-            "inGame": true,
-            "precipPct": 0,
-            "tempF": 31,
-            "windMph": 5,
-            "gustMph": 12,
-            "windDirection": "SW"
-          },
-          {
-            "time": "9 PM",
-            "inGame": true,
-            "precipPct": 0,
-            "tempF": 30,
-            "windMph": 4,
-            "gustMph": 11,
-            "windDirection": "SW"
-          },
-          {
-            "time": "10 PM",
-            "inGame": true,
-            "precipPct": 0,
-            "tempF": 29,
-            "windMph": 4,
-            "gustMph": 12,
-            "windDirection": "SW"
-          },
-          {
-            "time": "11 PM",
-            "inGame": false,
-            "precipPct": 0,
-            "tempF": 28,
-            "windMph": 4,
-            "gustMph": 12,
-            "windDirection": "WSW"
-          }
-        ],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-buf-gb"
-      }
-    },
     {
       "id": "msw-2026-12-15-pit-jax",
       "week": 14,
@@ -380,60 +23,60 @@
       "indoor": false,
       "forecast": {
         "tempF": 68,
-        "precipPct": 80,
+        "precipPct": 100,
         "precipType": "Rain",
         "windMph": 10,
         "gustMph": 16,
-        "windDirection": "S",
+        "windDirection": "SW",
         "hourly": [
           {
             "time": "7 PM",
             "inGame": false,
             "sky": "storm",
-            "precipPct": 76,
+            "precipPct": 100,
             "tempF": 69,
-            "windMph": 12,
-            "gustMph": 18,
-            "windDirection": "W"
+            "windMph": 10,
+            "gustMph": 16,
+            "windDirection": "SW"
           },
           {
             "time": "8 PM",
             "inGame": true,
             "sky": "storm",
-            "precipPct": 73,
+            "precipPct": 100,
             "tempF": 68,
             "windMph": 10,
             "gustMph": 16,
-            "windDirection": "S"
+            "windDirection": "SW"
           },
           {
             "time": "9 PM",
             "inGame": true,
             "sky": "storm",
-            "precipPct": 80,
-            "tempF": 67,
-            "windMph": 9,
-            "gustMph": 13,
+            "precipPct": 93,
+            "tempF": 68,
+            "windMph": 10,
+            "gustMph": 16,
             "windDirection": "SW"
           },
           {
             "time": "10 PM",
             "inGame": true,
-            "sky": "rain",
-            "precipPct": 57,
-            "tempF": 67,
-            "windMph": 7,
-            "gustMph": 10,
-            "windDirection": "SW"
+            "sky": "storm",
+            "precipPct": 79,
+            "tempF": 66,
+            "windMph": 9,
+            "gustMph": 14,
+            "windDirection": "W"
           },
           {
             "time": "11 PM",
             "inGame": false,
-            "sky": "rain",
-            "precipPct": 51,
+            "sky": "storm",
+            "precipPct": 85,
             "tempF": 66,
-            "windMph": 7,
-            "gustMph": 10,
+            "windMph": 9,
+            "gustMph": 14,
             "windDirection": "SW"
           }
         ],
@@ -441,47 +84,47 @@
           {
             "time": "7 PM",
             "inGame": false,
-            "precipPct": 86,
-            "tempF": 68,
+            "precipPct": 78,
+            "tempF": 70,
             "windMph": 11,
-            "gustMph": 16,
-            "windDirection": "SSW"
+            "gustMph": 17,
+            "windDirection": "SW"
           },
           {
             "time": "8 PM",
             "inGame": true,
-            "precipPct": 85,
-            "tempF": 68,
+            "precipPct": 59,
+            "tempF": 69,
             "windMph": 10,
-            "gustMph": 14,
+            "gustMph": 15,
             "windDirection": "SSW"
           },
           {
             "time": "9 PM",
             "inGame": true,
-            "precipPct": 83,
-            "tempF": 67,
-            "windMph": 8,
-            "gustMph": 12,
+            "precipPct": 61,
+            "tempF": 68,
+            "windMph": 9,
+            "gustMph": 14,
             "windDirection": "SSW"
           },
           {
             "time": "10 PM",
             "inGame": true,
             "precipPct": 59,
-            "tempF": 67,
-            "windMph": 7,
-            "gustMph": 10,
-            "windDirection": "W"
+            "tempF": 68,
+            "windMph": 8,
+            "gustMph": 13,
+            "windDirection": "SSW"
           },
           {
             "time": "11 PM",
             "inGame": false,
             "precipPct": 46,
-            "tempF": 66,
-            "windMph": 6,
-            "gustMph": 9,
-            "windDirection": "S"
+            "tempF": 67,
+            "windMph": 8,
+            "gustMph": 12,
+            "windDirection": "SW"
           }
         ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-pit-jax"

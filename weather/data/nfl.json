@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-17T08:37:28Z",
+  "generatedAt": "2026-12-17T16:43:42Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
@@ -85,7 +85,7 @@
             "time": "7 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 70,
+            "tempF": 71,
             "windMph": 4,
             "gustMph": 8,
             "windDirection": "W"
@@ -94,7 +94,7 @@
             "time": "8 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 66,
+            "tempF": 67,
             "windMph": 3,
             "gustMph": 7,
             "windDirection": "W"
@@ -105,8 +105,8 @@
             "precipPct": 0,
             "tempF": 64,
             "windMph": 2,
-            "gustMph": 5,
-            "windDirection": "W"
+            "gustMph": 6,
+            "windDirection": "WNW"
           },
           {
             "time": "10 PM",
@@ -121,9 +121,9 @@
             "time": "11 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 60,
-            "windMph": 5,
-            "gustMph": 9,
+            "tempF": 61,
+            "windMph": 4,
+            "gustMph": 8,
             "windDirection": "NNE"
           }
         ],
@@ -212,7 +212,7 @@
             "inGame": false,
             "precipPct": 0,
             "tempF": 41,
-            "windMph": 3,
+            "windMph": 4,
             "gustMph": 6,
             "windDirection": "NW"
           },
@@ -222,16 +222,16 @@
             "precipPct": 0,
             "tempF": 39,
             "windMph": 3,
-            "gustMph": 4,
+            "gustMph": 5,
             "windDirection": "NW"
           },
           {
             "time": "6 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 37,
+            "tempF": 36,
             "windMph": 2,
-            "gustMph": 3,
+            "gustMph": 4,
             "windDirection": "NW"
           }
         ],

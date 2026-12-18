@@ -517,7 +517,7 @@ body.my-teams-open .positions [data-pos="MYTEAMS"]{background:#114b3a!important;
  #shuaMyTeams{padding-top:12px!important}
 }
 </style>
-<script src="my-teams-data.js?v=20261023-2"></script><script src="my-teams-current.js?v=20261104-flaim1"></script><script src="my-teams-opponents.js?v=20261024-1"></script><script src="my-teams-injuries.js?v=20261024-1"></script><script src="kicker-profile.js?v=20261128-career-stats1"></script><script src="defense-profile.js?v=20261128-career-stats1"></script><script id="shua-my-teams-script">
+<script src="my-teams-data.js?v=20261023-2"></script><script src="my-teams-current.js?v=20261218-week15"></script><script src="my-teams-opponents.js?v=20261024-1"></script><script src="my-teams-injuries.js?v=20261024-1"></script><script src="kicker-profile.js?v=20261128-career-stats1"></script><script src="defense-profile.js?v=20261128-career-stats1"></script><script id="shua-my-teams-script">
 (()=>{
 'use strict';
 const rosterSnapshots=window.ShuaMyTeamsData.rosterSnapshots;
@@ -528,7 +528,7 @@ const waiverData=window.ShuaMyTeamsData.waiverData;
 const scheduleData=window.ShuaMyTeamsData.scheduleData||[];
 const opponentRosters=window.ShuaMyTeamsOpponents||[];
 const waiverInjuries=window.ShuaMyTeamsInjuries||[];
-const matchupLineups=window.ShuaMyTeamsMatchupLineups||[];
+const matchupLineups=[...(window.ShuaMyTeamsData.currentMatchupLineups||[]),...(window.ShuaMyTeamsMatchupLineups||[])];
 const leagueData=window.ShuaMyTeamsData.leagueData;
 const leagues=window.ShuaMyTeamsData.leagues;
 const nav=document.querySelector('.positions');
@@ -543,7 +543,7 @@ const escapeHtml=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 
 const teamIndex=leagues.map(([league,team],index)=>{const snapshot=rosterSnapshots[index]||{};const standings=leagueData.find(x=>String(x.id)===String(snapshot.id))?.standings||[];const own=standings.find(x=>String(x.teamId)===String(snapshot.team));return {league,team,index,id:snapshot.id||'',teamId:snapshot.team||'',logoUrl:own?.logoUrl||own?.logo||snapshot.logoUrl||''};}).filter(x=>!/^diddy party/i.test(x.team.trim()));
 const nflLogo=team=>{const code={JAX:'jax',LA:'lar',LAR:'lar',LAC:'lac',LV:'lv',OAK:'lv',WAS:'wsh',WSH:'wsh',GB:'gb',GNB:'gb',KC:'kc',KAN:'kc',NO:'no',NOR:'no',NE:'ne',NWE:'ne',TB:'tb',TAM:'tb',SF:'sf',SFO:'sf',NYG:'nyg',NYJ:'nyj'}[String(team||'').toUpperCase()]||String(team||'').toLowerCase();return /^[a-z]{2,3}$/.test(code)?'<img class="myteams-nfl-logo" loading="lazy" src="https://a.espncdn.com/i/teamlogos/nfl/500/'+code+'.png" alt="" onerror="this.style.display=\'none\'">':''};
-const fmt=x=>Number.isFinite(Number(x))?Number(x).toFixed(2):'—';
+const fmt=x=>x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x))?Number(x).toFixed(2):'—';
 const byeWeeks={CAR:5,KC:5,CIN:6,DET:6,MIA:6,MIN:6,BUF:7,JAX:7,LAC:7,WSH:7,WAS:7,HOU:8,NO:8,NYG:8,SF:8,PIT:9,TEN:9,CHI:10,DEN:10,PHI:10,TB:10,ATL:11,CLE:11,GB:11,LAR:11,LA:11,NE:11,SEA:11,BAL:13,IND:13,LV:13,NYJ:13,ARI:14,ARZ:14,DAL:14};
 const weeklyProjection=(p,week)=>{const value=p?.weeklyProjections?.[week]??(Number(p?.projectionWeek)===week?p?.weeklyProjection:null);return value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value))?fmt(value):'—'};
 const fantasyLogo=t=>{const url=t?.logoUrl||t?.logo;if(typeof url!=='string'||!/^https:\/\//i.test(url))return '';return '<img class="myteams-team-logo" loading="lazy" src="'+escapeHtml(url)+'" alt="" onerror="this.remove()">'};
@@ -581,7 +581,7 @@ function otherTeamHtml(item,teamId){
 }
 function matchupHtml(id){
  const l=leagueFor(id),matches=l?.matchups||[];
- if(!matches.length)return '<p class="myteams-empty">Matchups unavailable.</p>';
+ if(!matches.length)return '<p class="myteams-empty">Week '+escapeHtml(l?.week||'—')+' matchup unavailable.</p>';
  return '<p class="myteams-data-caption">Week '+escapeHtml(l.week||'current')+' · ESPN snapshot</p>'+matches.map(m=>{
  const side=(t)=>'<button class="myteams-team-open" type="button" data-myteams-team="'+escapeHtml(t?.teamId??'')+'">'+escapeHtml(t?.teamName||'—')+'</button><strong>'+fmt(t?.currentPoints??t?.totalPoints)+'</strong>';
  return '<div class="myteams-match"><div>'+side(m.home)+'</div><small>VS</small><div>'+side(m.away)+'</div></div>';
@@ -596,12 +596,12 @@ function wireHtml(id,position='ALL'){
  });
  if(!players.length)return '<p class="myteams-empty">Waiver-wire data unavailable.</p>';
  const choices=['ALL','FLEX','QB','RB','WR','TE','K','D/ST'];
- const week=leagueFor(id)?.week||7;
+ const week=waiverData.find(x=>x.id===id)?.week||window.ShuaMyTeamsData.syncedWeek||leagueFor(id)?.week;
  const eligible=players.filter(p=>position==='ALL'||(position==='FLEX'?p.position!=='QB':p.position===position));
  const hasProjections=eligible.some(p=>weeklyProjection(p,week)!=='—');
  if(hasProjections)eligible.sort((a,b)=>(Number(weeklyProjection(b,week))||-1)-(Number(weeklyProjection(a,week))||-1));
  const leaders=hasProjections?eligible.filter(p=>weeklyProjection(p,week)!=='—').slice(0,10):eligible.slice(0,10);
- return '<p class="myteams-data-caption">Week '+week+' · '+(hasProjections?'Top available players by ESPN weekly projection':'Available players · weekly projections unavailable')+'</p><div class="myteams-wire-positions">'+choices.map(k=>'<button type="button" data-myteams-wire-pos="'+k+'" aria-pressed="'+(position===k)+'">'+k+'</button>').join('')+'</div>'+(!leaders.length?'<p class="myteams-empty">No available '+escapeHtml(position)+' players in this snapshot.</p>':'<div class="myteams-compact-list"><div class="myteams-wire-line myteams-standings-line is-heading"><span>#</span><span>Player</span><span>Pos</span><span>Proj.</span><span>Status</span></div>'+leaders.map((p,i)=>{
+ return '<p class="myteams-data-caption">Week '+week+' snapshot · '+(hasProjections?'Top available players by ESPN weekly projection':'Available players · weekly projections unavailable')+'</p><div class="myteams-wire-positions">'+choices.map(k=>'<button type="button" data-myteams-wire-pos="'+k+'" aria-pressed="'+(position===k)+'">'+k+'</button>').join('')+'</div>'+(!leaders.length?'<p class="myteams-empty">No available '+escapeHtml(position)+' players in this snapshot.</p>':'<div class="myteams-compact-list"><div class="myteams-wire-line myteams-standings-line is-heading"><span>#</span><span>Player</span><span>Pos</span><span>Proj.</span><span>Status</span></div>'+leaders.map((p,i)=>{
  const status=p.acquisitionState==='waivers'?'Waivers':'FA';
  const dst=p.position==='D/ST';
  const head=dst?'<span class="myteams-defense-badge">'+nflLogo(p.team)+'</span>':p.id?'<img loading="lazy" src="https://a.espncdn.com/i/headshots/nfl/players/full/'+encodeURIComponent(p.id)+'.png" alt="" onerror="this.style.display=\'none\'">':'';
@@ -628,7 +628,7 @@ function scheduleHtml(item){
   if(!match)return '';
   const mine=String(match.home?.teamId)===tid?match.home:match.away;
   const opp=mine===match.home?match.away:match.home;
-  const score=Number(mine?.currentPoints??mine?.totalPoints),against=Number(opp?.currentPoints??opp?.totalPoints);
+  const score=mine?.currentPoints??mine?.totalPoints??null,against=opp?.currentPoints??opp?.totalPoints??null;
   const finished=w.week<liveWeek;
   const outcome=finished?(Number.isFinite(score)&&Number.isFinite(against)?score===against?'T':score>against?'W':'L':'—'):'Upcoming / Live';
   return '<div class="myteams-schedule-game"><button class="myteams-schedule-toggle" type="button" data-myteams-schedule-week="'+w.week+'" aria-expanded="false"><span class="myteams-schedule-row"><span>Week '+w.week+'</span><b class="myteams-outcome" data-result="'+escapeHtml(outcome)+'">'+escapeHtml(outcome)+'</b><span class="myteams-standing-identity">'+fantasyLogo(opp)+'<span>vs '+escapeHtml(opp?.teamName||'—')+'</span></span><strong>'+((w.week>liveWeek)?'—':fmt(score)+' – '+fmt(against))+'</strong></span></button><div class="myteams-schedule-detail" hidden></div></div>';
@@ -639,7 +639,7 @@ function scheduleGameDetail(item,week){
  const match=entry?.matchups?.find(m=>String(m.home?.teamId)===String(item.teamId)||String(m.away?.teamId)===String(item.teamId));
  const row=p=>'<div class="myteams-boxscore-player"><button type="button" class="myteams-player-open" data-myteams-player="'+escapeHtml(p.name||'')+'">'+escapeHtml(p.name||'Unknown')+'</button><strong>'+fmt(p.points)+'</strong></div>';
  if(!match)return '<p class="myteams-empty">Player-level lineup and scores were not included in the saved ESPN snapshot for Week '+week+'. Team scores are shown above.</p>';
- const side=t=>'<div><h4><button type="button" class="myteams-team-open" data-myteams-team="'+escapeHtml(t.teamId)+'">'+escapeHtml(t.teamName||'Team')+'</button></h4>'+(t.players||[]).map(row).join('')+'</div>';
+ const side=t=>!t?'<div><h4>Bye / No opponent</h4></div>':'<div><h4><button type="button" class="myteams-team-open" data-myteams-team="'+escapeHtml(t.teamId)+'">'+escapeHtml(t.teamName||'Team')+'</button></h4>'+(t.players||[]).map(row).join('')+'</div>';
  return '<div class="myteams-boxscore">'+side(match.home)+side(match.away)+'</div>';
 }
 function transactionsHtml(item){
@@ -693,6 +693,7 @@ function leagueGlance(item){
  const matchup=(league.matchups||[]).find(game=>sameTeam(game.home)||sameTeam(game.away));
  const opponent=matchup?(sameTeam(matchup.home)?matchup.away:matchup.home):null;
  const parts=[];
+ if(!opponent?.teamName)parts.push('<span class="myteams-next-opponent"><span class="shua-match-week">W'+escapeHtml(league.week||'—')+'</span><span class="shua-match-opponent">'+(matchup?'Bye / No opponent':'No matchup returned')+'</span></span>');
  if(opponent?.teamName)parts.push('<span class="myteams-next-opponent"><span class="shua-match-week">W'+escapeHtml(league.week||'—')+'</span><span class="shua-match-vs" aria-hidden="true">VS</span><span class="shua-match-opponent">'+escapeHtml(opponent.teamName)+'</span></span>');
  const own=matchup?(sameTeam(matchup.home)?matchup.home:matchup.away):null;
  const projected=team=>{const raw=team?.totalProjectedPoints;return raw===null||raw===undefined||raw===''||!Number.isFinite(Number(raw))?null:Math.max(0,Number(raw));};
@@ -709,7 +710,7 @@ function renderTeams(year){
  const current=year===2026;
  const cards=current?teamIndex.map(x=>({...x,year:2026})):pastTeams.filter(x=>x.year===year&&x.id!=='646444846'&&!/^diddy party/i.test(String(x.teamName||'').trim())).map(x=>({league:x.leagueName,team:x.teamName,year,id:x.id,teamId:x.teamId,index:-1,logoUrl:x.logoUrl||x.logo||''}));
  section.querySelector('.myteams-count').textContent=cards.length+' Teams';
- section.querySelector('.myteams-header p').textContent='Your '+year+' ESPN fantasy football leagues';
+ section.querySelector('.myteams-header p').textContent=current?'Your '+year+' ESPN fantasy football leagues · Week '+Math.max(...leagueData.map(x=>Number(x.week)||0)): 'Your '+year+' ESPN fantasy football leagues';
  section.querySelector('.myteams-grid').innerHTML=cards.map((item,i)=>'<article class="myteams-card"><button type="button" class="myteams-card-trigger" data-myteams-open="'+i+'" aria-expanded="false"><div class="myteams-league">'+escapeHtml(item.league)+'</div><div class="myteams-card-identity">'+fantasyLogo(item)+'<div class="myteams-name">'+escapeHtml(item.team)+'</div></div>'+leagueGlance(item)+(current?'':'<div class="myteams-finish">'+escapeHtml(historyFinish(item))+'</div>')+'<div class="myteams-platform">ESPN · '+year+'</div></button><div class="myteams-roster" hidden></div></article>').join('');
  section._cards=cards;
 }
@@ -742,7 +743,21 @@ function show(){document.body.classList.add('my-teams-open');section.hidden=fals
 function hide(){document.body.classList.remove('my-teams-open');section.hidden=true;button.classList.remove('active');}
 nav.addEventListener('click',e=>{const target=e.target.closest('[data-pos]');if(!target)return;if(target===button){e.preventDefault();e.stopImmediatePropagation();show();}else hide();},true);
 document.addEventListener('click',e=>{if(e.target.closest('#shuaMyTeams'))return;if(e.target.closest('#studioNav'))hide();},true);
-window.ShuaMyTeamsUI={section,teamIndex,rosterSnapshots,leagueData,
+window.ShuaMyTeamsUI={section,teamIndex,rosterSnapshots,leagueData,scheduleData,
+ refreshLeague(snapshotIndex){
+  if(Number(section.querySelector('#myTeamsYear')?.value)!==2026)return;
+  const cards=section._cards||[],index=cards.findIndex(x=>x.index===snapshotIndex);if(index<0)return;
+  const article=section.querySelectorAll('.myteams-card')[index];if(!article)return;
+  const trigger=article.querySelector('.myteams-card-trigger'),old=trigger.querySelector('.myteams-glance');if(old)old.remove();
+  const platform=trigger.querySelector('.myteams-platform');if(platform)platform.insertAdjacentHTML('beforebegin',leagueGlance(cards[index]));
+  section.querySelector('.myteams-header p').textContent='Your 2026 ESPN fantasy football leagues · Week '+Math.max(...leagueData.map(x=>Number(x.week)||0));
+  const panel=article.querySelector('.myteams-roster');if(!panel||panel.hidden||panel._previousHtml!=null)return;
+  const selected=panel.querySelector('[data-myteams-tab][aria-selected="true"]')?.dataset.myteamsTab||'roster';
+  if(!['roster','matchups','standings','schedule'].includes(selected))return;
+  const content=panel.querySelector('.myteams-tab-content');if(!content)return;
+  if(content.querySelector('.myteams-schedule-toggle[aria-expanded="true"]'))return;
+  const scroll=content.scrollTop;const html=panelHtml(cards[index],selected);if(content.innerHTML!==html)content.innerHTML=html;content.scrollTop=scroll;
+ },
  refreshOpenRoster(snapshotIndex){
   if(Number(section.querySelector('#myTeamsYear')?.value)!==2026)return;
   const cards=section._cards||[],index=cards.findIndex(x=>x.index===snapshotIndex);
@@ -761,7 +776,7 @@ if(location.hash==='#my-teams')show();
 button.addEventListener('click',()=>{if(!document.body.classList.contains('my-teams-open'))show();});
 })();
 </script>
-<script src="my-teams-live.js?v=20261112-visual13-b2"></script>
+<script src="my-teams-live.js?v=20261218-week15"></script>
 
 
 <script src="stock-data.js?v=20261026-2"></script><script src="stock.js?v=20261128-interface-weather8"></script>

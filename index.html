@@ -523,6 +523,28 @@ body.my-teams-open .positions [data-pos="MYTEAMS"]{background:#114b3a!important;
  #shuaMyTeams .myteams-header-right{justify-content:flex-start;gap:12px}
  #shuaMyTeams{padding-top:12px!important}
 }
+
+/* Compact transaction history — player identity matches the roster and wire. */
+#shuaMyTeams .myteams-move-filters{gap:4px;margin:4px 0 8px;flex-wrap:nowrap}
+#shuaMyTeams .myteams-move-filters button{padding:5px 3px;min-width:0;min-height:32px;font-size:11px}
+#shuaMyTeams .myteams-move-summary{margin:4px 0;font-size:11px;color:#9fb8ca}
+#shuaMyTeams .myteams-move-date{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:3px 2px;color:#a5bed0;font-size:11px;font-weight:750}
+#shuaMyTeams .myteams-move-date strong{color:#55e5a8;font-size:12px}
+#shuaMyTeams .myteams-transaction{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:4px 2px;border-bottom:1px solid #ffffff18}
+#shuaMyTeams .myteams-transaction .myteams-move-players{display:grid;gap:1px;margin:0;min-width:0}
+#shuaMyTeams .myteams-move-player{width:100%;display:grid;grid-template-columns:13px 30px minmax(0,1fr) auto;gap:5px;align-items:center;min-height:33px}
+#shuaMyTeams .myteams-transaction .myteams-move-sign{font-size:18px;line-height:1;font-weight:900;text-align:center;color:#55e5a8}
+#shuaMyTeams .myteams-move-player[data-direction="drop"] .myteams-move-sign{color:#ff788c}
+#shuaMyTeams .myteams-move-avatar{position:relative;width:30px;height:30px;display:flex;align-items:center;justify-content:center;flex:none;border-radius:50%;overflow:hidden;background:#15364b}
+#shuaMyTeams .myteams-move-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#15364b}#shuaMyTeams .myteams-move-avatar i{font-style:normal;font-size:10px;font-weight:800;color:#a3bdd0}
+#shuaMyTeams .myteams-move-avatar .myteams-nfl-logo{position:static;width:27px!important;height:27px!important;object-fit:contain!important}
+#shuaMyTeams .myteams-move-player b{font-size:12px;line-height:1.15;overflow-wrap:anywhere;min-width:0}
+#shuaMyTeams .myteams-move-player .myteams-move-meta{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:10px;color:#b4c9d6;font-weight:700}
+#shuaMyTeams .myteams-move-player .myteams-nfl-logo{width:18px!important;height:18px!important;flex:none}
+#shuaMyTeams .myteams-move-kind{font-size:10px;color:#9fb8ca;white-space:nowrap;text-align:right}
+#shuaMyTeams .myteams-move-kind .myteams-faab{color:#55e5a8}
+#shuaMyTeams .myteams-move-disclaimer{font-size:10px;color:#9fb8ca;margin:7px 0 0}
+@media(max-width:380px){#shuaMyTeams .myteams-move-player{grid-template-columns:11px 28px minmax(0,1fr) auto;gap:3px}#shuaMyTeams .myteams-move-avatar{width:28px;height:28px}#shuaMyTeams .myteams-move-player b{font-size:11px}#shuaMyTeams .myteams-transaction{gap:3px}#shuaMyTeams .myteams-move-kind{font-size:9px}}
 </style>
 <script src="my-teams-data.js?v=20261023-2"></script><script src="my-teams-current.js?v=20261218-week15"></script><script src="my-teams-moves.js?v=20261218-season1"></script><script src="my-teams-opponents.js?v=20261024-1"></script><script src="my-teams-injuries.js?v=20261024-1"></script><script src="kicker-profile.js?v=20261128-career-stats1"></script><script src="defense-profile.js?v=20261128-career-stats1"></script><script id="shua-my-teams-script">
 (()=>{
@@ -665,6 +687,31 @@ function scheduleGameDetail(item,week){
  const side=t=>!t?'<div><h4>Bye / No opponent</h4></div>':'<div><h4><button type="button" class="myteams-team-open" data-myteams-team="'+escapeHtml(t.teamId)+'">'+escapeHtml(t.teamName||'Team')+'</button></h4>'+(t.players||[]).map(row).join('')+'</div>';
  return '<div class="myteams-boxscore">'+side(match.home)+side(match.away)+'</div>';
 }
+
+const moveNameKey=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+// Verified player identities from the December 2026 ESPN snapshots/season data.
+// Keep a fallback so past transactions remain identifiable as weekly rosters change.
+const moveIdentityArchive={"sionevaki":["4912274","RB","DET"],"jakebates":["4689936","K","DET"],"dominiczvada":["5082424","K","NYG"],"chiefsdst":["-16012","D/ST","KC"],"malachifields":["4682648","WR","NYG"],"harrisonwallaceiii":["4699354","WR","ARI"],"joshcameron":["4879194","WR","JAX"],"joemiltoniii":["4360698","QB","PHI"],"camward":["4688380","QB","TEN"],"chigokonkwo":["4360635","TE","WSH"],"chimeredike":["4431268","WR","TEN"],"jjmccarthy":["4433970","QB","NYG"],"omarcooperjr":["4723820","WR","NYJ"],"camerondicker":["4362081","K","LAC"],"eaglesdst":["-16021","D/ST","PHI"],"markandrews":["3116365","TE","BAL"],"bonix":["4426338","QB","DEN"],"makailemon":["4870795","WR","PHI"],"jetsdst":["-16020","D/ST","NYJ"],"packersdst":["-16009","D/ST","GB"],"coreykiner":["4431431","RB","NE"],"emmettjohnson":["4832955","RB","KC"],"sethmcgowan":["4686468","RB","IND"],"bearsdst":["-16003","D/ST","CHI"],"matthewstafford":["12483","QB","LAR"],"brianthomasjr":["4432773","WR","JAX"],"jacobybrissett":["2578570","QB","BAL"],"wandalerobinson":["4569587","WR","TEN"],"bamknight":["4427728","RB","ARI"],"juwanjohnson":["3929645","TE","NO"],"titansdst":["-16010","D/ST","TEN"],"keoncoleman":["4635008","WR","BUF"],"dameonpierce":["4360238","RB","PHI"],"patriotsdst":["-16017","D/ST","NE"],"tylerloop":["4697745","K","BAL"],"jaleelmclaughlin":["4722893","RB","LAC"],"rachaadwhite":["4697815","RB","WSH"],"evanmcpherson":["4360234","K","CIN"],"antoniowilliams":["5081432","WR","WSH"],"mikewashingtonjr":["4686658","RB","LV"],"jaguarsdst":["-16030","D/ST","JAX"],"kendremiller":["4599739","RB","DAL"],"dohntemeyers":["4384852","WR","CIN"],"chrisrodriguezjr":["4362619","RB","JAX"],"ravensdst":["-16033","D/ST","BAL"],"chrisolave":["4361370","WR","NO"],"jalencoker":["4695883","WR","CAR"],"saquonbarkley":["3929630","RB","PHI"],"zayflowers":["4429615","WR","BAL"],"christianmccaffrey":["3117251","RB","SF"],"romeodunze":["4431299","WR","CHI"],"marvinharrisonjr":["4432708","WR","HOU"],"chrisgodwinjr":["3116165","WR","TB"],"panthersdst":["-16029","D/ST","CAR"],"quentinjohnston":["4429025","WR","LAC"],"buccaneersdst":["-16027","D/ST","TB"],"willreichard":["4567104","K","MIN"],"justicehill":["4038441","RB","BAL"],"patbryant":["4600981","WR","DEN"],"jasonsanders":["3124679","K","NYJ"],"jaylenwright":["4682745","RB","MIA"],"gregdulcich":["4367209","TE","MIA"],"chrisboswell":["17372","K","PIT"],"shedeursanders":["4432762","QB","CLE"],"commandersdst":["-16028","D/ST","WSH"],"tylershough":["4360689","QB","NO"],"drakemaye":["4431452","QB","NE"],"anthonyrichardsonsr":["4429084","QB","IND"],"ramsdst":["-16014","D/ST","LAR"],"kylepittssr":["4360248","TE","ATL"],"germiebernard":["4685261","WR","PIT"],"texansdst":["-16034","D/ST","HOU"],"jonahcoleman":["4702555","RB","DEN"],"tylerallgeier":["4373626","RB","ARI"],"romanwilson":["4431492","WR","PIT"],"brentonstrange":["4430539","TE","JAX"],"kcconcepcion":["4870653","WR","CLE"],"bengalsdst":["-16004","D/ST","CIN"],"kalifraymond":["2973405","WR","CHI"],"dontayvionwicks":["4428850","WR","PHI"],"broncosdst":["-16007","D/ST","DEN"],"dezhaunstribling":["4710714","WR","SF"],"michaelpittmanjr":["4035687","WR","PIT"],"marcusmariota":["2576980","QB","WAS"],"bakermayfield":["3052587","QB","TB"],"seantucker":["4430871","RB","TB"],"dylansampson":["5081397","RB","CLE"],"calebdouglas":["4869645","WR","MIA"],"jordanmason":["4360569","RB","MIN"],"davidmontgomery":["4035538","RB","HOU"],"brownsdst":["-16005","D/ST","CLE"],"joshdowns":["4688813","WR","KC"],"fernandomendoza":["4837248","QB","LV"],"ajbrown":["4047646","WR","NE"],"patrickmahomes":["3139477","QB","KC"],"jeremiyahlove":["4870808","RB","ARI"],"stefondiggs":["2976212","WR","WAS"],"quinshonjudkins":["4685702","RB","CLE"],"georgekittle":["3040151","TE","SF"],"jadarianprice":["4685512","RB","SEA"],"isaiahlikely":["4361050","TE","NYG"],"willshipley":["4431545","RB","PHI"],"kylermurray":["3917315","QB","MIN"],"kenyonsadiq":["5083315","TE","NYJ"],"kennygainwell":["4371733","RB","TB"],"vikingsdst":["-16016","D/ST","MIN"],"49ersdst":["-16025","D/ST","SF"],"terranceferguson":["4570037","TE","LAR"],"spencershrader":["4571557","K","IND"],"drewstevens":["5081335","K","WSH"],"jakeelliott":["3050478","K","PHI"],"andreszmyt":["4258620","K","CLE"],"macjones":["4241464","QB","SF"],"travishunter":["4685415","WR","JAX"],"darnellwashington":["4430802","TE","PIT"],"jonathonbrooks":["4678008","RB","CAR"],"jordanlove":["4036378","QB","GB"],"seahawksdst":["-16026","D/ST","SEA"],"tjhockenson":["4036133","TE","MIN"],"austinekeler":["3068267","RB","WSH"],"daltonschultz":["3117256","TE","HOU"],"darrenwaller":["2576925","TE","CAR"],"eliheidenreich":["5081508","RB","PIT"],"kaytronallen":["4685246","RB","MIA"],"tylerwarren":["4431459","TE","IND"],"trevorlawrence":["4360310","QB","JAX"],"alvinkamara":["3054850","RB","NO"],"demondclaiborne":["4832846","RB","MIN"],"raydavis":["4429501","RB","BUF"],"michaelmayer":["4429086","TE","LV"],"brockpurdy":["4361741","QB","SF"],"justinherbert":["4038941","QB","LAC"],"billsdst":["-16002","D/ST","BUF"],"devinsingletary":["4040761","RB","NYG"],"kalebjohnson":["4819231","RB","GB"],"rasheerice":["4428331","WR","KC"],"keenanallen":["15818","WR","SF"],"chasemclaughlin":["3150744","K","TB"],"treysmack":["4869461","K","GB"],"djmoore":["3915416","WR","BUF"],"buckyirving":["4596448","RB","TB"],"christianwatson":["4248528","WR","GB"],"braelonallen":["4685247","RB","NYJ"],"falconsdst":["-16001","D/ST","ATL"],"treharris":["4686612","WR","LAC"],"orondegadsden":["4595342","TE","LAC"],"mikegesicki":["3116164","TE","CIN"],"tommytremble":["4372780","TE","CAR"],"adonaimitchell":["4597500","WR","NYJ"],"deshaunwatson":["3122840","QB","CLE"],"alecpierce":["4360078","WR","IND"],"malikwillis":["4242512","QB","MIA"],"audricestime":["4569682","RB","NO"],"tyjaespears":["4428557","RB","TEN"],"jakeferguson":["4242355","TE","DAL"],"brianrobinsonjr":["4241474","RB","ATL"],"tylerhigbee":["2573401","TE","LAR"],"tylerbass":["3917232","K","BUF"],"romeodoubs":["4361432","WR","NE"],"konatamumpfield":["4710855","WR","LAR"],"jordyntyson":["4880281","WR","NO"],"carnelltate":["4871023","WR","TEN"],"jakobilane":["4870847","WR","BAL"],"jaylenwarren":["4569987","RB","PIT"],"bryceyoung":["4685720","QB","CAR"],"kirkcousins":["14880","QB","MIN"],"jalennailor":["4382466","WR","LV"],"cyrusallen":["4912218","WR","KC"],"ricodowdle":["4038815","RB","PIT"],"colbyparkinson":["4242557","TE","LAR"],"drakelondon":["4426502","WR","ATL"],"parkerwashington":["4432620","WR","JAX"],"jaredgoff":["3046779","QB","DET"],"deebosamuelsr":["3126486","WR","SF"],"tyronetracyjr":["4360516","RB","NYG"],"marshawnlloyd":["4429023","RB","GB"],"kaelonblack":["4696044","RB","SF"],"elicayomanor":["4883647","WR","TEN"],"chargersdst":["-16024","D/ST","LAC"],"joshallen":["3918298","QB","BUF"],"tutuatwell":["4360797","WR","LAR"],"jackbech":["4603186","WR","LV"],"patfreiermuth":["4361411","TE","PIT"],"chrisbell":["4869961","WR","MIA"],"rashidshaheed":["4032473","WR","SEA"],"dallasgoedert":["3121023","TE","PHI"],"emanuelwilson":["4887558","RB","SEA"],"joshjacobs":["4047365","RB","GB"],"steelersdst":["-16023","D/ST","PIT"],"camlittle":["4686361","K","JAX"],"raidersdst":["-16013","D/ST","LV"],"ajbarner":["4576297","TE","SEA"],"cairosantos":["17427","K","CHI"],"nicocollins":["4258173","WR","HOU"],"pukanacua":["4426515","WR","LAR"],"chadryland":["4363538","K","ARI"],"devaughnvele":["4569559","WR","NO"],"demariodouglas":["4427095","WR","NE"],"blakegrupe":["4259619","K","LAR"],"olliegordonii":["4711533","RB","MIA"],"colstonloveland":["4723086","TE","CHI"],"kendrickbourne":["3045523","WR","ARI"],"rashodbateman":["4360939","WR","BAL"],"jalenmcmillan":["4430834","WR","TB"]};
+function moveIdentityIndex(){
+ const map=new Map();
+ const put=p=>{const k=moveNameKey(p?.name);if(k&&!map.has(k))map.set(k,[p.id||'',p.pos||p.position||'',p.nfl||p.team||'']);};
+ rosterSnapshots.forEach(x=>(x.roster||[]).forEach(put));
+ waiverData.forEach(x=>(x.players||[]).forEach(put));
+ for(const [k,v] of Object.entries(moveIdentityArchive))if(!map.has(k))map.set(k,v);
+ opponentRosters.forEach(x=>(x.roster||[]).forEach(put));
+ return map;
+}
+function movePlayerHtml(name,direction,index){
+ const live=window.ShuaEspnLive?.getPlayerByName?.(name);
+ const fallback=index.get(moveNameKey(name))||[];
+ const id=String(fallback[0]||live?.id||''),position=String(fallback[1]||live?.position||''),team=String(fallback[2]||live?.team||'');
+ const dst=position==='D/ST'||position==='DST'||/D\/ST/i.test(name);
+ const pos=dst?'D/ST':position;
+ const initials=name.split(/\s+/).map(n=>n[0]||'').slice(0,2).join('');
+ const face=dst?nflLogo(team):'<i aria-hidden="true">'+escapeHtml(initials)+'</i>'+(id&&/^\d+$/.test(id)?'<img loading="lazy" src="https://a.espncdn.com/i/headshots/nfl/players/full/'+encodeURIComponent(id)+'.png" alt="" onerror="this.style.display=\'none\'">':'');
+ return '<button type="button" class="myteams-player-open myteams-move-player" data-direction="'+direction+'" data-myteams-player="'+escapeHtml(name)+'" data-myteams-player-id="'+escapeHtml(id)+'" data-myteams-player-pos="'+escapeHtml(pos)+'" data-myteams-player-team="'+escapeHtml(team)+'" aria-label="'+(direction==='add'?'Added ':'Dropped ')+escapeHtml(name)+(pos?', '+escapeHtml(pos):'')+(team?', '+escapeHtml(team):'')+'"><span class="myteams-move-sign" aria-hidden="true">'+(direction==='add'?'+':'−')+'</span><span class="myteams-move-avatar">'+face+'</span><b>'+escapeHtml(name)+'</b><span class="myteams-move-meta">'+(dst?'':nflLogo(team))+escapeHtml(pos)+'</span></button>';
+}
+
 function transactionsHtml(item){
  if(item.year!==2026)return '<p class="myteams-empty">Historical transactions have not been loaded.</p>';
  const entry=transactionData.find(x=>String(x.id)===String(item.id));
@@ -677,17 +724,24 @@ function transactionsHtml(item){
  const types=[['all','All'],['waiver','Waivers'],['add','Adds'],['drop','Drops'],['trade','Trades']];
  const filter=movesFilter.get(itemKey(item))||'all';
  const visible=filter==='all'?moves:moves.filter(x=>x.type===filter);
- const note=archive?' · Preseason–Week '+archive.throughWeek+' retrieved'+(archive.tradeCoveragePartial&&['all','trade'].includes(filter)?' · Some trade details unavailable':''):(entry?.truncated?' · Latest 100 results':' · Available snapshot');
- const caption='<p class="myteams-data-caption">'+visible.length+' completed '+(filter==='all'?'moves':types.find(t=>t[0]===filter)?.[1]?.toLowerCase()||'moves')+note+'</p>';
+
+ const countLabel=filter==='all'?'moves':types.find(t=>t[0]===filter)?.[1]?.toLowerCase()||'moves';
+ const caption='<p class="myteams-move-summary">'+visible.length+' '+countLabel+(archive?' · Through Week '+archive.throughWeek:entry?.truncated?' · Latest 100 results':'')+'</p>';
  const filters='<div class="myteams-move-filters" role="group" aria-label="Filter season moves">'+types.map(([key,label])=>'<button type="button" data-myteams-move-filter="'+key+'" aria-pressed="'+(filter===key)+'">'+label+'</button>').join('')+'</div>';
- let previousWeek=null;
+ const index=moveIdentityIndex();
+ let previousWeek=null,previousDate=null;
  const row=x=>{
-  const week=Number.isInteger(x.week)?x.week:null;
-  const group=week!==previousWeek&&week!==null?'<span class="myteams-move-week">'+(week===0?'Preseason':'Week '+week)+'</span>':'';
-  previousWeek=week;
-  return group+'<div class="myteams-transaction"><small>'+escapeHtml(x.date||'')+' · '+escapeHtml(({waiver:'Waiver',add:'Free agent add',drop:'Drop',trade:'Trade'})[x.type]||x.type||'Move')+(Number(x.faab)>0?' · <span class="myteams-faab">$'+escapeHtml(x.faab)+' FAAB</span>':'')+'</small><div>'+(x.added?.length?'<b>Added: '+escapeHtml(x.added.join(', '))+'</b>':'')+(x.dropped?.length?'<span>Dropped: '+escapeHtml(x.dropped.join(', '))+'</span>':'')+(x.type==='trade'&&!x.added?.length&&!x.dropped?.length?'<span>Trade completed · player details unavailable</span>':'')+'</div></div>';
+  const week=Number.isInteger(x.week)?x.week:null,date=x.date||'';
+  const changedWeek=week!==previousWeek,changedDate=date!==previousDate;
+  const formatDate=s=>{const d=new Date(s+'T12:00:00');return Number.isNaN(d.getTime())?s:d.toLocaleDateString('en-US',{month:'short',day:'numeric'});};
+  const group=(changedWeek||changedDate)?'<div class="myteams-move-date">'+(changedWeek&&week!==null?'<strong>'+(week===0?'Preseason':'Week '+week)+'</strong>':'')+'<span>'+escapeHtml(formatDate(date))+'</span></div>':'';
+  previousWeek=week;previousDate=date;
+  const players=(x.added||[]).map(n=>movePlayerHtml(n,'add',index)).join('')+(x.dropped||[]).map(n=>movePlayerHtml(n,'drop',index)).join('');
+  const kind=filter==='all'?({waiver:'Waiver',add:'FA add',drop:'Drop',trade:'Trade'})[x.type]||'':'';
+  return group+'<div class="myteams-transaction"><div class="myteams-move-players">'+(players||'<span>Player details unavailable</span>')+'</div><span class="myteams-move-kind">'+escapeHtml(kind)+(Number(x.faab)>0?(kind?' · ':'')+'<span class="myteams-faab">$'+escapeHtml(x.faab)+'</span>':'')+'</span></div>';
  };
- return caption+filters+(visible.length?visible.map(row).join(''):'<p class="myteams-empty">No completed moves in this filter.</p>');
+ const caveat=archive?.tradeCoveragePartial&&['all','trade'].includes(filter)?'<p class="myteams-move-disclaimer">Some trade details unavailable.</p>':'';
+ return caption+filters+(visible.length?visible.map(row).join(''):'<p class="myteams-empty">No completed moves in this filter.</p>')+caveat;
 }
 function panelHtml(item,tab){
  if(item.year!==2026){const archive=historicalData.find(x=>x.id===item.id&&x.year===item.year&&x.teamId===String(item.teamId));if(tab==='roster')return rosterHtml(-1,archive);if(tab==='standings')return archive?.standings?.length?standingsTable(archive.standings,item):'<p class="myteams-empty">Historical standings unavailable.</p>';return '<p class="myteams-empty">Historical matchup and waiver snapshots not available for this year.</p>';}

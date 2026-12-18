@@ -429,6 +429,13 @@ body.my-teams-open .positions [data-pos="MYTEAMS"]{background:#114b3a!important;
 #shuaMyTeams .myteams-standings-line>span:not(:nth-child(2)){text-align:right}
 #shuaMyTeams .myteams-standings-line .myteams-rank{color:#55e5a8;font-weight:900;text-align:left!important}
 #shuaMyTeams .myteams-standings-line.is-heading{color:#9ab8cd;font-size:9px;font-weight:850;padding-bottom:5px}
+#shuaMyTeams [data-myteams-standings-sort]{display:inline-flex;justify-content:flex-end;align-items:center;gap:3px;padding:5px 0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;white-space:nowrap;min-height:30px;width:100%}
+#shuaMyTeams [data-myteams-standings-sort][aria-pressed="true"]{color:#55e5a8}
+#shuaMyTeams [data-myteams-standings-sort]:focus-visible{outline:2px solid #55e5a8;outline-offset:2px}
+#shuaMyTeams .myteams-move-filters{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0 10px}
+#shuaMyTeams .myteams-move-filters button{flex:1 1 auto;border:1px solid #395f74;border-radius:7px;padding:7px 9px;background:#102a3d;color:#c5dae7;font:inherit;font-size:12px;font-weight:750;cursor:pointer;min-height:34px}
+#shuaMyTeams .myteams-move-filters button[aria-pressed="true"]{border-color:#55e5a8;color:#55e5a8;background:#1b433d}
+#shuaMyTeams .myteams-move-week{display:block;margin:14px 0 5px;color:#93b9ca;font-size:12px;font-weight:850}
 #shuaMyTeams .myteams-team-open{border:0;background:transparent;color:inherit;display:flex;align-items:center;gap:6px;min-width:0;text-align:left;padding:0;font-weight:800;font-size:11px;cursor:pointer}
 #shuaMyTeams .myteams-team-open:hover,#shuaMyTeams .myteams-player-open:hover{color:#55e5a8}
 #shuaMyTeams .myteams-team-open .myteams-team-logo{width:22px;height:22px}
@@ -517,11 +524,14 @@ body.my-teams-open .positions [data-pos="MYTEAMS"]{background:#114b3a!important;
  #shuaMyTeams{padding-top:12px!important}
 }
 </style>
-<script src="my-teams-data.js?v=20261023-2"></script><script src="my-teams-current.js?v=20261218-week15"></script><script src="my-teams-opponents.js?v=20261024-1"></script><script src="my-teams-injuries.js?v=20261024-1"></script><script src="kicker-profile.js?v=20261128-career-stats1"></script><script src="defense-profile.js?v=20261128-career-stats1"></script><script id="shua-my-teams-script">
+<script src="my-teams-data.js?v=20261023-2"></script><script src="my-teams-current.js?v=20261218-week15"></script><script src="my-teams-moves.js?v=20261218-season1"></script><script src="my-teams-opponents.js?v=20261024-1"></script><script src="my-teams-injuries.js?v=20261024-1"></script><script src="kicker-profile.js?v=20261128-career-stats1"></script><script src="defense-profile.js?v=20261128-career-stats1"></script><script id="shua-my-teams-script">
 (()=>{
 'use strict';
 const rosterSnapshots=window.ShuaMyTeamsData.rosterSnapshots;
 const transactionData=window.ShuaMyTeamsData.transactionData;
+const fullSeasonMoves=window.ShuaMyTeamsSeasonMoves||[];
+const standingsSort=new Map(),movesFilter=new Map();
+const itemKey=item=>String(item.id)+'|'+String(item.year)+'|'+String(item.teamId);
 const historicalData=window.ShuaMyTeamsData.historicalData;
 const pastTeams=window.ShuaMyTeamsData.pastTeams;
 const waiverData=window.ShuaMyTeamsData.waiverData;
@@ -565,13 +575,26 @@ const rosterHtml=(index,archive)=>{
  }).join('');
 };
 const leagueFor=id=>leagueData.find(x=>x.id===id);
-function standingsTable(standings){
+function standingsTable(standings,item){
  if(!standings.length)return '<p class="myteams-empty">Standings unavailable.</p>';
- const sorted=[...standings].sort((a,b)=>(a.rank??99)-(b.rank??99));
+ const sort=standingsSort.get(itemKey(item))||{field:'rank',direction:'asc'};
+ const rank=(a,b)=>(a.rank??99)-(b.rank??99);
+ const num=x=>x===null||x===undefined||x===''||!Number.isFinite(Number(x))?null:Number(x);
+ const sorted=[...standings].sort((a,b)=>{
+  if(sort.field==='rank')return rank(a,b);
+  const av=num(a[sort.field]),bv=num(b[sort.field]);
+  if(av===null||bv===null)return av===bv?rank(a,b):av===null?1:-1;
+  return (sort.direction==='asc'?av-bv:bv-av)||rank(a,b);
+ });
+ const header=(field,label)=>{
+  const active=sort.field===field;
+  const next=active&&sort.direction==='desc'?'smallest to largest':'largest to smallest';
+  return '<span><button type="button" data-myteams-standings-sort="'+field+'" aria-pressed="'+active+'" aria-label="Sort '+label+' '+next+'" title="Sort '+label+' '+next+'">'+label+' <span aria-hidden="true">'+(active?(sort.direction==='desc'?'▼':'▲'):'↕')+'</span></button></span>';
+ };
  const row=t=>'<div class="myteams-standings-line"><span class="myteams-rank">'+escapeHtml(t.rank??'—')+'</span><button class="myteams-team-open" type="button" data-myteams-team="'+escapeHtml(t.teamId??'')+'">'+fantasyLogo(t)+'<span>'+escapeHtml(t.teamName||'Unknown')+'</span></button><span>'+escapeHtml((t.wins??'—')+'–'+(t.losses??'—')+'–'+(t.ties??0))+'</span><span>'+fmt(t.pointsFor)+'</span><span>'+fmt(t.pointsAgainst)+'</span></div>';
- return '<div class="myteams-compact-list"><div class="myteams-standings-line is-heading"><span>#</span><span>Team</span><span>W–L–T</span><span>PF</span><span>PA</span></div>'+sorted.map(row).join('')+'</div>';
+ return '<div class="myteams-compact-list"><div class="myteams-standings-line is-heading"><span>#</span><span>Team</span><span>W–L–T</span>'+header('pointsFor','PF')+header('pointsAgainst','PA')+'</div>'+sorted.map(row).join('')+'</div>';
 }
-function standingHtml(id){return standingsTable(leagueFor(id)?.standings||[]);}
+function standingHtml(item){return standingsTable(leagueFor(item.id)?.standings||[],item);}
 function otherTeamHtml(item,teamId){
  const entry=item.year===2026?opponentRosters.find(x=>x.id===item.id&&String(x.teamId)===String(teamId)):null;
  const title=entry?.teamName||leagueFor(item.id)?.standings?.find(x=>String(x.teamId)===String(teamId))?.teamName||'Team';
@@ -644,15 +667,32 @@ function scheduleGameDetail(item,week){
 }
 function transactionsHtml(item){
  if(item.year!==2026)return '<p class="myteams-empty">Historical transactions have not been loaded.</p>';
- const entry=transactionData.find(x=>x.id===item.id);
- const tx=(entry?.tx||[]).filter(x=>['complete','completed','executed','approved','processed'].includes(String(x.status||'').toLowerCase()));
- if(!tx.length)return '<p class="myteams-empty">No recent team moves in the retrieved window.</p>';
- return '<p class="myteams-data-caption">Completed ESPN moves · '+(entry.truncated?'Latest 100 results':'Available snapshot')+'</p>'+tx.map(x=>'<div class="myteams-transaction"><small>'+escapeHtml(x.date||'')+' · '+escapeHtml(x.type||'Move')+(Number(x.faab)>0?' · <span class="myteams-faab">$'+escapeHtml(x.faab)+' FAAB</span>':'')+'</small><div>'+(x.added?.length?'<b>Added: '+escapeHtml(x.added.join(', '))+'</b>':'')+(x.dropped?.length?'<span>Dropped: '+escapeHtml(x.dropped.join(', '))+'</span>':'')+(x.type==='trade'&&!x.added?.length?'<span>Trade completed · player details unavailable</span>':'')+'</div></div>').join('');
+ const entry=transactionData.find(x=>String(x.id)===String(item.id));
+ const archive=fullSeasonMoves.find(x=>String(x.id)===String(item.id)&&String(x.teamId)===String(item.teamId));
+ const completed=x=>['complete','completed','executed','approved','processed'].includes(String(x.status||'').toLowerCase())&&['add','drop','waiver','trade'].includes(String(x.type||'').toLowerCase());
+ const signature=t=>[t.date,t.type,(t.added||[]).join('|'),(t.dropped||[]).join('|')].join('::');
+ const saved=(archive?.tx||[]).filter(completed),seen=new Set(saved.map(signature));
+ const recent=(entry?.tx||[]).filter(x=>completed(x)&&(!archive||String(x.date||'')>=archive.asOf)&&!seen.has(signature(x)));
+ const moves=[...recent,...saved].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(Number(b.timestamp)||0)-(Number(a.timestamp)||0));
+ const types=[['all','All'],['waiver','Waivers'],['add','Adds'],['drop','Drops'],['trade','Trades']];
+ const filter=movesFilter.get(itemKey(item))||'all';
+ const visible=filter==='all'?moves:moves.filter(x=>x.type===filter);
+ const note=archive?' · Preseason–Week '+archive.throughWeek+' retrieved'+(archive.tradeCoveragePartial&&['all','trade'].includes(filter)?' · Some trade details unavailable':''):(entry?.truncated?' · Latest 100 results':' · Available snapshot');
+ const caption='<p class="myteams-data-caption">'+visible.length+' completed '+(filter==='all'?'moves':types.find(t=>t[0]===filter)?.[1]?.toLowerCase()||'moves')+note+'</p>';
+ const filters='<div class="myteams-move-filters" role="group" aria-label="Filter season moves">'+types.map(([key,label])=>'<button type="button" data-myteams-move-filter="'+key+'" aria-pressed="'+(filter===key)+'">'+label+'</button>').join('')+'</div>';
+ let previousWeek=null;
+ const row=x=>{
+  const week=Number.isInteger(x.week)?x.week:null;
+  const group=week!==previousWeek&&week!==null?'<span class="myteams-move-week">'+(week===0?'Preseason':'Week '+week)+'</span>':'';
+  previousWeek=week;
+  return group+'<div class="myteams-transaction"><small>'+escapeHtml(x.date||'')+' · '+escapeHtml(({waiver:'Waiver',add:'Free agent add',drop:'Drop',trade:'Trade'})[x.type]||x.type||'Move')+(Number(x.faab)>0?' · <span class="myteams-faab">$'+escapeHtml(x.faab)+' FAAB</span>':'')+'</small><div>'+(x.added?.length?'<b>Added: '+escapeHtml(x.added.join(', '))+'</b>':'')+(x.dropped?.length?'<span>Dropped: '+escapeHtml(x.dropped.join(', '))+'</span>':'')+(x.type==='trade'&&!x.added?.length&&!x.dropped?.length?'<span>Trade completed · player details unavailable</span>':'')+'</div></div>';
+ };
+ return caption+filters+(visible.length?visible.map(row).join(''):'<p class="myteams-empty">No completed moves in this filter.</p>');
 }
 function panelHtml(item,tab){
- if(item.year!==2026){const archive=historicalData.find(x=>x.id===item.id&&x.year===item.year&&x.teamId===String(item.teamId));if(tab==='roster')return rosterHtml(-1,archive);if(tab==='standings')return archive?.standings?.length?standingsTable(archive.standings):'<p class="myteams-empty">Historical standings unavailable.</p>';return '<p class="myteams-empty">Historical matchup and waiver snapshots not available for this year.</p>';}
+ if(item.year!==2026){const archive=historicalData.find(x=>x.id===item.id&&x.year===item.year&&x.teamId===String(item.teamId));if(tab==='roster')return rosterHtml(-1,archive);if(tab==='standings')return archive?.standings?.length?standingsTable(archive.standings,item):'<p class="myteams-empty">Historical standings unavailable.</p>';return '<p class="myteams-empty">Historical matchup and waiver snapshots not available for this year.</p>';}
  if(tab==='roster')return matchupScoreboard(item)+rosterHtml(item.index);
- if(tab==='standings')return standingHtml(item.id);
+ if(tab==='standings')return standingHtml(item);
  if(tab==='schedule')return scheduleHtml(item);
  if(tab==='transactions')return transactionsHtml(item);
  if(tab==='matchups')return matchupHtml(item.id);
@@ -725,6 +765,14 @@ section.addEventListener('click',e=>{
  const team=e.target.closest('[data-myteams-team]');if(team){const holder=team.closest('.myteams-roster'),item=section._cards[Number(holder?.dataset.index)];if(item){const content=holder.querySelector('.myteams-tab-content');holder._previousHtml=content.innerHTML;content.innerHTML=otherTeamHtml(item,team.dataset.myteamsTeam);}return;}
  const game=e.target.closest('[data-myteams-schedule-week]');if(game){const holder=game.closest('.myteams-roster'),item=section._cards[Number(holder?.dataset.index)],detail=game.nextElementSibling;if(item&&detail){const expand=detail.hidden;holder.querySelectorAll('.myteams-schedule-detail').forEach(x=>x.hidden=true);holder.querySelectorAll('[data-myteams-schedule-week]').forEach(x=>x.setAttribute('aria-expanded','false'));if(expand){detail.innerHTML=scheduleGameDetail(item,Number(game.dataset.myteamsScheduleWeek));detail.hidden=false;game.setAttribute('aria-expanded','true');}}return;}
  const wirePosition=e.target.closest('[data-myteams-wire-pos]');if(wirePosition){const holder=wirePosition.closest('.myteams-roster'),item=section._cards[Number(holder?.dataset.index)];if(item)holder.querySelector('.myteams-tab-content').innerHTML=wireHtml(item.id,wirePosition.dataset.myteamsWirePos);return;}
+ const sortButton=e.target.closest('[data-myteams-standings-sort]');
+ if(sortButton){const holder=sortButton.closest('.myteams-roster'),item=section._cards[Number(holder?.dataset.index)],field=sortButton.dataset.myteamsStandingsSort;if(!item||!['pointsFor','pointsAgainst'].includes(field))return;
+  const key=itemKey(item),previous=standingsSort.get(key);standingsSort.set(key,{field,direction:previous?.field===field&&previous.direction==='desc'?'asc':'desc'});
+  const content=holder.querySelector('.myteams-tab-content');content.innerHTML=panelHtml(item,'standings');content.querySelector('[data-myteams-standings-sort="'+field+'"]')?.focus({preventScroll:true});return;}
+ const moveFilter=e.target.closest('[data-myteams-move-filter]');
+ if(moveFilter){const holder=moveFilter.closest('.myteams-roster'),item=section._cards[Number(holder?.dataset.index)];if(!item)return;
+  const value=moveFilter.dataset.myteamsMoveFilter;if(!['all','waiver','add','drop','trade'].includes(value))return;movesFilter.set(itemKey(item),value);
+  const content=holder.querySelector('.myteams-tab-content');content.innerHTML=transactionsHtml(item);content.querySelector('[data-myteams-move-filter="'+value+'"]')?.focus({preventScroll:true});return;}
  const tab=e.target.closest('[data-myteams-tab]');
  if(tab){const holder=tab.closest('.myteams-roster'),item=section._cards[Number(holder?.dataset.index)];if(!item)return;holder.querySelectorAll('[data-myteams-tab]').forEach(el=>el.setAttribute('aria-selected',String(el===tab)));holder.querySelector('.myteams-tab-content').innerHTML=panelHtml(item,tab.dataset.myteamsTab);return;}
  const trigger=e.target.closest('[data-myteams-open]');if(!trigger)return;

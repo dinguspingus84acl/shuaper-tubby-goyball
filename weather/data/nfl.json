@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-18T22:13:12Z",
+  "generatedAt": "2026-12-19T01:26:00Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
@@ -97,7 +97,7 @@
             "tempF": 38,
             "windMph": 3,
             "gustMph": 5,
-            "windDirection": "NW"
+            "windDirection": "NNW"
           },
           {
             "time": "6 PM",
@@ -106,7 +106,7 @@
             "tempF": 36,
             "windMph": 3,
             "gustMph": 5,
-            "windDirection": "WNW"
+            "windDirection": "NW"
           },
           {
             "time": "7 PM",
@@ -115,7 +115,7 @@
             "tempF": 34,
             "windMph": 3,
             "gustMph": 5,
-            "windDirection": "NW"
+            "windDirection": "WNW"
           },
           {
             "time": "8 PM",
@@ -124,7 +124,7 @@
             "tempF": 33,
             "windMph": 3,
             "gustMph": 5,
-            "windDirection": "NNW"
+            "windDirection": "NW"
           }
         ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-sea-phi"
@@ -210,16 +210,16 @@
           {
             "time": "7 PM",
             "inGame": false,
-            "precipPct": 8,
+            "precipPct": 15,
             "tempF": 30,
             "windMph": 4,
             "gustMph": 8,
-            "windDirection": "SSW"
+            "windDirection": "SW"
           },
           {
             "time": "8 PM",
             "inGame": true,
-            "precipPct": 11,
+            "precipPct": 13,
             "tempF": 29,
             "windMph": 4,
             "gustMph": 10,
@@ -228,7 +228,7 @@
           {
             "time": "9 PM",
             "inGame": true,
-            "precipPct": 16,
+            "precipPct": 6,
             "tempF": 30,
             "windMph": 5,
             "gustMph": 12,
@@ -237,7 +237,7 @@
           {
             "time": "10 PM",
             "inGame": true,
-            "precipPct": 12,
+            "precipPct": 13,
             "tempF": 30,
             "windMph": 6,
             "gustMph": 14,
@@ -246,7 +246,7 @@
           {
             "time": "11 PM",
             "inGame": false,
-            "precipPct": 7,
+            "precipPct": 12,
             "tempF": 30,
             "windMph": 6,
             "gustMph": 15,
@@ -340,7 +340,7 @@
             "tempF": 42,
             "windMph": 7,
             "gustMph": 13,
-            "windDirection": "SW"
+            "windDirection": "WSW"
           },
           {
             "time": "1 PM",
@@ -349,7 +349,7 @@
             "tempF": 44,
             "windMph": 8,
             "gustMph": 14,
-            "windDirection": "SW"
+            "windDirection": "WSW"
           },
           {
             "time": "2 PM",
@@ -376,7 +376,7 @@
             "tempF": 46,
             "windMph": 7,
             "gustMph": 13,
-            "windDirection": "SSW"
+            "windDirection": "SW"
           }
         ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-atl-was"
@@ -718,7 +718,7 @@
             "tempF": 38,
             "windMph": 6,
             "gustMph": 11,
-            "windDirection": "WSW"
+            "windDirection": "W"
           },
           {
             "time": "1 PM",
@@ -736,7 +736,7 @@
             "tempF": 41,
             "windMph": 7,
             "gustMph": 13,
-            "windDirection": "WSW"
+            "windDirection": "W"
           },
           {
             "time": "3 PM",
@@ -1240,7 +1240,7 @@
             "tempF": 64,
             "windMph": 6,
             "gustMph": 9,
-            "windDirection": "NNE"
+            "windDirection": "NE"
           },
           {
             "time": "3 PM",
@@ -1375,7 +1375,16 @@
             "tempF": 72,
             "windMph": 2,
             "gustMph": 5,
-            "windDirection": "ESE"
+            "windDirection": "SE"
+          },
+          {
+            "time": "7 PM",
+            "inGame": false,
+            "precipPct": 0,
+            "tempF": 70,
+            "windMph": 2,
+            "gustMph": 3,
+            "windDirection": "SE"
           }
         ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-nyj-ari"
@@ -1490,6 +1499,15 @@
             "inGame": true,
             "precipPct": 0,
             "tempF": 71,
+            "windMph": 8,
+            "gustMph": 13,
+            "windDirection": "S"
+          },
+          {
+            "time": "7 PM",
+            "inGame": false,
+            "precipPct": 0,
+            "tempF": 69,
             "windMph": 8,
             "gustMph": 13,
             "windDirection": "S"

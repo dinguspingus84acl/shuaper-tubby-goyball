@@ -1,139 +1,13 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-20T12:39:41Z",
+  "generatedAt": "2026-12-20T18:38:49Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
     {
-      "id": "msw-2026-12-20-atl-was",
-      "week": 15,
-      "kickoffUtc": "2026-12-20T18:00:00Z",
-      "away": {
-        "abbr": "ATL",
-        "name": "Atlanta Falcons",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
-      },
-      "home": {
-        "abbr": "WAS",
-        "name": "Washington Commanders",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
-      },
-      "venue": "Northwest Stadium",
-      "city": "Landover, MD",
-      "indoor": false,
-      "forecast": {
-        "tempF": 46,
-        "precipPct": 1,
-        "precipType": "Rain",
-        "windMph": 7,
-        "gustMph": 13,
-        "windDirection": "SW",
-        "hourly": [
-          {
-            "time": "12 PM",
-            "inGame": false,
-            "sky": "sun",
-            "precipPct": 2,
-            "tempF": 44,
-            "windMph": 7,
-            "gustMph": 12,
-            "windDirection": "SW"
-          },
-          {
-            "time": "1 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 1,
-            "tempF": 46,
-            "windMph": 7,
-            "gustMph": 13,
-            "windDirection": "SW"
-          },
-          {
-            "time": "2 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 1,
-            "tempF": 47,
-            "windMph": 7,
-            "gustMph": 12,
-            "windDirection": "SW"
-          },
-          {
-            "time": "3 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 1,
-            "tempF": 48,
-            "windMph": 7,
-            "gustMph": 10,
-            "windDirection": "SW"
-          },
-          {
-            "time": "4 PM",
-            "inGame": false,
-            "sky": "sun",
-            "precipPct": 1,
-            "tempF": 47,
-            "windMph": 6,
-            "gustMph": 10,
-            "windDirection": "SW"
-          }
-        ],
-        "nbmHourly": [
-          {
-            "time": "12 PM",
-            "inGame": false,
-            "precipPct": 1,
-            "tempF": 45,
-            "windMph": 6,
-            "gustMph": 11,
-            "windDirection": "SW"
-          },
-          {
-            "time": "1 PM",
-            "inGame": true,
-            "precipPct": 1,
-            "tempF": 47,
-            "windMph": 7,
-            "gustMph": 12,
-            "windDirection": "SW"
-          },
-          {
-            "time": "2 PM",
-            "inGame": true,
-            "precipPct": 1,
-            "tempF": 48,
-            "windMph": 6,
-            "gustMph": 11,
-            "windDirection": "SW"
-          },
-          {
-            "time": "3 PM",
-            "inGame": true,
-            "precipPct": 1,
-            "tempF": 49,
-            "windMph": 6,
-            "gustMph": 11,
-            "windDirection": "SW"
-          },
-          {
-            "time": "4 PM",
-            "inGame": false,
-            "precipPct": 1,
-            "tempF": 48,
-            "windMph": 5,
-            "gustMph": 9,
-            "windDirection": "SW"
-          }
-        ],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-atl-was"
-      }
-    },
-    {
       "id": "msw-2026-12-20-bal-pit",
       "week": 15,
-      "kickoffUtc": "2026-12-20T18:00:00Z",
+      "kickoffUtc": "2026-12-20T18:02:00Z",
       "away": {
         "abbr": "BAL",
         "name": "Baltimore Ravens",
@@ -148,61 +22,61 @@
       "city": "Pittsburgh, PA",
       "indoor": false,
       "forecast": {
-        "tempF": 42,
-        "precipPct": 3,
+        "tempF": 43,
+        "precipPct": 2,
         "precipType": "Rain",
-        "windMph": 12,
-        "gustMph": 20,
+        "windMph": 10,
+        "gustMph": 18,
         "windDirection": "SW",
         "hourly": [
           {
             "time": "12 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 3,
+            "precipPct": 1,
             "tempF": 41,
-            "windMph": 12,
-            "gustMph": 20,
-            "windDirection": "SW"
+            "windMph": 7,
+            "gustMph": 14,
+            "windDirection": "S"
           },
           {
             "time": "1 PM",
             "inGame": true,
             "sky": "sun",
             "precipPct": 2,
-            "tempF": 42,
-            "windMph": 12,
-            "gustMph": 20,
+            "tempF": 43,
+            "windMph": 10,
+            "gustMph": 18,
             "windDirection": "SW"
           },
           {
             "time": "2 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 2,
+            "precipPct": 1,
             "tempF": 44,
-            "windMph": 12,
-            "gustMph": 21,
+            "windMph": 10,
+            "gustMph": 18,
             "windDirection": "SW"
           },
           {
             "time": "3 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 3,
+            "precipPct": 1,
             "tempF": 44,
-            "windMph": 12,
-            "gustMph": 20,
+            "windMph": 10,
+            "gustMph": 18,
             "windDirection": "SW"
           },
           {
             "time": "4 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 3,
+            "precipPct": 1,
             "tempF": 44,
-            "windMph": 10,
-            "gustMph": 18,
+            "windMph": 9,
+            "gustMph": 17,
             "windDirection": "SW"
           }
         ],
@@ -210,46 +84,46 @@
           {
             "time": "12 PM",
             "inGame": false,
-            "precipPct": 5,
-            "tempF": 42,
-            "windMph": 11,
-            "gustMph": 20,
+            "precipPct": 2,
+            "tempF": 41,
+            "windMph": 10,
+            "gustMph": 18,
             "windDirection": "SW"
           },
           {
             "time": "1 PM",
             "inGame": true,
-            "precipPct": 5,
-            "tempF": 44,
-            "windMph": 11,
-            "gustMph": 19,
+            "precipPct": 2,
+            "tempF": 43,
+            "windMph": 10,
+            "gustMph": 18,
             "windDirection": "SW"
           },
           {
             "time": "2 PM",
             "inGame": true,
-            "precipPct": 4,
-            "tempF": 45,
-            "windMph": 11,
-            "gustMph": 20,
+            "precipPct": 2,
+            "tempF": 44,
+            "windMph": 10,
+            "gustMph": 19,
             "windDirection": "SW"
           },
           {
             "time": "3 PM",
             "inGame": true,
-            "precipPct": 3,
-            "tempF": 46,
-            "windMph": 11,
-            "gustMph": 19,
+            "precipPct": 2,
+            "tempF": 45,
+            "windMph": 10,
+            "gustMph": 18,
             "windDirection": "SW"
           },
           {
             "time": "4 PM",
             "inGame": false,
-            "precipPct": 3,
-            "tempF": 46,
-            "windMph": 10,
-            "gustMph": 18,
+            "precipPct": 2,
+            "tempF": 44,
+            "windMph": 9,
+            "gustMph": 17,
             "windDirection": "SW"
           }
         ],
@@ -259,7 +133,7 @@
     {
       "id": "msw-2026-12-20-cin-car",
       "week": 15,
-      "kickoffUtc": "2026-12-20T18:00:00Z",
+      "kickoffUtc": "2026-12-20T18:02:00Z",
       "away": {
         "abbr": "CIN",
         "name": "Cincinnati Bengals",
@@ -337,9 +211,9 @@
             "time": "12 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 48,
+            "tempF": 47,
             "windMph": 6,
-            "gustMph": 13,
+            "gustMph": 12,
             "windDirection": "SW"
           },
           {
@@ -348,16 +222,16 @@
             "precipPct": 0,
             "tempF": 50,
             "windMph": 7,
-            "gustMph": 15,
+            "gustMph": 14,
             "windDirection": "SW"
           },
           {
             "time": "2 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 52,
+            "tempF": 51,
             "windMph": 7,
-            "gustMph": 16,
+            "gustMph": 15,
             "windDirection": "SW"
           },
           {
@@ -365,8 +239,8 @@
             "inGame": true,
             "precipPct": 0,
             "tempF": 52,
-            "windMph": 8,
-            "gustMph": 16,
+            "windMph": 7,
+            "gustMph": 15,
             "windDirection": "SW"
           },
           {
@@ -375,7 +249,7 @@
             "precipPct": 0,
             "tempF": 52,
             "windMph": 7,
-            "gustMph": 16,
+            "gustMph": 15,
             "windDirection": "SW"
           }
         ],
@@ -385,7 +259,7 @@
     {
       "id": "msw-2026-12-20-cle-nyg",
       "week": 15,
-      "kickoffUtc": "2026-12-20T18:00:00Z",
+      "kickoffUtc": "2026-12-20T18:02:00Z",
       "away": {
         "abbr": "CLE",
         "name": "Cleveland Browns",
@@ -408,16 +282,6 @@
         "windDirection": "W",
         "hourly": [
           {
-            "time": "12 PM",
-            "inGame": false,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 39,
-            "windMph": 8,
-            "gustMph": 14,
-            "windDirection": "W"
-          },
-          {
             "time": "1 PM",
             "inGame": true,
             "sky": "sun",
@@ -463,7 +327,7 @@
             "time": "12 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 41,
+            "tempF": 40,
             "windMph": 8,
             "gustMph": 15,
             "windDirection": "W"
@@ -472,7 +336,7 @@
             "time": "1 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 44,
+            "tempF": 43,
             "windMph": 9,
             "gustMph": 17,
             "windDirection": "W"
@@ -481,8 +345,8 @@
             "time": "2 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 45,
-            "windMph": 9,
+            "tempF": 44,
+            "windMph": 8,
             "gustMph": 16,
             "windDirection": "W"
           },
@@ -498,8 +362,8 @@
           {
             "time": "4 PM",
             "inGame": false,
-            "precipPct": 1,
-            "tempF": 45,
+            "precipPct": 0,
+            "tempF": 44,
             "windMph": 7,
             "gustMph": 13,
             "windDirection": "WSW"
@@ -511,7 +375,7 @@
     {
       "id": "msw-2026-12-20-ind-ten",
       "week": 15,
-      "kickoffUtc": "2026-12-20T18:00:00Z",
+      "kickoffUtc": "2026-12-20T18:02:00Z",
       "away": {
         "abbr": "IND",
         "name": "Indianapolis Colts",
@@ -526,11 +390,11 @@
       "city": "Nashville, TN",
       "indoor": false,
       "forecast": {
-        "tempF": 54,
+        "tempF": 55,
         "precipPct": 0,
         "precipType": "Rain",
         "windMph": 10,
-        "gustMph": 17,
+        "gustMph": 16,
         "windDirection": "SW",
         "hourly": [
           {
@@ -538,19 +402,19 @@
             "inGame": false,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 50,
+            "tempF": 51,
             "windMph": 10,
-            "gustMph": 16,
-            "windDirection": "SW"
+            "gustMph": 15,
+            "windDirection": "SSW"
           },
           {
             "time": "1 PM",
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 54,
+            "tempF": 55,
             "windMph": 10,
-            "gustMph": 17,
+            "gustMph": 16,
             "windDirection": "SW"
           },
           {
@@ -558,9 +422,9 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 55,
+            "tempF": 57,
             "windMph": 10,
-            "gustMph": 18,
+            "gustMph": 17,
             "windDirection": "SW"
           },
           {
@@ -568,9 +432,9 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 56,
+            "tempF": 58,
             "windMph": 10,
-            "gustMph": 18,
+            "gustMph": 17,
             "windDirection": "SSW"
           },
           {
@@ -578,9 +442,9 @@
             "inGame": false,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 57,
+            "tempF": 58,
             "windMph": 10,
-            "gustMph": 17,
+            "gustMph": 16,
             "windDirection": "SSW"
           }
         ],
@@ -589,7 +453,7 @@
             "time": "12 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 51,
+            "tempF": 50,
             "windMph": 8,
             "gustMph": 15,
             "windDirection": "SSW"
@@ -598,36 +462,36 @@
             "time": "1 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 55,
+            "tempF": 53,
             "windMph": 9,
-            "gustMph": 17,
-            "windDirection": "SW"
+            "gustMph": 16,
+            "windDirection": "SSW"
           },
           {
             "time": "2 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 56,
+            "tempF": 55,
             "windMph": 10,
             "gustMph": 18,
-            "windDirection": "SW"
+            "windDirection": "SSW"
           },
           {
             "time": "3 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 57,
-            "windMph": 11,
-            "gustMph": 19,
+            "tempF": 56,
+            "windMph": 10,
+            "gustMph": 17,
             "windDirection": "SSW"
           },
           {
             "time": "4 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 57,
+            "tempF": 56,
             "windMph": 10,
-            "gustMph": 17,
+            "gustMph": 16,
             "windDirection": "SSW"
           }
         ],
@@ -637,7 +501,7 @@
     {
       "id": "msw-2026-12-20-jax-hou",
       "week": 15,
-      "kickoffUtc": "2026-12-20T18:00:00Z",
+      "kickoffUtc": "2026-12-20T18:02:00Z",
       "away": {
         "abbr": "JAX",
         "name": "Jacksonville Jaguars",
@@ -717,43 +581,43 @@
             "precipPct": 10,
             "tempF": 62,
             "windMph": 8,
-            "gustMph": 14,
+            "gustMph": 13,
             "windDirection": "ESE"
           },
           {
             "time": "1 PM",
             "inGame": true,
-            "precipPct": 24,
+            "precipPct": 32,
             "tempF": 63,
-            "windMph": 9,
+            "windMph": 8,
             "gustMph": 15,
             "windDirection": "ESE"
           },
           {
             "time": "2 PM",
             "inGame": true,
-            "precipPct": 25,
+            "precipPct": 54,
             "tempF": 64,
             "windMph": 9,
-            "gustMph": 17,
+            "gustMph": 16,
             "windDirection": "ESE"
           },
           {
             "time": "3 PM",
             "inGame": true,
-            "precipPct": 22,
+            "precipPct": 60,
             "tempF": 64,
             "windMph": 9,
-            "gustMph": 17,
+            "gustMph": 16,
             "windDirection": "ESE"
           },
           {
             "time": "4 PM",
             "inGame": false,
-            "precipPct": 30,
+            "precipPct": 63,
             "tempF": 64,
-            "windMph": 9,
-            "gustMph": 17,
+            "windMph": 8,
+            "gustMph": 16,
             "windDirection": "ESE"
           }
         ],
@@ -761,135 +625,9 @@
       }
     },
     {
-      "id": "msw-2026-12-20-mia-gb",
-      "week": 15,
-      "kickoffUtc": "2026-12-20T18:00:00Z",
-      "away": {
-        "abbr": "MIA",
-        "name": "Miami Dolphins",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png"
-      },
-      "home": {
-        "abbr": "GB",
-        "name": "Green Bay Packers",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
-      },
-      "venue": "Lambeau Field",
-      "city": "Green Bay, WI",
-      "indoor": false,
-      "forecast": {
-        "tempF": 37,
-        "precipPct": 23,
-        "precipType": "Rain",
-        "windMph": 8,
-        "gustMph": 22,
-        "windDirection": "W",
-        "hourly": [
-          {
-            "time": "12 PM",
-            "inGame": false,
-            "sky": "rain",
-            "precipPct": 44,
-            "tempF": 36,
-            "windMph": 8,
-            "gustMph": 20,
-            "windDirection": "WSW"
-          },
-          {
-            "time": "1 PM",
-            "inGame": true,
-            "sky": "partly",
-            "precipPct": 23,
-            "tempF": 37,
-            "windMph": 8,
-            "gustMph": 22,
-            "windDirection": "W"
-          },
-          {
-            "time": "2 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 12,
-            "tempF": 38,
-            "windMph": 8,
-            "gustMph": 20,
-            "windDirection": "W"
-          },
-          {
-            "time": "3 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 3,
-            "tempF": 38,
-            "windMph": 8,
-            "gustMph": 20,
-            "windDirection": "W"
-          },
-          {
-            "time": "4 PM",
-            "inGame": false,
-            "sky": "sun",
-            "precipPct": 1,
-            "tempF": 38,
-            "windMph": 8,
-            "gustMph": 18,
-            "windDirection": "W"
-          }
-        ],
-        "nbmHourly": [
-          {
-            "time": "12 PM",
-            "inGame": false,
-            "precipPct": 25,
-            "tempF": 36,
-            "windMph": 8,
-            "gustMph": 16,
-            "windDirection": "SW"
-          },
-          {
-            "time": "1 PM",
-            "inGame": true,
-            "precipPct": 26,
-            "tempF": 37,
-            "windMph": 8,
-            "gustMph": 17,
-            "windDirection": "WSW"
-          },
-          {
-            "time": "2 PM",
-            "inGame": true,
-            "precipPct": 17,
-            "tempF": 38,
-            "windMph": 8,
-            "gustMph": 16,
-            "windDirection": "WSW"
-          },
-          {
-            "time": "3 PM",
-            "inGame": true,
-            "precipPct": 7,
-            "tempF": 39,
-            "windMph": 8,
-            "gustMph": 16,
-            "windDirection": "W"
-          },
-          {
-            "time": "4 PM",
-            "inGame": false,
-            "precipPct": 4,
-            "tempF": 38,
-            "windMph": 8,
-            "gustMph": 17,
-            "windDirection": "W"
-          }
-        ],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-mia-gb"
-      }
-    },
-    {
       "id": "msw-2026-12-20-no-tb",
       "week": 15,
-      "kickoffUtc": "2026-12-20T18:00:00Z",
+      "kickoffUtc": "2026-12-20T18:02:00Z",
       "away": {
         "abbr": "NO",
         "name": "New Orleans Saints",
@@ -912,16 +650,6 @@
         "windDirection": "NE",
         "hourly": [
           {
-            "time": "12 PM",
-            "inGame": false,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 60,
-            "windMph": 6,
-            "gustMph": 10,
-            "windDirection": "NE"
-          },
-          {
             "time": "1 PM",
             "inGame": true,
             "sky": "sun",
@@ -967,7 +695,7 @@
             "time": "12 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 62,
+            "tempF": 61,
             "windMph": 6,
             "gustMph": 10,
             "windDirection": "NE"
@@ -985,10 +713,10 @@
             "time": "2 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 67,
+            "tempF": 66,
             "windMph": 6,
             "gustMph": 10,
-            "windDirection": "ENE"
+            "windDirection": "NE"
           },
           {
             "time": "3 PM",
@@ -1003,13 +731,265 @@
             "time": "4 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 69,
+            "tempF": 68,
             "windMph": 6,
-            "gustMph": 11,
-            "windDirection": "ENE"
+            "gustMph": 10,
+            "windDirection": "E"
           }
         ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-no-tb"
+      }
+    },
+    {
+      "id": "msw-2026-12-20-atl-was",
+      "week": 15,
+      "kickoffUtc": "2026-12-20T18:03:00Z",
+      "away": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+      },
+      "home": {
+        "abbr": "WAS",
+        "name": "Washington Commanders",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+      },
+      "venue": "Northwest Stadium",
+      "city": "Landover, MD",
+      "indoor": false,
+      "forecast": {
+        "tempF": 46,
+        "precipPct": 1,
+        "precipType": "Rain",
+        "windMph": 7,
+        "gustMph": 13,
+        "windDirection": "SW",
+        "hourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "sky": "sun",
+            "precipPct": 2,
+            "tempF": 44,
+            "windMph": 7,
+            "gustMph": 12,
+            "windDirection": "SW"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 1,
+            "tempF": 46,
+            "windMph": 7,
+            "gustMph": 13,
+            "windDirection": "SW"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 1,
+            "tempF": 47,
+            "windMph": 7,
+            "gustMph": 12,
+            "windDirection": "SW"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 1,
+            "tempF": 48,
+            "windMph": 7,
+            "gustMph": 10,
+            "windDirection": "SW"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "sky": "sun",
+            "precipPct": 1,
+            "tempF": 47,
+            "windMph": 6,
+            "gustMph": 10,
+            "windDirection": "SW"
+          }
+        ],
+        "nbmHourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "precipPct": 0,
+            "tempF": 44,
+            "windMph": 7,
+            "gustMph": 12,
+            "windDirection": "WSW"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 47,
+            "windMph": 7,
+            "gustMph": 12,
+            "windDirection": "SW"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 48,
+            "windMph": 7,
+            "gustMph": 12,
+            "windDirection": "SW"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 48,
+            "windMph": 6,
+            "gustMph": 11,
+            "windDirection": "SW"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "precipPct": 0,
+            "tempF": 48,
+            "windMph": 5,
+            "gustMph": 10,
+            "windDirection": "SSW"
+          }
+        ],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-atl-was"
+      }
+    },
+    {
+      "id": "msw-2026-12-20-mia-gb",
+      "week": 15,
+      "kickoffUtc": "2026-12-20T18:03:00Z",
+      "away": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png"
+      },
+      "home": {
+        "abbr": "GB",
+        "name": "Green Bay Packers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+      },
+      "venue": "Lambeau Field",
+      "city": "Green Bay, WI",
+      "indoor": false,
+      "forecast": {
+        "tempF": 39,
+        "precipPct": 54,
+        "precipType": "Rain",
+        "windMph": 8,
+        "gustMph": 22,
+        "windDirection": "WSW",
+        "hourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "sky": "storm",
+            "precipPct": 70,
+            "tempF": 38,
+            "windMph": 6,
+            "gustMph": 20,
+            "windDirection": "SW"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "sky": "rain",
+            "precipPct": 60,
+            "tempF": 39,
+            "windMph": 8,
+            "gustMph": 22,
+            "windDirection": "WSW"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "sky": "partly",
+            "precipPct": 35,
+            "tempF": 39,
+            "windMph": 10,
+            "gustMph": 21,
+            "windDirection": "W"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "sky": "sun",
+            "precipPct": 17,
+            "tempF": 39,
+            "windMph": 9,
+            "gustMph": 21,
+            "windDirection": "WSW"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "sky": "sun",
+            "precipPct": 5,
+            "tempF": 39,
+            "windMph": 7,
+            "gustMph": 18,
+            "windDirection": "WSW"
+          }
+        ],
+        "nbmHourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "precipPct": 31,
+            "tempF": 36,
+            "windMph": 8,
+            "gustMph": 17,
+            "windDirection": "SW"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "precipPct": 23,
+            "tempF": 36,
+            "windMph": 8,
+            "gustMph": 17,
+            "windDirection": "SW"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "precipPct": 21,
+            "tempF": 37,
+            "windMph": 8,
+            "gustMph": 16,
+            "windDirection": "WSW"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "precipPct": 7,
+            "tempF": 38,
+            "windMph": 8,
+            "gustMph": 16,
+            "windDirection": "WSW"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "precipPct": 3,
+            "tempF": 37,
+            "windMph": 7,
+            "gustMph": 16,
+            "windDirection": "WSW"
+          }
+        ],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-mia-gb"
       }
     },
     {
@@ -1102,16 +1082,16 @@
             "time": "4 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 72,
+            "tempF": 71,
             "windMph": 4,
             "gustMph": 8,
-            "windDirection": "E"
+            "windDirection": "ESE"
           },
           {
             "time": "5 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 73,
+            "tempF": 72,
             "windMph": 3,
             "gustMph": 7,
             "windDirection": "ESE"
@@ -1122,8 +1102,8 @@
             "precipPct": 0,
             "tempF": 72,
             "windMph": 3,
-            "gustMph": 5,
-            "windDirection": "SE"
+            "gustMph": 6,
+            "windDirection": "ESE"
           },
           {
             "time": "7 PM",
@@ -1219,15 +1199,15 @@
             "time": "3 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 71,
+            "tempF": 72,
             "windMph": 6,
             "gustMph": 10,
-            "windDirection": "SSE"
+            "windDirection": "SE"
           },
           {
             "time": "4 PM",
             "inGame": true,
-            "precipPct": 1,
+            "precipPct": 0,
             "tempF": 72,
             "windMph": 7,
             "gustMph": 11,
@@ -1236,17 +1216,17 @@
           {
             "time": "5 PM",
             "inGame": true,
-            "precipPct": 1,
+            "precipPct": 0,
             "tempF": 72,
             "windMph": 8,
             "gustMph": 12,
-            "windDirection": "S"
+            "windDirection": "SSE"
           },
           {
             "time": "6 PM",
             "inGame": true,
-            "precipPct": 2,
-            "tempF": 70,
+            "precipPct": 0,
+            "tempF": 71,
             "windMph": 8,
             "gustMph": 12,
             "windDirection": "S"
@@ -1254,11 +1234,11 @@
           {
             "time": "7 PM",
             "inGame": false,
-            "precipPct": 4,
+            "precipPct": 2,
             "tempF": 69,
             "windMph": 8,
             "gustMph": 12,
-            "windDirection": "S"
+            "windDirection": "SSE"
           }
         ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-dal-lar"
@@ -1375,7 +1355,7 @@
             "tempF": 58,
             "windMph": 20,
             "gustMph": 32,
-            "windDirection": "S"
+            "windDirection": "SSW"
           }
         ],
         "nbmHourly": [
@@ -1383,45 +1363,45 @@
             "time": "7 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 60,
-            "windMph": 19,
-            "gustMph": 32,
+            "tempF": 59,
+            "windMph": 18,
+            "gustMph": 30,
             "windDirection": "S"
           },
           {
             "time": "8 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 60,
-            "windMph": 19,
-            "gustMph": 32,
+            "tempF": 58,
+            "windMph": 18,
+            "gustMph": 31,
             "windDirection": "S"
           },
           {
             "time": "9 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 60,
-            "windMph": 19,
-            "gustMph": 32,
+            "tempF": 58,
+            "windMph": 18,
+            "gustMph": 30,
             "windDirection": "S"
           },
           {
             "time": "10 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 60,
-            "windMph": 20,
-            "gustMph": 33,
+            "tempF": 59,
+            "windMph": 18,
+            "gustMph": 31,
             "windDirection": "S"
           },
           {
             "time": "11 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 60,
-            "windMph": 20,
-            "gustMph": 32,
+            "tempF": 59,
+            "windMph": 19,
+            "gustMph": 30,
             "windDirection": "SSW"
           }
         ],

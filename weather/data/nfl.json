@@ -1,28 +1,9 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-21T05:55:59Z",
+  "generatedAt": "2026-12-21T15:50:38Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
-    {
-      "id": "msw-2026-12-21-det-min",
-      "week": 15,
-      "kickoffUtc": "2026-12-21T01:20:00Z",
-      "away": {
-        "abbr": "DET",
-        "name": "Detroit Lions",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
-      },
-      "home": {
-        "abbr": "MIN",
-        "name": "Minnesota Vikings",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png"
-      },
-      "venue": "U.S. Bank Stadium",
-      "city": "Minneapolis, MN",
-      "indoor": true,
-      "forecast": null
-    },
     {
       "id": "msw-2026-12-22-ne-kc",
       "week": 15,
@@ -41,7 +22,7 @@
       "city": "Kansas City, MO",
       "indoor": false,
       "forecast": {
-        "tempF": 59,
+        "tempF": 60,
         "precipPct": 0,
         "precipType": "Rain",
         "windMph": 20,
@@ -53,7 +34,7 @@
             "inGame": false,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 59,
+            "tempF": 60,
             "windMph": 20,
             "gustMph": 30,
             "windDirection": "S"
@@ -63,7 +44,7 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 59,
+            "tempF": 60,
             "windMph": 20,
             "gustMph": 31,
             "windDirection": "S"
@@ -73,7 +54,7 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 58,
+            "tempF": 59,
             "windMph": 20,
             "gustMph": 31,
             "windDirection": "S"
@@ -83,7 +64,7 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 58,
+            "tempF": 59,
             "windMph": 20,
             "gustMph": 31,
             "windDirection": "S"
@@ -93,7 +74,7 @@
             "inGame": false,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 58,
+            "tempF": 59,
             "windMph": 20,
             "gustMph": 31,
             "windDirection": "SSW"
@@ -104,7 +85,7 @@
             "time": "7 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 59,
+            "tempF": 58,
             "windMph": 18,
             "gustMph": 30,
             "windDirection": "S"
@@ -113,7 +94,7 @@
             "time": "8 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 59,
+            "tempF": 58,
             "windMph": 18,
             "gustMph": 31,
             "windDirection": "S"
@@ -122,16 +103,16 @@
             "time": "9 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 59,
-            "windMph": 18,
-            "gustMph": 31,
+            "tempF": 58,
+            "windMph": 19,
+            "gustMph": 32,
             "windDirection": "S"
           },
           {
             "time": "10 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 59,
+            "tempF": 58,
             "windMph": 19,
             "gustMph": 31,
             "windDirection": "S"
@@ -140,8 +121,8 @@
             "time": "11 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 59,
-            "windMph": 19,
+            "tempF": 58,
+            "windMph": 20,
             "gustMph": 31,
             "windDirection": "SSW"
           }

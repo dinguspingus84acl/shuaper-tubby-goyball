@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-21T15:50:38Z",
+  "generatedAt": "2026-12-21T23:08:14Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
@@ -22,11 +22,11 @@
       "city": "Kansas City, MO",
       "indoor": false,
       "forecast": {
-        "tempF": 60,
+        "tempF": 56,
         "precipPct": 0,
         "precipType": "Rain",
         "windMph": 20,
-        "gustMph": 31,
+        "gustMph": 32,
         "windDirection": "S",
         "hourly": [
           {
@@ -34,9 +34,9 @@
             "inGame": false,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 60,
-            "windMph": 20,
-            "gustMph": 30,
+            "tempF": 56,
+            "windMph": 15,
+            "gustMph": 32,
             "windDirection": "S"
           },
           {
@@ -44,9 +44,9 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 60,
+            "tempF": 56,
             "windMph": 20,
-            "gustMph": 31,
+            "gustMph": 32,
             "windDirection": "S"
           },
           {
@@ -54,9 +54,9 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 59,
+            "tempF": 56,
             "windMph": 20,
-            "gustMph": 31,
+            "gustMph": 35,
             "windDirection": "S"
           },
           {
@@ -64,9 +64,9 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 59,
+            "tempF": 56,
             "windMph": 20,
-            "gustMph": 31,
+            "gustMph": 32,
             "windDirection": "S"
           },
           {
@@ -74,9 +74,9 @@
             "inGame": false,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 59,
+            "tempF": 57,
             "windMph": 20,
-            "gustMph": 31,
+            "gustMph": 32,
             "windDirection": "SSW"
           }
         ],
@@ -95,8 +95,8 @@
             "inGame": true,
             "precipPct": 0,
             "tempF": 58,
-            "windMph": 18,
-            "gustMph": 31,
+            "windMph": 19,
+            "gustMph": 32,
             "windDirection": "S"
           },
           {
@@ -105,7 +105,7 @@
             "precipPct": 0,
             "tempF": 58,
             "windMph": 19,
-            "gustMph": 32,
+            "gustMph": 33,
             "windDirection": "S"
           },
           {
@@ -114,7 +114,7 @@
             "precipPct": 0,
             "tempF": 58,
             "windMph": 19,
-            "gustMph": 31,
+            "gustMph": 32,
             "windDirection": "S"
           },
           {
@@ -123,7 +123,7 @@
             "precipPct": 0,
             "tempF": 58,
             "windMph": 20,
-            "gustMph": 31,
+            "gustMph": 32,
             "windDirection": "SSW"
           }
         ],

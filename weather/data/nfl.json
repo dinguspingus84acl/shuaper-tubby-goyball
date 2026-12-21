@@ -1,240 +1,9 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-20T23:43:07Z",
+  "generatedAt": "2026-12-21T05:55:59Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
-    {
-      "id": "msw-2026-12-20-nyj-ari",
-      "week": 15,
-      "kickoffUtc": "2026-12-20T21:05:00Z",
-      "away": {
-        "abbr": "NYJ",
-        "name": "New York Jets",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
-      },
-      "home": {
-        "abbr": "ARI",
-        "name": "Arizona Cardinals",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png"
-      },
-      "venue": "State Farm Stadium",
-      "city": "Glendale, AZ",
-      "indoor": true,
-      "forecast": {
-        "tempF": 72,
-        "precipPct": 0,
-        "precipType": "Rain",
-        "windMph": 5,
-        "gustMph": 7,
-        "windDirection": "ESE",
-        "hourly": [
-          {
-            "time": "5 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 72,
-            "windMph": 5,
-            "gustMph": 7,
-            "windDirection": "ESE"
-          },
-          {
-            "time": "6 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 73,
-            "windMph": 5,
-            "gustMph": 6,
-            "windDirection": "SE"
-          },
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 71,
-            "windMph": 2,
-            "gustMph": 3,
-            "windDirection": "S"
-          }
-        ],
-        "nbmHourly": [
-          {
-            "time": "3 PM",
-            "inGame": false,
-            "precipPct": 0,
-            "tempF": 69,
-            "windMph": 3,
-            "gustMph": 7,
-            "windDirection": "E"
-          },
-          {
-            "time": "4 PM",
-            "inGame": true,
-            "precipPct": 0,
-            "tempF": 71,
-            "windMph": 4,
-            "gustMph": 8,
-            "windDirection": "E"
-          },
-          {
-            "time": "5 PM",
-            "inGame": true,
-            "precipPct": 0,
-            "tempF": 72,
-            "windMph": 3,
-            "gustMph": 7,
-            "windDirection": "ESE"
-          },
-          {
-            "time": "6 PM",
-            "inGame": true,
-            "precipPct": 0,
-            "tempF": 72,
-            "windMph": 3,
-            "gustMph": 6,
-            "windDirection": "ESE"
-          },
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "precipPct": 0,
-            "tempF": 70,
-            "windMph": 2,
-            "gustMph": 3,
-            "windDirection": "SSE"
-          }
-        ],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-nyj-ari"
-      }
-    },
-    {
-      "id": "msw-2026-12-20-dal-lar",
-      "week": 15,
-      "kickoffUtc": "2026-12-20T21:25:00Z",
-      "away": {
-        "abbr": "DAL",
-        "name": "Dallas Cowboys",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
-      },
-      "home": {
-        "abbr": "LAR",
-        "name": "Los Angeles Rams",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
-      },
-      "venue": "SoFi Stadium",
-      "city": "Inglewood, CA",
-      "indoor": false,
-      "forecast": {
-        "tempF": 70,
-        "precipPct": 0,
-        "precipType": "Rain",
-        "windMph": 10,
-        "gustMph": 13,
-        "windDirection": "SSW",
-        "hourly": [
-          {
-            "time": "5 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 70,
-            "windMph": 10,
-            "gustMph": 13,
-            "windDirection": "SSW"
-          },
-          {
-            "time": "6 PM",
-            "inGame": true,
-            "sky": "sun",
-            "precipPct": 0,
-            "tempF": 69,
-            "windMph": 10,
-            "gustMph": 13,
-            "windDirection": "SSW"
-          },
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "sky": "partly",
-            "precipPct": 23,
-            "tempF": 66,
-            "windMph": 15,
-            "gustMph": 15,
-            "windDirection": "S"
-          }
-        ],
-        "nbmHourly": [
-          {
-            "time": "3 PM",
-            "inGame": false,
-            "precipPct": 0,
-            "tempF": 72,
-            "windMph": 6,
-            "gustMph": 9,
-            "windDirection": "SE"
-          },
-          {
-            "time": "4 PM",
-            "inGame": true,
-            "precipPct": 0,
-            "tempF": 72,
-            "windMph": 7,
-            "gustMph": 11,
-            "windDirection": "SSE"
-          },
-          {
-            "time": "5 PM",
-            "inGame": true,
-            "precipPct": 0,
-            "tempF": 72,
-            "windMph": 8,
-            "gustMph": 12,
-            "windDirection": "S"
-          },
-          {
-            "time": "6 PM",
-            "inGame": true,
-            "precipPct": 3,
-            "tempF": 70,
-            "windMph": 8,
-            "gustMph": 12,
-            "windDirection": "S"
-          },
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "precipPct": 4,
-            "tempF": 69,
-            "windMph": 8,
-            "gustMph": 12,
-            "windDirection": "S"
-          }
-        ],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-dal-lar"
-      }
-    },
-    {
-      "id": "msw-2026-12-20-den-lv",
-      "week": 15,
-      "kickoffUtc": "2026-12-20T21:25:00Z",
-      "away": {
-        "abbr": "DEN",
-        "name": "Denver Broncos",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png"
-      },
-      "home": {
-        "abbr": "LV",
-        "name": "Las Vegas Raiders",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png"
-      },
-      "venue": "Allegiant Stadium",
-      "city": "Paradise, NV",
-      "indoor": true,
-      "forecast": null
-    },
     {
       "id": "msw-2026-12-21-det-min",
       "week": 15,
@@ -306,7 +75,7 @@
             "precipPct": 0,
             "tempF": 58,
             "windMph": 20,
-            "gustMph": 30,
+            "gustMph": 31,
             "windDirection": "S"
           },
           {
@@ -326,7 +95,7 @@
             "precipPct": 0,
             "tempF": 58,
             "windMph": 20,
-            "gustMph": 30,
+            "gustMph": 31,
             "windDirection": "SSW"
           }
         ],
@@ -363,7 +132,7 @@
             "inGame": true,
             "precipPct": 0,
             "tempF": 59,
-            "windMph": 18,
+            "windMph": 19,
             "gustMph": 31,
             "windDirection": "S"
           },

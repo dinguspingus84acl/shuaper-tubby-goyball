@@ -1,655 +1,655 @@
 {
-  "fetchedAt": "2026-12-22T00:31:20.912857+00:00",
+  "fetchedAt": "2026-12-22T13:57:14.755436+00:00",
   "leagueId": 456278,
   "positions": {
     "DST": {
       "ARI": {
-        "allowed": 7.92308,
+        "allowed": 8.07143,
         "rank": 26
       },
       "ATL": {
-        "allowed": 8.69231,
+        "allowed": 8.71429,
         "rank": 29
       },
       "BAL": {
-        "allowed": 6.0,
-        "rank": 17
+        "allowed": 6.28571,
+        "rank": 19
       },
       "BUF": {
-        "allowed": 2.61538,
-        "rank": 6
+        "allowed": 2.5,
+        "rank": 4
       },
       "CAR": {
-        "allowed": 4.69231,
-        "rank": 11
-      },
-      "CHI": {
-        "allowed": 3.84615,
+        "allowed": 3.78571,
         "rank": 9
       },
+      "CHI": {
+        "allowed": 3.5,
+        "rank": 8
+      },
       "CIN": {
-        "allowed": 2.92308,
+        "allowed": 2.85714,
         "rank": 7
       },
       "CLE": {
-        "allowed": 7.15385,
+        "allowed": 7.57143,
         "rank": 23
       },
       "DAL": {
-        "allowed": 2.30769,
-        "rank": 4
+        "allowed": 2.64286,
+        "rank": 5
       },
       "DEN": {
-        "allowed": 5.23077,
-        "rank": 14
+        "allowed": 5.0,
+        "rank": 13
       },
       "DET": {
-        "allowed": 0.46154,
+        "allowed": 0.64286,
         "rank": 1
       },
       "GB": {
-        "allowed": 4.76923,
+        "allowed": 4.42857,
         "rank": 12
       },
       "HOU": {
-        "allowed": 3.15385,
-        "rank": 8
+        "allowed": 3.85714,
+        "rank": 11
       },
       "IND": {
-        "allowed": 9.46154,
+        "allowed": 9.28571,
         "rank": 31
       },
       "JAX": {
-        "allowed": 2.38462,
+        "allowed": 2.64286,
         "rank": 5
       },
       "KC": {
-        "allowed": 2.0,
+        "allowed": 2.14286,
         "rank": 3
       },
       "LAC": {
-        "allowed": 9.76923,
+        "allowed": 9.64286,
         "rank": 32
       },
       "LAR": {
-        "allowed": 4.23077,
-        "rank": 10
+        "allowed": 3.78571,
+        "rank": 9
       },
       "LV": {
-        "allowed": 6.15385,
-        "rank": 18
+        "allowed": 6.07143,
+        "rank": 17
       },
       "MIA": {
-        "allowed": 8.84615,
+        "allowed": 8.92857,
         "rank": 30
       },
       "MIN": {
-        "allowed": 7.46154,
-        "rank": 24
+        "allowed": 8.28571,
+        "rank": 27
       },
       "NE": {
-        "allowed": 6.46154,
-        "rank": 21
+        "allowed": 6.42857,
+        "rank": 20
       },
       "NO": {
-        "allowed": 7.76923,
-        "rank": 25
+        "allowed": 7.57143,
+        "rank": 23
       },
       "NYG": {
-        "allowed": 6.76923,
+        "allowed": 6.64286,
         "rank": 22
       },
       "NYJ": {
-        "allowed": 5.92308,
+        "allowed": 5.64286,
         "rank": 16
       },
       "PHI": {
-        "allowed": 8.0,
-        "rank": 27
+        "allowed": 7.85714,
+        "rank": 25
       },
       "PIT": {
-        "allowed": 6.30769,
-        "rank": 19
+        "allowed": 6.57143,
+        "rank": 21
       },
       "SEA": {
-        "allowed": 6.38462,
-        "rank": 20
+        "allowed": 6.07143,
+        "rank": 17
       },
       "SF": {
-        "allowed": 0.69231,
+        "allowed": 1.35714,
         "rank": 2
       },
       "TB": {
-        "allowed": 8.0,
-        "rank": 27
+        "allowed": 8.5,
+        "rank": 28
       },
       "TEN": {
-        "allowed": 5.61538,
+        "allowed": 5.42857,
         "rank": 15
       },
       "WAS": {
-        "allowed": 4.84615,
-        "rank": 13
+        "allowed": 5.28571,
+        "rank": 14
       }
     },
     "QB": {
       "ARI": {
-        "allowed": 19.18923,
-        "rank": 26
+        "allowed": 19.10571,
+        "rank": 27
       },
       "ATL": {
-        "allowed": 17.67846,
-        "rank": 21
+        "allowed": 17.46571,
+        "rank": 20
       },
       "BAL": {
-        "allowed": 18.69077,
+        "allowed": 18.51714,
         "rank": 25
       },
       "BUF": {
-        "allowed": 15.50769,
-        "rank": 10
-      },
-      "CAR": {
-        "allowed": 17.28923,
-        "rank": 20
-      },
-      "CHI": {
-        "allowed": 16.85846,
-        "rank": 17
-      },
-      "CIN": {
-        "allowed": 16.98615,
-        "rank": 19
-      },
-      "CLE": {
-        "allowed": 14.52615,
-        "rank": 8
-      },
-      "DAL": {
-        "allowed": 20.18615,
-        "rank": 30
-      },
-      "DEN": {
-        "allowed": 16.04923,
+        "allowed": 16.72429,
         "rank": 13
       },
+      "CAR": {
+        "allowed": 17.24429,
+        "rank": 18
+      },
+      "CHI": {
+        "allowed": 17.97857,
+        "rank": 22
+      },
+      "CIN": {
+        "allowed": 17.98571,
+        "rank": 23
+      },
+      "CLE": {
+        "allowed": 14.11143,
+        "rank": 6
+      },
+      "DAL": {
+        "allowed": 19.81571,
+        "rank": 29
+      },
+      "DEN": {
+        "allowed": 16.9,
+        "rank": 15
+      },
       "DET": {
-        "allowed": 20.30615,
+        "allowed": 20.19714,
         "rank": 31
       },
       "GB": {
-        "allowed": 14.42,
+        "allowed": 14.26143,
         "rank": 7
       },
       "HOU": {
-        "allowed": 16.19385,
-        "rank": 14
+        "allowed": 15.17286,
+        "rank": 10
       },
       "IND": {
-        "allowed": 16.89077,
-        "rank": 18
+        "allowed": 17.02429,
+        "rank": 16
       },
       "JAX": {
-        "allowed": 14.85692,
-        "rank": 9
+        "allowed": 14.43143,
+        "rank": 8
       },
       "KC": {
-        "allowed": 11.56615,
+        "allowed": 11.91143,
         "rank": 3
       },
       "LAC": {
-        "allowed": 16.35692,
-        "rank": 15
+        "allowed": 16.78714,
+        "rank": 14
       },
       "LAR": {
-        "allowed": 14.15231,
-        "rank": 6
+        "allowed": 15.14429,
+        "rank": 9
       },
       "LV": {
-        "allowed": 20.05385,
-        "rank": 29
+        "allowed": 20.12429,
+        "rank": 30
       },
       "MIA": {
-        "allowed": 16.6,
-        "rank": 16
+        "allowed": 17.39571,
+        "rank": 19
       },
       "MIN": {
-        "allowed": 10.01077,
+        "allowed": 9.76571,
         "rank": 1
       },
       "NE": {
-        "allowed": 15.93538,
-        "rank": 12
+        "allowed": 15.25857,
+        "rank": 11
       },
       "NO": {
-        "allowed": 18.19385,
-        "rank": 24
+        "allowed": 17.17143,
+        "rank": 17
       },
       "NYG": {
-        "allowed": 19.98154,
-        "rank": 28
+        "allowed": 18.87714,
+        "rank": 26
       },
       "NYJ": {
-        "allowed": 17.67846,
+        "allowed": 17.50286,
         "rank": 21
       },
       "PHI": {
-        "allowed": 19.73231,
-        "rank": 27
+        "allowed": 19.51857,
+        "rank": 28
       },
       "PIT": {
-        "allowed": 12.04,
-        "rank": 4
-      },
-      "SEA": {
-        "allowed": 11.04154,
+        "allowed": 11.56143,
         "rank": 2
       },
+      "SEA": {
+        "allowed": 11.93571,
+        "rank": 4
+      },
       "SF": {
-        "allowed": 15.60769,
-        "rank": 11
+        "allowed": 16.09571,
+        "rank": 12
       },
       "TB": {
-        "allowed": 13.28462,
+        "allowed": 13.32429,
         "rank": 5
       },
       "TEN": {
-        "allowed": 20.90923,
+        "allowed": 20.58714,
         "rank": 32
       },
       "WAS": {
-        "allowed": 17.97692,
-        "rank": 23
+        "allowed": 18.42571,
+        "rank": 24
       }
     },
     "RB": {
       "ARI": {
-        "allowed": 23.2,
-        "rank": 23
+        "allowed": 23.45,
+        "rank": 24
       },
       "ATL": {
-        "allowed": 27.93077,
-        "rank": 31
+        "allowed": 26.6,
+        "rank": 28
       },
       "BAL": {
-        "allowed": 20.49231,
-        "rank": 11
+        "allowed": 19.86429,
+        "rank": 8
       },
       "BUF": {
-        "allowed": 22.63846,
+        "allowed": 23.12143,
         "rank": 22
       },
       "CAR": {
-        "allowed": 28.25385,
-        "rank": 32
+        "allowed": 27.30714,
+        "rank": 30
       },
       "CHI": {
-        "allowed": 22.15385,
-        "rank": 18
-      },
-      "CIN": {
-        "allowed": 19.73846,
-        "rank": 8
-      },
-      "CLE": {
-        "allowed": 20.00769,
-        "rank": 10
-      },
-      "DAL": {
-        "allowed": 27.0,
-        "rank": 29
-      },
-      "DEN": {
-        "allowed": 22.22308,
-        "rank": 20
-      },
-      "DET": {
-        "allowed": 21.79231,
+        "allowed": 21.68571,
         "rank": 16
       },
+      "CIN": {
+        "allowed": 20.51429,
+        "rank": 10
+      },
+      "CLE": {
+        "allowed": 20.88571,
+        "rank": 12
+      },
+      "DAL": {
+        "allowed": 27.73571,
+        "rank": 32
+      },
+      "DEN": {
+        "allowed": 22.7,
+        "rank": 21
+      },
+      "DET": {
+        "allowed": 21.17143,
+        "rank": 14
+      },
       "GB": {
-        "allowed": 26.74615,
-        "rank": 28
+        "allowed": 25.14286,
+        "rank": 26
       },
       "HOU": {
-        "allowed": 21.10769,
+        "allowed": 21.17143,
         "rank": 13
       },
       "IND": {
-        "allowed": 22.17692,
-        "rank": 19
+        "allowed": 21.86429,
+        "rank": 18
       },
       "JAX": {
-        "allowed": 16.75231,
+        "allowed": 16.02714,
         "rank": 1
       },
       "KC": {
-        "allowed": 19.20769,
-        "rank": 7
+        "allowed": 19.17857,
+        "rank": 5
       },
       "LAC": {
-        "allowed": 24.96923,
-        "rank": 26
+        "allowed": 26.60714,
+        "rank": 29
       },
       "LAR": {
-        "allowed": 19.16923,
-        "rank": 6
+        "allowed": 18.5,
+        "rank": 4
       },
       "LV": {
-        "allowed": 24.42308,
+        "allowed": 24.85714,
         "rank": 25
       },
       "MIA": {
-        "allowed": 25.66154,
+        "allowed": 26.12857,
         "rank": 27
       },
       "MIN": {
-        "allowed": 18.30769,
-        "rank": 2
-      },
-      "NE": {
-        "allowed": 22.11538,
-        "rank": 17
-      },
-      "NO": {
-        "allowed": 27.57692,
-        "rank": 30
-      },
-      "NYG": {
-        "allowed": 20.85385,
-        "rank": 12
-      },
-      "NYJ": {
-        "allowed": 24.17692,
-        "rank": 24
-      },
-      "PHI": {
-        "allowed": 21.39231,
-        "rank": 14
-      },
-      "PIT": {
-        "allowed": 21.47692,
-        "rank": 15
-      },
-      "SEA": {
-        "allowed": 18.47692,
-        "rank": 3
-      },
-      "SF": {
-        "allowed": 18.83077,
+        "allowed": 19.17857,
         "rank": 5
       },
+      "NE": {
+        "allowed": 22.44286,
+        "rank": 20
+      },
+      "NO": {
+        "allowed": 27.71429,
+        "rank": 31
+      },
+      "NYG": {
+        "allowed": 20.82143,
+        "rank": 11
+      },
+      "NYJ": {
+        "allowed": 23.17857,
+        "rank": 23
+      },
+      "PHI": {
+        "allowed": 21.24286,
+        "rank": 15
+      },
+      "PIT": {
+        "allowed": 21.82857,
+        "rank": 17
+      },
+      "SEA": {
+        "allowed": 17.91429,
+        "rank": 2
+      },
+      "SF": {
+        "allowed": 18.23571,
+        "rank": 3
+      },
       "TB": {
-        "allowed": 18.48462,
-        "rank": 4
+        "allowed": 19.85,
+        "rank": 7
       },
       "TEN": {
-        "allowed": 22.27692,
-        "rank": 21
+        "allowed": 22.19286,
+        "rank": 19
       },
       "WAS": {
-        "allowed": 19.88462,
+        "allowed": 20.05,
         "rank": 9
       }
     },
     "TE": {
       "ARI": {
-        "allowed": 16.05385,
-        "rank": 29
+        "allowed": 17.43571,
+        "rank": 30
       },
       "ATL": {
-        "allowed": 13.33846,
-        "rank": 19
+        "allowed": 12.52143,
+        "rank": 14
       },
       "BAL": {
-        "allowed": 15.23846,
-        "rank": 25
+        "allowed": 15.06429,
+        "rank": 24
       },
       "BUF": {
-        "allowed": 12.99231,
-        "rank": 17
-      },
-      "CAR": {
-        "allowed": 12.74615,
+        "allowed": 12.62143,
         "rank": 16
       },
-      "CHI": {
-        "allowed": 10.93846,
-        "rank": 9
-      },
-      "CIN": {
-        "allowed": 14.81538,
-        "rank": 23
-      },
-      "CLE": {
-        "allowed": 13.58462,
-        "rank": 20
-      },
-      "DAL": {
-        "allowed": 11.92308,
+      "CAR": {
+        "allowed": 11.93571,
         "rank": 11
       },
+      "CHI": {
+        "allowed": 10.27143,
+        "rank": 5
+      },
+      "CIN": {
+        "allowed": 15.32143,
+        "rank": 25
+      },
+      "CLE": {
+        "allowed": 12.9,
+        "rank": 18
+      },
+      "DAL": {
+        "allowed": 12.57143,
+        "rank": 15
+      },
       "DEN": {
-        "allowed": 15.63077,
+        "allowed": 16.21429,
         "rank": 28
       },
       "DET": {
-        "allowed": 18.86154,
+        "allowed": 18.81429,
         "rank": 32
       },
       "GB": {
-        "allowed": 10.12308,
+        "allowed": 9.77143,
         "rank": 3
       },
       "HOU": {
-        "allowed": 10.91538,
-        "rank": 8
+        "allowed": 10.42143,
+        "rank": 6
       },
       "IND": {
-        "allowed": 12.73846,
-        "rank": 15
+        "allowed": 13.07857,
+        "rank": 20
       },
       "JAX": {
-        "allowed": 9.73846,
+        "allowed": 9.65714,
         "rank": 1
       },
       "KC": {
-        "allowed": 15.08462,
-        "rank": 24
+        "allowed": 16.25714,
+        "rank": 29
       },
       "LAC": {
-        "allowed": 12.29231,
+        "allowed": 12.4,
         "rank": 13
       },
       "LAR": {
-        "allowed": 10.23077,
-        "rank": 4
-      },
-      "LV": {
-        "allowed": 16.11538,
-        "rank": 30
-      },
-      "MIA": {
-        "allowed": 13.60769,
-        "rank": 21
-      },
-      "MIN": {
-        "allowed": 10.60769,
-        "rank": 6
-      },
-      "NE": {
-        "allowed": 10.41538,
-        "rank": 5
-      },
-      "NO": {
-        "allowed": 15.47692,
-        "rank": 26
-      },
-      "NYG": {
-        "allowed": 12.49231,
-        "rank": 14
-      },
-      "NYJ": {
-        "allowed": 13.74615,
-        "rank": 22
-      },
-      "PHI": {
-        "allowed": 10.09231,
+        "allowed": 9.75,
         "rank": 2
       },
+      "LV": {
+        "allowed": 15.91429,
+        "rank": 27
+      },
+      "MIA": {
+        "allowed": 12.87143,
+        "rank": 17
+      },
+      "MIN": {
+        "allowed": 10.47857,
+        "rank": 8
+      },
+      "NE": {
+        "allowed": 10.68571,
+        "rank": 9
+      },
+      "NO": {
+        "allowed": 14.95,
+        "rank": 23
+      },
+      "NYG": {
+        "allowed": 12.91429,
+        "rank": 19
+      },
+      "NYJ": {
+        "allowed": 13.93571,
+        "rank": 21
+      },
+      "PHI": {
+        "allowed": 10.15,
+        "rank": 4
+      },
       "PIT": {
-        "allowed": 10.69231,
+        "allowed": 10.43571,
         "rank": 7
       },
       "SEA": {
-        "allowed": 11.54615,
+        "allowed": 11.50714,
         "rank": 10
       },
       "SF": {
-        "allowed": 13.07692,
-        "rank": 18
+        "allowed": 14.19286,
+        "rank": 22
       },
       "TB": {
-        "allowed": 15.56923,
-        "rank": 27
+        "allowed": 15.61429,
+        "rank": 26
       },
       "TEN": {
-        "allowed": 11.96923,
+        "allowed": 12.00714,
         "rank": 12
       },
       "WAS": {
-        "allowed": 18.15385,
+        "allowed": 18.33571,
         "rank": 31
       }
     },
     "WR": {
       "ARI": {
-        "allowed": 32.04615,
-        "rank": 16
+        "allowed": 31.68571,
+        "rank": 14
       },
       "ATL": {
-        "allowed": 33.20769,
-        "rank": 21
+        "allowed": 33.85,
+        "rank": 23
       },
       "BAL": {
-        "allowed": 34.26923,
-        "rank": 26
+        "allowed": 33.55714,
+        "rank": 22
       },
       "BUF": {
-        "allowed": 31.96923,
-        "rank": 15
+        "allowed": 33.29286,
+        "rank": 21
       },
       "CAR": {
-        "allowed": 35.23846,
-        "rank": 28
+        "allowed": 36.73571,
+        "rank": 29
       },
       "CHI": {
-        "allowed": 30.61538,
-        "rank": 12
+        "allowed": 33.11429,
+        "rank": 20
       },
       "CIN": {
-        "allowed": 30.19231,
-        "rank": 9
+        "allowed": 32.16429,
+        "rank": 16
       },
       "CLE": {
-        "allowed": 30.13077,
+        "allowed": 29.61429,
         "rank": 8
       },
       "DAL": {
-        "allowed": 37.78462,
+        "allowed": 37.00714,
         "rank": 30
       },
       "DEN": {
-        "allowed": 27.30769,
-        "rank": 5
+        "allowed": 26.03571,
+        "rank": 4
       },
       "DET": {
-        "allowed": 33.77538,
-        "rank": 22
+        "allowed": 35.30571,
+        "rank": 27
       },
       "GB": {
-        "allowed": 33.95385,
-        "rank": 25
+        "allowed": 33.01429,
+        "rank": 19
       },
       "HOU": {
-        "allowed": 32.58462,
-        "rank": 18
+        "allowed": 31.28571,
+        "rank": 12
       },
       "IND": {
-        "allowed": 31.16615,
-        "rank": 14
+        "allowed": 31.86143,
+        "rank": 15
       },
       "JAX": {
-        "allowed": 33.83385,
-        "rank": 23
+        "allowed": 34.46714,
+        "rank": 26
       },
       "KC": {
-        "allowed": 21.96923,
+        "allowed": 21.95,
         "rank": 1
       },
       "LAC": {
-        "allowed": 32.34615,
-        "rank": 17
+        "allowed": 32.16429,
+        "rank": 16
       },
       "LAR": {
-        "allowed": 27.0,
-        "rank": 4
+        "allowed": 26.96429,
+        "rank": 5
       },
       "LV": {
-        "allowed": 34.33846,
-        "rank": 27
+        "allowed": 35.45714,
+        "rank": 28
       },
       "MIA": {
-        "allowed": 29.63846,
-        "rank": 7
+        "allowed": 30.28571,
+        "rank": 10
       },
       "MIN": {
-        "allowed": 26.32308,
+        "allowed": 26.01429,
         "rank": 3
       },
       "NE": {
-        "allowed": 36.14615,
-        "rank": 29
+        "allowed": 34.20714,
+        "rank": 24
       },
       "NO": {
-        "allowed": 30.50769,
-        "rank": 11
+        "allowed": 29.38571,
+        "rank": 7
       },
       "NYG": {
-        "allowed": 33.05385,
-        "rank": 20
+        "allowed": 31.45,
+        "rank": 13
       },
       "NYJ": {
-        "allowed": 28.03846,
+        "allowed": 29.07143,
         "rank": 6
       },
       "PHI": {
-        "allowed": 39.03846,
+        "allowed": 38.95,
         "rank": 31
       },
       "PIT": {
-        "allowed": 30.43846,
-        "rank": 10
+        "allowed": 29.74286,
+        "rank": 9
       },
       "SEA": {
-        "allowed": 22.29231,
+        "allowed": 23.24286,
         "rank": 2
       },
       "SF": {
-        "allowed": 32.85385,
-        "rank": 19
+        "allowed": 32.92857,
+        "rank": 18
       },
       "TB": {
-        "allowed": 31.06154,
-        "rank": 13
+        "allowed": 30.87143,
+        "rank": 11
       },
       "TEN": {
-        "allowed": 43.66923,
+        "allowed": 41.29286,
         "rank": 32
       },
       "WAS": {
-        "allowed": 33.85846,
-        "rank": 24
+        "allowed": 34.32571,
+        "rank": 25
       }
     }
   },
@@ -657,8 +657,8 @@
   "referenceUrl": "https://fantasy.espn.com/football/pointsagainst?leagueId=456278",
   "schema": 1,
   "scoring": "full PPR; 4-point passing TD",
-  "scoringPeriodId": 15,
+  "scoringPeriodId": 16,
   "season": 2026,
   "source": "ESPN Fantasy Football mPositionalRatings",
-  "sourceUrl": "https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/456278?view=mPositionalRatings&scoringPeriodId=15"
+  "sourceUrl": "https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/456278?view=mPositionalRatings&scoringPeriodId=16"
 }

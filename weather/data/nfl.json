@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-22T21:35:09Z",
+  "generatedAt": "2026-12-23T02:38:24Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
@@ -22,65 +22,111 @@
       "city": "Philadelphia, PA",
       "indoor": false,
       "forecast": {
-        "tempF": 57,
-        "precipPct": 95,
+        "tempF": 58,
+        "precipPct": 98,
         "precipType": "Rain",
         "windMph": 10,
-        "gustMph": 14,
-        "windDirection": "SW",
+        "gustMph": 16,
+        "windDirection": "W",
         "hourly": [
           {
             "time": "7 PM",
             "inGame": false,
             "sky": "storm",
-            "precipPct": 95,
-            "tempF": 59,
+            "precipPct": 98,
+            "tempF": 60,
             "windMph": 10,
-            "gustMph": 15,
+            "gustMph": 17,
             "windDirection": "SW"
           },
           {
             "time": "8 PM",
             "inGame": true,
             "sky": "storm",
-            "precipPct": 95,
-            "tempF": 57,
+            "precipPct": 98,
+            "tempF": 58,
             "windMph": 10,
-            "gustMph": 14,
-            "windDirection": "SW"
+            "gustMph": 16,
+            "windDirection": "W"
           },
           {
             "time": "9 PM",
             "inGame": true,
             "sky": "storm",
-            "precipPct": 95,
-            "tempF": 55,
+            "precipPct": 98,
+            "tempF": 56,
             "windMph": 10,
-            "gustMph": 14,
+            "gustMph": 17,
             "windDirection": "W"
           },
           {
             "time": "10 PM",
             "inGame": true,
             "sky": "storm",
-            "precipPct": 95,
-            "tempF": 53,
+            "precipPct": 98,
+            "tempF": 54,
             "windMph": 10,
-            "gustMph": 14,
+            "gustMph": 17,
             "windDirection": "W"
           },
           {
             "time": "11 PM",
             "inGame": false,
             "sky": "storm",
-            "precipPct": 95,
-            "tempF": 51,
+            "precipPct": 98,
+            "tempF": 52,
             "windMph": 10,
-            "gustMph": 13,
+            "gustMph": 17,
             "windDirection": "W"
           }
         ],
-        "nbmHourly": [],
+        "nbmHourly": [
+          {
+            "time": "7 PM",
+            "inGame": false,
+            "precipPct": 99,
+            "tempF": 60,
+            "windMph": 8,
+            "gustMph": 14,
+            "windDirection": "SW"
+          },
+          {
+            "time": "8 PM",
+            "inGame": true,
+            "precipPct": 99,
+            "tempF": 58,
+            "windMph": 8,
+            "gustMph": 14,
+            "windDirection": "WSW"
+          },
+          {
+            "time": "9 PM",
+            "inGame": true,
+            "precipPct": 99,
+            "tempF": 56,
+            "windMph": 8,
+            "gustMph": 15,
+            "windDirection": "WSW"
+          },
+          {
+            "time": "10 PM",
+            "inGame": true,
+            "precipPct": 99,
+            "tempF": 54,
+            "windMph": 9,
+            "gustMph": 15,
+            "windDirection": "W"
+          },
+          {
+            "time": "11 PM",
+            "inGame": false,
+            "precipPct": 99,
+            "tempF": 52,
+            "windMph": 9,
+            "gustMph": 15,
+            "windDirection": "W"
+          }
+        ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-hou-phi"
       }
     },
@@ -160,7 +206,53 @@
             "windDirection": "SW"
           }
         ],
-        "nbmHourly": [],
+        "nbmHourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "precipPct": 0,
+            "tempF": 29,
+            "windMph": 14,
+            "gustMph": 23,
+            "windDirection": "WSW"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 31,
+            "windMph": 14,
+            "gustMph": 23,
+            "windDirection": "WSW"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 33,
+            "windMph": 14,
+            "gustMph": 23,
+            "windDirection": "WSW"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 34,
+            "windMph": 14,
+            "gustMph": 23,
+            "windDirection": "SW"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "precipPct": 0,
+            "tempF": 36,
+            "windMph": 13,
+            "gustMph": 23,
+            "windDirection": "SW"
+          }
+        ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-gb-chi"
       }
     },
@@ -240,7 +332,44 @@
             "windDirection": "NW"
           }
         ],
-        "nbmHourly": [],
+        "nbmHourly": [
+          {
+            "time": "3 PM",
+            "inGame": false,
+            "precipPct": 0,
+            "tempF": 50,
+            "windMph": 3,
+            "gustMph": 9,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "4 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 52,
+            "windMph": 3,
+            "gustMph": 8,
+            "windDirection": "SE"
+          },
+          {
+            "time": "5 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 50,
+            "windMph": 3,
+            "gustMph": 8,
+            "windDirection": "S"
+          },
+          {
+            "time": "6 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 47,
+            "windMph": 4,
+            "gustMph": 8,
+            "windDirection": "SW"
+          }
+        ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-buf-den"
       }
     },

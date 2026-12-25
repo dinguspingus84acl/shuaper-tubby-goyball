@@ -1,135 +1,9 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-24T23:06:05Z",
+  "generatedAt": "2026-12-25T06:32:28Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
-    {
-      "id": "msw-2026-12-25-hou-phi",
-      "week": 16,
-      "kickoffUtc": "2026-12-25T01:15:00Z",
-      "away": {
-        "abbr": "HOU",
-        "name": "Houston Texans",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png"
-      },
-      "home": {
-        "abbr": "PHI",
-        "name": "Philadelphia Eagles",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
-      },
-      "venue": "Lincoln Financial Field",
-      "city": "Philadelphia, PA",
-      "indoor": false,
-      "forecast": {
-        "tempF": 56,
-        "precipPct": 99,
-        "precipType": "Rain",
-        "windMph": 10,
-        "gustMph": 20,
-        "windDirection": "W",
-        "hourly": [
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "sky": "storm",
-            "precipPct": 98,
-            "tempF": 59,
-            "windMph": 10,
-            "gustMph": 17,
-            "windDirection": "W"
-          },
-          {
-            "time": "8 PM",
-            "inGame": true,
-            "sky": "storm",
-            "precipPct": 99,
-            "tempF": 56,
-            "windMph": 10,
-            "gustMph": 20,
-            "windDirection": "W"
-          },
-          {
-            "time": "9 PM",
-            "inGame": true,
-            "sky": "storm",
-            "precipPct": 99,
-            "tempF": 53,
-            "windMph": 15,
-            "gustMph": 21,
-            "windDirection": "NW"
-          },
-          {
-            "time": "10 PM",
-            "inGame": true,
-            "sky": "storm",
-            "precipPct": 98,
-            "tempF": 51,
-            "windMph": 15,
-            "gustMph": 24,
-            "windDirection": "NW"
-          },
-          {
-            "time": "11 PM",
-            "inGame": false,
-            "sky": "storm",
-            "precipPct": 94,
-            "tempF": 48,
-            "windMph": 15,
-            "gustMph": 24,
-            "windDirection": "NW"
-          }
-        ],
-        "nbmHourly": [
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "precipPct": 54,
-            "tempF": 60,
-            "windMph": 7,
-            "gustMph": 13,
-            "windDirection": "SSW"
-          },
-          {
-            "time": "8 PM",
-            "inGame": true,
-            "precipPct": 92,
-            "tempF": 57,
-            "windMph": 8,
-            "gustMph": 15,
-            "windDirection": "SW"
-          },
-          {
-            "time": "9 PM",
-            "inGame": true,
-            "precipPct": 95,
-            "tempF": 54,
-            "windMph": 9,
-            "gustMph": 16,
-            "windDirection": "WNW"
-          },
-          {
-            "time": "10 PM",
-            "inGame": true,
-            "precipPct": 93,
-            "tempF": 52,
-            "windMph": 9,
-            "gustMph": 17,
-            "windDirection": "NW"
-          },
-          {
-            "time": "11 PM",
-            "inGame": false,
-            "precipPct": 92,
-            "tempF": 49,
-            "windMph": 9,
-            "gustMph": 17,
-            "windDirection": "NW"
-          }
-        ],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-hou-phi"
-      }
-    },
     {
       "id": "msw-2026-12-25-gb-chi",
       "week": 16,
@@ -213,14 +87,14 @@
             "precipPct": 0,
             "tempF": 28,
             "windMph": 14,
-            "gustMph": 23,
+            "gustMph": 22,
             "windDirection": "WSW"
           },
           {
             "time": "1 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 30,
+            "tempF": 29,
             "windMph": 14,
             "gustMph": 23,
             "windDirection": "WSW"
@@ -231,13 +105,13 @@
             "precipPct": 0,
             "tempF": 31,
             "windMph": 13,
-            "gustMph": 22,
+            "gustMph": 23,
             "windDirection": "WSW"
           },
           {
             "time": "3 PM",
             "inGame": true,
-            "precipPct": 1,
+            "precipPct": 0,
             "tempF": 33,
             "windMph": 13,
             "gustMph": 22,
@@ -338,45 +212,45 @@
             "inGame": false,
             "precipPct": 0,
             "tempF": 50,
-            "windMph": 4,
-            "gustMph": 9,
-            "windDirection": "S"
-          },
-          {
-            "time": "4 PM",
-            "inGame": true,
-            "precipPct": 0,
-            "tempF": 52,
             "windMph": 3,
             "gustMph": 8,
             "windDirection": "ESE"
           },
           {
-            "time": "5 PM",
+            "time": "4 PM",
             "inGame": true,
             "precipPct": 0,
             "tempF": 51,
-            "windMph": 4,
-            "gustMph": 8,
+            "windMph": 3,
+            "gustMph": 7,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "5 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 50,
+            "windMph": 3,
+            "gustMph": 7,
             "windDirection": "WNW"
           },
           {
             "time": "6 PM",
             "inGame": true,
-            "precipPct": 1,
+            "precipPct": 0,
             "tempF": 48,
-            "windMph": 5,
-            "gustMph": 10,
-            "windDirection": "NW"
+            "windMph": 4,
+            "gustMph": 8,
+            "windDirection": "NNW"
           },
           {
             "time": "7 PM",
             "inGame": false,
             "precipPct": 1,
             "tempF": 45,
-            "windMph": 5,
-            "gustMph": 9,
-            "windDirection": "NW"
+            "windMph": 4,
+            "gustMph": 8,
+            "windDirection": "N"
           }
         ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-buf-den"
@@ -465,26 +339,26 @@
             "precipPct": 2,
             "tempF": 47,
             "windMph": 6,
-            "gustMph": 12,
+            "gustMph": 10,
             "windDirection": "S"
           },
           {
             "time": "8 PM",
             "inGame": true,
             "precipPct": 1,
-            "tempF": 46,
+            "tempF": 45,
             "windMph": 5,
-            "gustMph": 10,
-            "windDirection": "S"
+            "gustMph": 9,
+            "windDirection": "SSE"
           },
           {
             "time": "9 PM",
             "inGame": true,
             "precipPct": 1,
             "tempF": 44,
-            "windMph": 5,
+            "windMph": 4,
             "gustMph": 8,
-            "windDirection": "SSE"
+            "windDirection": "SE"
           },
           {
             "time": "10 PM",
@@ -492,8 +366,8 @@
             "precipPct": 0,
             "tempF": 43,
             "windMph": 4,
-            "gustMph": 7,
-            "windDirection": "SE"
+            "gustMph": 6,
+            "windDirection": "ESE"
           },
           {
             "time": "11 PM",
@@ -502,7 +376,7 @@
             "tempF": 42,
             "windMph": 4,
             "gustMph": 6,
-            "windDirection": "SE"
+            "windDirection": "E"
           }
         ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-lar-sea"
@@ -588,7 +462,7 @@
           {
             "time": "3 PM",
             "inGame": false,
-            "precipPct": 2,
+            "precipPct": 1,
             "tempF": 47,
             "windMph": 10,
             "gustMph": 19,
@@ -597,29 +471,38 @@
           {
             "time": "4 PM",
             "inGame": true,
-            "precipPct": 2,
-            "tempF": 47,
+            "precipPct": 1,
+            "tempF": 46,
             "windMph": 8,
-            "gustMph": 16,
+            "gustMph": 17,
             "windDirection": "SSW"
           },
           {
             "time": "5 PM",
             "inGame": true,
-            "precipPct": 2,
+            "precipPct": 1,
             "tempF": 45,
             "windMph": 7,
-            "gustMph": 14,
+            "gustMph": 15,
             "windDirection": "SSW"
           },
           {
             "time": "6 PM",
             "inGame": true,
-            "precipPct": 2,
-            "tempF": 43,
+            "precipPct": 1,
+            "tempF": 44,
             "windMph": 6,
             "gustMph": 13,
             "windDirection": "SSW"
+          },
+          {
+            "time": "7 PM",
+            "inGame": false,
+            "precipPct": 1,
+            "tempF": 42,
+            "windMph": 5,
+            "gustMph": 12,
+            "windDirection": "S"
           }
         ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-cin-ind"
@@ -739,7 +622,53 @@
             "windDirection": "N"
           }
         ],
-        "nbmHourly": [],
+        "nbmHourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "precipPct": 13,
+            "tempF": 41,
+            "windMph": 3,
+            "gustMph": 8,
+            "windDirection": "S"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "precipPct": 13,
+            "tempF": 42,
+            "windMph": 4,
+            "gustMph": 9,
+            "windDirection": "SSW"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "precipPct": 30,
+            "tempF": 43,
+            "windMph": 4,
+            "gustMph": 9,
+            "windDirection": "SW"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "precipPct": 30,
+            "tempF": 42,
+            "windMph": 4,
+            "gustMph": 9,
+            "windDirection": "WSW"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "precipPct": 30,
+            "tempF": 42,
+            "windMph": 4,
+            "gustMph": 9,
+            "windDirection": "W"
+          }
+        ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-car-pit"
       }
     },
@@ -762,64 +691,110 @@
       "indoor": false,
       "forecast": {
         "tempF": 46,
-        "precipPct": 14,
+        "precipPct": 43,
         "precipType": "Rain",
-        "windMph": 5,
-        "gustMph": 7,
+        "windMph": 6,
+        "gustMph": 9,
         "windDirection": "S",
         "hourly": [
           {
             "time": "12 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 3,
-            "tempF": 44,
-            "windMph": 3,
-            "gustMph": 7,
+            "precipPct": 5,
+            "tempF": 45,
+            "windMph": 6,
+            "gustMph": 8,
             "windDirection": "S"
           },
           {
             "time": "1 PM",
             "inGame": true,
-            "sky": "sun",
-            "precipPct": 14,
+            "sky": "rain",
+            "precipPct": 43,
             "tempF": 46,
-            "windMph": 5,
-            "gustMph": 7,
+            "windMph": 6,
+            "gustMph": 9,
             "windDirection": "S"
           },
           {
             "time": "2 PM",
             "inGame": true,
-            "sky": "sun",
-            "precipPct": 14,
-            "tempF": 46,
-            "windMph": 5,
-            "gustMph": 7,
+            "sky": "rain",
+            "precipPct": 43,
+            "tempF": 47,
+            "windMph": 6,
+            "gustMph": 9,
             "windDirection": "S"
           },
           {
             "time": "3 PM",
             "inGame": true,
-            "sky": "sun",
-            "precipPct": 14,
+            "sky": "rain",
+            "precipPct": 43,
             "tempF": 46,
-            "windMph": 5,
-            "gustMph": 8,
+            "windMph": 6,
+            "gustMph": 9,
             "windDirection": "S"
           },
           {
             "time": "4 PM",
             "inGame": false,
-            "sky": "sun",
-            "precipPct": 14,
+            "sky": "rain",
+            "precipPct": 43,
             "tempF": 46,
             "windMph": 5,
-            "gustMph": 8,
+            "gustMph": 9,
             "windDirection": "S"
           }
         ],
-        "nbmHourly": [],
+        "nbmHourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "precipPct": 5,
+            "tempF": 45,
+            "windMph": 5,
+            "gustMph": 8,
+            "windDirection": "S"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "precipPct": 5,
+            "tempF": 46,
+            "windMph": 5,
+            "gustMph": 9,
+            "windDirection": "S"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "precipPct": 43,
+            "tempF": 46,
+            "windMph": 6,
+            "gustMph": 9,
+            "windDirection": "S"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "precipPct": 43,
+            "tempF": 46,
+            "windMph": 6,
+            "gustMph": 9,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "precipPct": 43,
+            "tempF": 45,
+            "windMph": 5,
+            "gustMph": 9,
+            "windDirection": "SSE"
+          }
+        ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-cle-bal"
       }
     },
@@ -899,7 +874,53 @@
             "windDirection": "N"
           }
         ],
-        "nbmHourly": [],
+        "nbmHourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "precipPct": 27,
+            "tempF": 76,
+            "windMph": 5,
+            "gustMph": 9,
+            "windDirection": "N"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "precipPct": 27,
+            "tempF": 76,
+            "windMph": 5,
+            "gustMph": 9,
+            "windDirection": "N"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "precipPct": 21,
+            "tempF": 77,
+            "windMph": 5,
+            "gustMph": 9,
+            "windDirection": "N"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "precipPct": 21,
+            "tempF": 76,
+            "windMph": 6,
+            "gustMph": 10,
+            "windDirection": "NNW"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "precipPct": 21,
+            "tempF": 76,
+            "windMph": 7,
+            "gustMph": 11,
+            "windDirection": "NNW"
+          }
+        ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-lac-mia"
       }
     },
@@ -979,7 +1000,53 @@
             "windDirection": "NE"
           }
         ],
-        "nbmHourly": [],
+        "nbmHourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "precipPct": 0,
+            "tempF": 45,
+            "windMph": 2,
+            "gustMph": 4,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 46,
+            "windMph": 3,
+            "gustMph": 5,
+            "windDirection": "SE"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "precipPct": 14,
+            "tempF": 47,
+            "windMph": 3,
+            "gustMph": 6,
+            "windDirection": "ESE"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "precipPct": 14,
+            "tempF": 47,
+            "windMph": 4,
+            "gustMph": 7,
+            "windDirection": "E"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "precipPct": 14,
+            "tempF": 47,
+            "windMph": 4,
+            "gustMph": 7,
+            "windDirection": "ENE"
+          }
+        ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-ne-nyj"
       }
     },
@@ -1059,7 +1126,53 @@
             "windDirection": "NW"
           }
         ],
-        "nbmHourly": [],
+        "nbmHourly": [
+          {
+            "time": "12 PM",
+            "inGame": false,
+            "precipPct": 58,
+            "tempF": 46,
+            "windMph": 9,
+            "gustMph": 16,
+            "windDirection": "W"
+          },
+          {
+            "time": "1 PM",
+            "inGame": true,
+            "precipPct": 58,
+            "tempF": 47,
+            "windMph": 11,
+            "gustMph": 18,
+            "windDirection": "WNW"
+          },
+          {
+            "time": "2 PM",
+            "inGame": true,
+            "precipPct": 7,
+            "tempF": 48,
+            "windMph": 11,
+            "gustMph": 19,
+            "windDirection": "WNW"
+          },
+          {
+            "time": "3 PM",
+            "inGame": true,
+            "precipPct": 7,
+            "tempF": 49,
+            "windMph": 12,
+            "gustMph": 20,
+            "windDirection": "WNW"
+          },
+          {
+            "time": "4 PM",
+            "inGame": false,
+            "precipPct": 7,
+            "tempF": 49,
+            "windMph": 12,
+            "gustMph": 21,
+            "windDirection": "WNW"
+          }
+        ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-tb-atl"
       }
     },
@@ -1158,7 +1271,44 @@
             "windDirection": "SSE"
           }
         ],
-        "nbmHourly": [],
+        "nbmHourly": [
+          {
+            "time": "3 PM",
+            "inGame": false,
+            "precipPct": 0,
+            "tempF": 50,
+            "windMph": 3,
+            "gustMph": 5,
+            "windDirection": "SW"
+          },
+          {
+            "time": "4 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 50,
+            "windMph": 4,
+            "gustMph": 5,
+            "windDirection": "SSW"
+          },
+          {
+            "time": "5 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 48,
+            "windMph": 4,
+            "gustMph": 5,
+            "windDirection": "S"
+          },
+          {
+            "time": "6 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 45,
+            "windMph": 4,
+            "gustMph": 5,
+            "windDirection": "SSE"
+          }
+        ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-sf-kc"
       }
     },

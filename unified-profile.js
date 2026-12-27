@@ -1793,6 +1793,8 @@ function prepareUnified(name,seed=null){
   if(sp){sp.dataset.loadedFor='';sp.dataset.ready='0';sp.dataset.psToken='';sp.innerHTML=''}
   activateTab(['K','D/ST'].includes(seed?.position)&&preferredProfileTab!=='stats'?'overview':preferredProfileTab||'overview');
   if(!['K','D/ST'].includes(seed?.position))warmAdjacentProfiles(name);
+  const seen=seed||playerByName(name)||basePositionPlayer(name)||{};
+  window.dispatchEvent(new CustomEvent('shua:player-viewed',{detail:{name,team:seen.team||'',position:seen.position||'',headshot:seen.headshot||seen.headshotUrl||'',lastYear:activeSeed?.__historical?sy:null}}));
 }
 async function openByName(name,seed=null){
   let p=playerByName(name);

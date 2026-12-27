@@ -20,23 +20,43 @@ if(state.usageSortVersion!==3){state.usageGroup='volume';state.usageMetric='espn
 let dataset=null,epoch=0,renderId=0,visible=false,historyData=null,hiddenBefore=new Map();
 const WEEKLY_REFRESH_MS=5*60*1000;
 let weeklyReport=null,weeklyRequest=null,weeklyWeekOverride=null;
+const viewSettingsKey='shuaStudioViewSettingsV1';
+let viewSettings={};try{const v=JSON.parse(localStorage.getItem(viewSettingsKey)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))viewSettings=v;}catch(_){}
+const sharedFields=['year','pos','player','team','week','range','rankSource','playoffs','compare','injuredKey','injuryInitialized'];
+function rememberView(){
+ const entry=Object.fromEntries(sharedFields.map(k=>[k,state[k]]));
+ entry.weeklyWeekOverride=weeklyWeekOverride;
+ viewSettings[state.view]=entry;
+ try{localStorage.setItem(viewSettingsKey,JSON.stringify(viewSettings));}catch(_){}
+}
+function restoreView(view){
+ const entry=viewSettings[view];if(!entry)return false;
+ for(const k of sharedFields)if(Object.hasOwn(entry,k))state[k]=entry[k];
+ weeklyWeekOverride=entry.weeklyWeekOverride??null;
+ if(view==='startsit'){state.year=2026;state.week=currentCompareWeek();}
+ if(view==='schedule'||view==='intelligence')state.year=2026;
+ return true;
+}
 function linkedView(){const m=location.hash.match(/^#analytics\/([a-z]+)$/);return m&&pages.some(p=>p[0]===m[1])?m[1]:null;}
 const initialView=linkedView();if(initialView){if(state.view==='schedule'&&initialView!=='schedule'&&[2024,2025,2026].includes(+state.scheduleReturnYear)){state.year=+state.scheduleReturnYear;state.scheduleReturnYear=null;}state.view=initialView;state.week=0;}
 if(initialView==='intelligence')state.year=2026;
 if(state.view==='weekly'){state.year=S.Data.YEAR;state.week=0;}
 if(state.view==='startsit'){state.year=2026;state.week=currentCompareWeek();state.compare=[];}
 if(state.view==='schedule'&&+state.year!==2026){state.scheduleReturnYear=+state.year;state.year=2026;}
+restoreView(state.view);
 function updateLink(){if(!visible)return;try{const u=new URL(location.href);u.hash='analytics/'+state.view;history.replaceState(history.state,'',u);}catch(e){}}
 function navigate(view){if(!pages.some(p=>p[0]===view))view='consistency';
+ const changed=view!==state.view; if(visible&&dataset&&changed)rememberView();
  if(view==='intelligence'&&state.year!==2026){state.intelReturnYear=state.year;state.year=2026;}
  else if(state.view==='intelligence'&&view!=='intelligence'&&[2024,2025,2026].includes(+state.intelReturnYear)){state.year=+state.intelReturnYear;state.intelReturnYear=null;}
  if(view==='schedule'){if(state.view!=='schedule'&&+state.year!==2026)state.scheduleReturnYear=+state.year;state.year=2026;}
  if(view==='startsit'){state.year=2026;if(state.view!=='startsit')state.compare=[];}
  else if(state.view==='schedule'&&[2024,2025,2026].includes(+state.scheduleReturnYear)){state.year=+state.scheduleReturnYear;state.scheduleReturnYear=null;}
  if(view==='weekly'&&state.view!==view){state.year=S.Data.YEAR;weeklyWeekOverride=null;}
- state.view=view;state.outWeeks=null;if(view==='injury')state.injuryInitialized=0;
+ state.view=view;state.outWeeks=null;if(view==='injury'&&changed)state.injuryInitialized=0;
+ const recalled=changed&&restoreView(view);
  const matching=dataset&&dataset.year===+state.year;
- state.week=view==='startsit'?currentCompareWeek():matching?Math.min(18,['matchup','schedule'].includes(view)?dataset.latestWeek+1:dataset.latestWeek):0;
+ if(!recalled&&changed)state.week=view==='startsit'?currentCompareWeek():matching?Math.min(18,['matchup','schedule'].includes(view)?dataset.latestWeek+1:dataset.latestWeek):0;
  if(visible){if(matching){render();refreshWeekly();}else load();}else open();
 }
 
@@ -855,7 +875,7 @@ function weekly(){
   select('stWeek','Week',weeks.map(w=>[w,'Week '+w+(w===current?' · Current':'')]),week)+'</div>';
  const rows=candidates.length?rankedRows(candidates,p=>F(p.rankValue,selected==='points'||selected==='average'?1:0),'',12,week):
   C.empty(live&&!weeklyReport&&week===current?'Checking ESPN for Week '+week+' scores…':'No scores available for this filter in Week '+week+' yet.');
- return filters+positionFilter+panel('','', '<div class="st-weekly-rank-toolbar"><strong>Top 12 · '+E(title)+'</strong>'+metricFilter+'</div>'+rows,'cup');
+ return positionFilter+filters+panel('','', '<div class="st-weekly-rank-toolbar"><strong>Top 12 · '+E(title)+'</strong>'+metricFilter+'</div>'+rows,'cup');
 }
 function intelligence(){
  if(dataset.year!==2026)return note('Fantasy Intelligence uses the verified 2026 expected-points and opportunity snapshot. Choose the current season.',true);
@@ -907,7 +927,7 @@ function shell(){
    </div>
   </div>`;
 }
-function persist(){updateLink();try{localStorage.setItem('shuaStudioStateV1',JSON.stringify({...state,outWeeks:null}));}catch(e){}}
+function persist(){updateLink();rememberView();try{localStorage.setItem('shuaStudioStateV1',JSON.stringify({...state,outWeeks:null}));}catch(e){}}
 function render(){hideUsageTooltip();if(!visible||!dataset)return;const id=++renderId;C.reset();section.dataset.activeView=state.view;shell();const host=document.getElementById('stContent');try{if(state.view==='rankings')rankings(id);else host.innerHTML=renderers[state.view]();}catch(e){host.innerHTML=note('This dashboard could not render. '+E(e.message),true);console.error('SHUA Studio render',e);}
  try{window.ShuaVisualSix?.decorateCompare?.(section);}catch(e){console.warn('SHUA comparison decoration',e);}
  const footer=document.getElementById('stSource');if(footer)footer.hidden=['consistency','weekly','injury','teams','startsit'].includes(state.view);if(footer)footer.textContent=dataset.source+' · '+dataset.year+' · through recorded Week '+dataset.latestWeek+(dataset.snapshotAt?' · snapshot '+new Date(dataset.snapshotAt).toLocaleString():'');if(state.view==='teams'&&S.ReceiverEfficiency)S.ReceiverEfficiency.mount(state.team);persist();section.dataset.ready='true';}
@@ -926,7 +946,7 @@ if(data.year===2026){
  if(id!==epoch)return;
 }
 dataset=data;state.week=Math.max(1,Math.min(18,state.week||(['matchup','schedule','startsit'].includes(state.view)?dataset.latestWeek+1:dataset.latestWeek)));render();refreshWeekly();}catch(e){if(id!==epoch)return;host.innerHTML=note(E(e.message),true)+`<button type="button" class="st-button" data-st-archive="2025">Open the 2025 historical dashboards</button> <button type="button" class="st-button" data-st-retry>Retry current season</button>`;section.dataset.ready='error';}}
-function open(){if(!visible&&state.view==='weekly'){state.year=S.Data.YEAR;weeklyWeekOverride=null;}if(state.view==='schedule'&&+state.year!==2026){state.scheduleReturnYear=+state.year;state.year=2026;}visible=true;document.body.classList.add('shua-studio-open');document.body.classList.remove('fantasy-home-mode','stats-mode','compare-mode','trade-mode','mobile-menu-open','my-teams-open','shua-stock-open');for(const child of main.children){if(child===section)continue;if(!hiddenBefore.has(child))hiddenBefore.set(child,child.hidden);child.hidden=true;}section.hidden=false;navigation.querySelectorAll('.pos').forEach(b=>b.classList.toggle('active',b===button));try{localStorage.setItem('shuaPageStateV2',JSON.stringify({section:'ANALYTICS'}));}catch(e){}if(dataset&&dataset.year===+state.year){render();refreshWeekly();}else load();}
+function open(){if(!visible&&state.view==='weekly'){if(!viewSettings.weekly)state.year=S.Data.YEAR;weeklyWeekOverride=viewSettings.weekly?.weeklyWeekOverride??null;}if(state.view==='schedule'&&+state.year!==2026){state.scheduleReturnYear=+state.year;state.year=2026;}visible=true;document.body.classList.add('shua-studio-open');document.body.classList.remove('fantasy-home-mode','stats-mode','compare-mode','trade-mode','mobile-menu-open','my-teams-open','shua-stock-open');for(const child of main.children){if(child===section)continue;if(!hiddenBefore.has(child))hiddenBefore.set(child,child.hidden);child.hidden=true;}section.hidden=false;navigation.querySelectorAll('.pos').forEach(b=>b.classList.toggle('active',b===button));try{localStorage.setItem('shuaPageStateV2',JSON.stringify({section:'ANALYTICS'}));}catch(e){}if(dataset&&dataset.year===+state.year){render();refreshWeekly();}else load();}
 function close(){hideUsageTooltip();visible=false;try{if(linkedView()){const u=new URL(location.href);u.hash='';history.replaceState(history.state,'',u);}}catch(e){}document.body.classList.remove('shua-studio-open');epoch++;renderId++;section.hidden=true;for(const [el,hidden] of hiddenBefore){if(el.isConnected)el.hidden=hidden;}hiddenBefore.clear();}
 function showPlayer(k){hideUsageTooltip();const searchResults=section.querySelector('#stGlobalPlayerMatches');if(searchResults)searchResults.hidden=true;const p=(isCurrentWeekly()?weeklyReport?.players.find(x=>x.key===k):null)||dataset?.players.find(x=>x.key===k)||Object.values(dataset?.scheduleRoster||{}).flat().find(x=>x.key===k);if(!p)return;let found=null;try{const candidates=[...(typeof board!=='undefined'?board:[]),...(typeof players!=='undefined'?players:[])];found=candidates.find(x=>key(x.name)===p.key);}catch(e){}if(found&&typeof window.profile==='function'){window.profile(found.id);document.getElementById('modal').dataset.studioProfile='1';return;}if(window.ShuaEspnLive?.openStatsPlayerByName?.(p.name)){document.getElementById('modal').dataset.studioProfile='1';return;}if(window.openUnifiedPlayerProfileByName){window.openUnifiedPlayerProfileByName(p.name);return;}state.view='trends';state.pos=p.position;state.player=p.key;state.week=dataset.latestWeek;render();}
 button.onclick=()=>open();

@@ -17,16 +17,17 @@
     {view:'intelligence',label:'Fantasy Intelligence'},
     {view:'consistency',label:'Consistency'},
     {view:'teams',label:'Team Shares'},
-    {view:'injury',label:'Injury Impact'},
+    {view:'injury',label:'Injuries'},
     {view:'schedule',label:'Schedule'},
     {view:'startsit',label:'Compare'},
     {view:'weekly',label:'Weekly Report'}
   ];
   const groups=[
-    {id:'rankings',label:'Rankings',items:['HOME','ALL','QB','RB','WR','TE','FLEX','MYGUYS','DND']},
-    {id:'analytics',label:'Analytics',items:[...analyticsViews,'LIVESCORES','ESPN']},
-    {id:'teams',label:'My Teams',items:['MYTEAMS','STOCK']},
-    {id:'tools',label:'Tools',items:['SEARCH','MOCK','DEPTH','TRADE','WEATHER']}
+    {id:'players',label:'Players',items:['HOME','SEARCH','MYGUYS',analyticsViews.find(item=>item.view==='startsit')]},
+    {id:'rankings',label:'Rankings',items:['QB','RB','WR','TE','FLEX','DND','STOCK']},
+    {id:'analytics',label:'Analytics',items:['ESPN',...analyticsViews.filter(item=>item.view!=='startsit'),'DEPTH','WEATHER','LIVESCORES']},
+    {id:'teams',label:'My Teams',items:['MYTEAMS']},
+    {id:'draft',label:'Draft',items:['ALL','MOCK','PICKS','TRADE']}
   ];
   const cleanNav=document.createElement('nav');
   cleanNav.id='shuaCleanNav';
@@ -101,10 +102,10 @@
     for(const group of groups){
       const container=cleanNav.querySelector('[data-shua-group="'+group.id+'"]');
       const child=group.items.some(item=>typeof item==='string'?
-        item===active?.dataset.pos:active?.dataset.pos==='ANALYTICS');
+        item===active?.dataset.pos:currentAnalytics&&item.view===currentView);
       container?.classList.toggle('is-active',child);
       const label=container?.querySelector('.shua-clean-current');
-      if(label)label.textContent=child?(group.id==='analytics'&&currentAnalytics?
+      if(label)label.textContent=child?(currentAnalytics?
         (analyticsViews.find(item=>item.view===currentView)?.label||'Analytics'):
         (active?.textContent.trim()||group.label)):'Explore';
     }

@@ -23,7 +23,7 @@ function overview(){
   matchup.hidden=!matchup.lastElementChild.children.length;
  }
  const notes=root.querySelector('.note-box');
- if(notes){notes.classList.add('org-overview-section');const label=notes.querySelector(':scope > span');if(label&&label.textContent!=='Your Notes')label.textContent='Your Notes';}
+ if(notes){notes.classList.add('org-overview-section');const label=notes.querySelector(':scope > span');if(label&&!label.querySelector('.org-disclosure')&&label.textContent!=='Your Notes')label.textContent='Your Notes';}
 }
 function leaguePicker(){
  const root=document.getElementById('shuaMyTeams');if(!root)return;

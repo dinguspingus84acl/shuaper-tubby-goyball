@@ -73,6 +73,9 @@ const currentPlayers=Object.fromEntries(order.map(pos=>[pos,[...currentGroups.ge
 let filter='RB',mode='draft',metricLoading=false,metricError='';
 // Keep the user's expanded position groups when switching Stock views.
 const expandedGroups=new Set(['RB']);
+const stockSettingsKey='shuaStockSettingsV1';
+try{const v=JSON.parse(localStorage.getItem(stockSettingsKey)||'null');if(v){if(['ALL','FLEX',...order].includes(v.filter))filter=v.filter;if(['draft','current'].includes(v.mode))mode=v.mode;if(Array.isArray(v.expanded)){expandedGroups.clear();v.expanded.filter(p=>order.includes(p)).forEach(p=>expandedGroups.add(p));}}}catch(_){}
+function rememberStock(){try{localStorage.setItem(stockSettingsKey,JSON.stringify({filter,mode,expanded:[...expandedGroups]}));}catch(_){}}
 function metricsById(){return new Map((window.ShuaPortfolioMetrics?.players||[]).map(p=>[String(p[0]),p]));}
 function loadMetrics(){if(window.ShuaPortfolioMetrics)return Promise.resolve();if(metricLoading)return Promise.resolve();metricLoading=true;metricError='';return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='portfolio-metrics.js?v=20261026-2';script.async=true;script.onload=()=>{metricLoading=false;resolve();render()};script.onerror=()=>{metricLoading=false;metricError='Performance data unavailable.';reject(new Error(metricError));render()};document.head.append(script);});}
 const avg=(p,field)=>{const vals=(p?.picks||[]).map(x=>Number(x[field])).filter(n=>Number.isFinite(n));return vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1):'—';};
@@ -81,6 +84,7 @@ function combined(pos){const list=new Map();for(const p of players[pos])list.set
  return [...list.values()].sort((a,b)=>mode==='current'?(b.current?.length||0)-(a.current?.length||0)||b.leagues.length-a.leagues.length:b.leagues.length-a.leagues.length||a.name.localeCompare(b.name));
 }
 function render(){
+ rememberStock();
  section.dataset.stockFilter=filter;
  section.dataset.stockMode=mode;
  const groups=order.filter(pos=>filter==='ALL'||(filter==='FLEX'?pos!=='QB':filter===pos));
@@ -114,6 +118,7 @@ section.addEventListener('click',e=>{
   toggle.setAttribute('aria-expanded',String(expanded));
   const group=toggle.closest('.stock-group');if(group)group.dataset.stockExpanded=String(expanded);
   const panel=group?.querySelector('.stock-group-body');if(panel)panel.hidden=!expanded;
+  rememberStock();
   return;
  }
  const pos=e.target.closest('[data-stock-position]');if(pos){filter=pos.dataset.stockPosition;render();return;}

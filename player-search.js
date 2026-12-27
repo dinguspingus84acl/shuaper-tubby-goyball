@@ -26,6 +26,13 @@ const teamLogo=team=>teamSlugs[String(team||'').toUpperCase()]?
  '<img class="shua-search-team-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/'+teamSlugs[String(team).toUpperCase()]+'.png" alt="" loading="lazy">':'';
 let mode='current',historical=null,historicalPromise=null,visible=false,shown=[],version=0;
 let headshots=null,headshotsPromise=null;
+const recentKey='shuaRecentPlayersV1';
+let recent=[];try{const old=JSON.parse(localStorage.getItem(recentKey)||'[]');if(Array.isArray(old))recent=old.filter(p=>p&&typeof p.name==='string').slice(0,10);}catch(_){}
+window.addEventListener('shua:player-viewed',event=>{
+ const p=event.detail;if(!p?.name)return;
+ recent=[{name:String(p.name),team:String(p.team||''),position:String(p.position||''),headshot:pictureUrl(p.headshot),lastYear:p.lastYear||null},...recent.filter(x=>key(x.name)!==key(p.name))].slice(0,10);
+ try{localStorage.setItem(recentKey,JSON.stringify(recent));}catch(_){}
+});
 const pictureUrl=value=>{
  const url=String(value||'').trim();
  return /^https:\/\/(?:a\.espncdn\.com|sleepercdn\.com|www\.sleepercdn\.com|cdn\.espn\.com)\//i.test(url)?url:'';
@@ -111,13 +118,13 @@ function render(){
   status.textContent='Loading historical player directory…';results.innerHTML='<p class="shua-search-empty">Loading archived seasons…</p>';return;
  }
  const q=key(input.value),pool=mode==='current'?current():historical;
- const found=pool.filter(p=>q&&key(p.name).includes(q)).sort((a,b)=>{
+ const found=!q&&mode==='current'?recent:pool.filter(p=>q&&key(p.name).includes(q)).sort((a,b)=>{
   const x=key(a.name),y=key(b.name),ax=q?(x===q?0:x.startsWith(q)?1:2):0,ay=q?(y===q?0:y.startsWith(q)?1:2):0;
   return ax-ay||(mode==='current'?((a.rank||9999)-(b.rank||9999)):(b.lastYear||0)-(a.lastYear||0))||a.name.localeCompare(b.name);
  }).slice(0,35);
  syncInputAvatar(found[0]);
  shown=found;
- status.textContent=q?found.length+' results shown':'Search for a player by name';
+ status.textContent=q?found.length+' results shown':found.length?'Recently viewed':'Search for a player by name';
  const prefixCount=q?found.filter(p=>key(p.name).startsWith(q)).length:0;
  results.innerHTML=found.length?found.map((p,i)=>
   (q&&i===0&&prefixCount?'<div class="shua-search-group-header">Closest matches</div>':'')+
@@ -153,7 +160,7 @@ function close(){
  const original=document.getElementById('search');if(original)original.value='';
 }
 async function choose(i){
- const p=shown[i],from=mode;if(!p)return;
+ const p=shown[i],from=p?.lastYear?'historical':mode;if(!p)return;
  const id=++version;close();
  if(typeof window.openUnifiedPlayerProfileByName!=='function')return;
  if(from==='historical'){
@@ -181,7 +188,7 @@ input.addEventListener('keydown',event=>{
 document.addEventListener('keydown',event=>{if(visible&&event.key==='Escape'){event.preventDefault();close();}},true);
 const original=document.getElementById('search');
 original.addEventListener('focus',open);original.addEventListener('click',open);
-// The single sitewide search entry is Tools > Search Players. Keep this full
+// The single sitewide search entry is Players > Search Players. Keep this full
 // overlay available from every section without rendering a page-level bar.
 window.ShuaPlayerSearch={open,close,get mode(){return mode;}};
 })();

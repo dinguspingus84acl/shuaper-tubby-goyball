@@ -27,10 +27,12 @@
   const logo=team=>safeLogo(team.logo)?'<img class="wx-team-logo" src="'+escape(safeLogo(team.logo))+'" alt="" loading="lazy">':'';
   let snapshot=null,loading=false,visible=false,error='',lastFetchedAt=0,refreshTimer=null;
   let selectedWeek='current',archive=null,archivePromise=null;
+  try{const v=localStorage.getItem('shuaWeatherWeekV1');if(v==='current'||/^(?:[1-9]|1[0-8])$/.test(v||''))selectedWeek=v;}catch(_){}
   const fixtureTeam=t=>({WSH:'WAS',JAC:'JAX',GNB:'GB',KAN:'KC',LVR:'LV',NWE:'NE',NOR:'NO',SFO:'SF',TAM:'TB'}[t]||t);
   const fixtureKey=g=>g.kickoffUtc.slice(0,10)+'|'+fixtureTeam(g.away.abbr)+'|'+fixtureTeam(g.home.abbr);
   async function selectWeek(value){
     selectedWeek=value;
+    try{localStorage.setItem('shuaWeatherWeekV1',value);}catch(_){}
     if(value!=='current'&&!archive){
       section.querySelector('#wxGames').innerHTML='<p class="wx-empty">Loading previous weeks…</p>';
       try{
@@ -308,7 +310,7 @@
       const data=await response.json();
       if(!Array.isArray(data.games))throw new Error('Invalid NFL weather data');
       snapshot=data;error='';lastFetchedAt=Date.now();
-      renderList();
+      if(selectedWeek!=='current'&&!archive)await selectWeek(selectedWeek);else renderList();
     }catch(err){
       error=err.message;
       if(!snapshot)section.querySelector('#wxGames').innerHTML='<p class="wx-empty">Weather data is temporarily unavailable. Please try Refresh. You can also check <a href="https://mysportsweather.com/nfl" target="_blank" rel="noopener noreferrer">MySportsWeather</a> directly.</p>';

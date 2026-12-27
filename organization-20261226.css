@@ -1,0 +1,50 @@
+/* Shared visual rhythm. Scoped away from the existing My Teams dashboard. */
+body.shua-clean{--org-avatar:38px;--org-logo:20px;--org-control-height:38px;--org-control-gap:7px;--org-name:14px;--org-position-qb:#bd9bee;--org-position-rb:#64d1a5;--org-position-wr:#6dbfea;--org-position-te:#e5ad62}
+body.shua-clean #shuaCleanNav .shua-clean-groups{gap:4px!important}
+body.shua-clean #shuaCleanNav .shua-clean-trigger{padding-inline:10px!important;min-height:42px!important}
+body.shua-clean #shuaCleanNav .shua-clean-group-name{letter-spacing:0!important}
+body.shua-clean #shuaCleanNav .shua-clean-group:not(.is-active) .shua-clean-current{visibility:hidden}
+body.shua-clean #shuaCleanNav .shua-clean-popup{touch-action:pan-y!important}
+body.shua-clean #shuaCleanNav .shua-clean-popup button{font-size:13px!important;min-height:42px!important}
+@media(max-width:700px){
+ body.shua-clean #shuaCleanNav .shua-clean-groups,body.shua-clean.phone-mode #shuaCleanNav .shua-clean-groups{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
+ body.shua-clean #shuaCleanNav .shua-clean-trigger{padding-inline:2px!important;min-height:48px!important}
+ body.shua-clean #shuaCleanNav .shua-clean-group-name{font-size:clamp(10px,2.9vw,12px)!important}
+}
+/* Comparable list identities, without changing large profile/draft-board portraits. */
+body.shua-clean :is(#tableCard .photo-cell .photo,#espnLiveRows .espn-headshot,#shuaAnalyticsSection .st-person .st-face,#shuaStock .stock-face,#poolList .pool-player .photo,#shuaExpandedSearch .shua-search-result .shua-search-avatar){
+ width:var(--org-avatar)!important;height:var(--org-avatar)!important;min-width:var(--org-avatar)!important;min-height:var(--org-avatar)!important;flex:0 0 var(--org-avatar)!important;border-radius:50%!important;object-fit:cover!important;object-position:center top!important
+}
+body.shua-clean :is(#tableCard .photo-cell,#espnLiveRows .espn-player,#shuaAnalyticsSection .st-person,#shuaStock .stock-person,#poolList .pool-player,.shua-search-result){align-items:center!important;gap:8px!important}
+body.shua-clean :is(#tableCard .rank-player-copy>b,#tableCard .tagged-player-copy>b,#espnLiveRows .espn-name-btn,#shuaAnalyticsSection .st-person strong,#shuaStock .stock-name,#poolList .pool-player span[data-id]>b,#shuaExpandedSearch .shua-search-result-copy>strong){
+ font-size:var(--org-name)!important;font-weight:800!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:normal!important;min-width:0;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important
+}
+body.shua-clean :is(#tableCard .phone-rank-meta img,#espnLiveRows .espn-team-logo,#shuaAnalyticsSection .st-person-copy .st-logo,#shuaStock .stock-logo,#poolList .mock-player-team img,#shuaExpandedSearch .shua-search-team-logo){width:var(--org-logo)!important;height:var(--org-logo)!important;object-fit:contain!important;flex-shrink:0!important}
+body.shua-clean :is(#shuaAnalyticsSection .st-controls,#shuaAnalyticsSection .st-usage-controls,#shuaAnalyticsSection .st-position,#shuaAnalyticsSection .st-weekly-positions,#espnLiveSection .espn-live-toolbar,#espnLiveSection .espn-stat-bar,#shuaStock .stock-filters,#shuaStock .stock-modes,#positionToggle,#overallToggle,#mockSection .mock-filters){
+ gap:var(--org-control-gap)!important;align-items:center; margin-bottom:8px;max-width:100%;box-sizing:border-box
+}
+body.shua-clean :is(#shuaAnalyticsSection .st-controls,#shuaAnalyticsSection .st-usage-controls,#espnLiveSection .espn-live-toolbar,#espnLiveSection .espn-stat-bar) label{min-width:0}
+body.shua-clean :is(#shuaAnalyticsSection .st-controls select,#shuaAnalyticsSection .st-usage-controls select,#shuaAnalyticsSection .st-weekly-metric-filter select,#espnLiveSection select:not([hidden]),#espnLiveSection .espn-team-filter-button,#shuaStock .stock-filters button,#shuaStock .stock-modes button,#positionToggle button,#overallToggle button,#shuaAnalyticsSection .st-position button,#shuaAnalyticsSection .st-weekly-positions button){
+ min-height:var(--org-control-height)!important;border-radius:8px!important;box-sizing:border-box; font-size:12px!important
+}
+body.shua-clean :is(#shuaAnalyticsSection .st-controls,#shuaAnalyticsSection .st-usage-controls,#espnLiveSection .espn-live-toolbar) select{max-width:100%}
+body.shua-clean :is(#tableCard,#espnLiveSection,#poolList,#shuaAnalyticsSection,#shuaExpandedSearch) [data-shua-v23-pos="QB"]{color:var(--org-position-qb)!important}
+body.shua-clean :is(#tableCard,#espnLiveSection,#poolList,#shuaAnalyticsSection,#shuaExpandedSearch) [data-shua-v23-pos="RB"]{color:var(--org-position-rb)!important}
+body.shua-clean :is(#tableCard,#espnLiveSection,#poolList,#shuaAnalyticsSection,#shuaExpandedSearch) [data-shua-v23-pos="WR"]{color:var(--org-position-wr)!important}
+body.shua-clean :is(#tableCard,#espnLiveSection,#poolList,#shuaAnalyticsSection,#shuaExpandedSearch) [data-shua-v23-pos="TE"]{color:var(--org-position-te)!important}
+/* Filters scroll off; table headers remain readable. Existing player card log/header
+   rules are not overridden, including the expanded-season behavior. */
+body.shua-clean.stats-mode #espnLiveSection .espn-sticky-controls{position:static!important;top:auto!important;z-index:auto!important}
+body.shua-clean.stats-mode #espnLiveSection .espn-live-head{position:sticky!important;top:var(--shua-ranking-sticky-top,68px)!important;z-index:25!important;background:#10283b!important}
+body.shua-clean #shuaAnalyticsSection :is(.st-usage-table,.st-heat-scroll) thead th{top:0!important;background:#10283b!important}
+body.shua-clean #shuaAnalyticsSection .st-controls:not(.st-compare-searches){position:static!important}
+body.shua-clean .org-disclosure-head{display:flex!important;align-items:center!important;justify-content:space-between;gap:8px!important}
+body.shua-clean .org-disclosure{flex:0 0 32px!important;width:32px!important;height:32px!important;border:1px solid #42627a!important;border-radius:8px;background:#102b41!important;color:#e4eff8!important;font-size:20px!important;font-weight:700;line-height:1;cursor:pointer}
+body.shua-clean .org-disclosure:focus-visible{outline:2px solid #78b7f5;outline-offset:2px}
+body.shua-clean .org-collapsed>:not(.org-disclosure-head){display:none!important}
+body.shua-clean .org-collapsed>.org-disclosure-head{margin-bottom:0!important}
+body.shua-clean #shuaExpandedSearch .shua-search-status{font-weight:800!important;letter-spacing:.01em}
+@media(max-width:700px){
+ body.shua-clean{--org-avatar:34px;--org-logo:18px;--org-control-gap:5px;--org-name:14px;--org-control-height:36px}
+ body.shua-clean.stats-mode #espnLiveSection .espn-live-head{top:0!important}
+}

@@ -81,6 +81,6 @@
   if(!next)return;
   event.preventDefault();
   next.click();
-  window.scrollTo({top:0,behavior:'instant'});
+  // The page-position coordinator restores the destination's saved location.
  },{passive:false});
 })();

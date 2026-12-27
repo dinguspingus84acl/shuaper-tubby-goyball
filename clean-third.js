@@ -10,8 +10,6 @@
     rankings:'<path d="M8 5h12M8 12h12M8 19h12M3 5h1M3 12h1M3 19h1"/>',
     analytics:'<path d="M4 20V11m6 9V4m6 16v-8m5 8H2"/>',
     teams:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M17 6a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/>',
-    players:'<circle cx="12" cy="7" r="4"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/>',
-    draft:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 15h6"/>',
     tools:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',
     chevron:'<path d="m7 10 5 5 5-5"/>'
   };
@@ -20,7 +18,7 @@
     el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+vector[kind]+'</svg>';
     return el;
   }
-  for(const key of ['players','rankings','analytics','teams','draft']){
+  for(const key of ['rankings','analytics','teams','tools']){
     const trigger=nav.querySelector('[data-shua-group="'+key+'"] .shua-clean-trigger');
     if(trigger&&!trigger.querySelector('.shua-line-icon'))trigger.prepend(icon(key));
   }

@@ -1,16 +1,5 @@
 /* Shared visual rhythm. Scoped away from the existing My Teams dashboard. */
 body.shua-clean{--org-avatar:38px;--org-logo:20px;--org-control-height:38px;--org-control-gap:7px;--org-name:14px;--org-position-qb:#bd9bee;--org-position-rb:#64d1a5;--org-position-wr:#6dbfea;--org-position-te:#e5ad62}
-body.shua-clean #shuaCleanNav .shua-clean-groups{gap:4px!important}
-body.shua-clean #shuaCleanNav .shua-clean-trigger{padding-inline:10px!important;min-height:42px!important}
-body.shua-clean #shuaCleanNav .shua-clean-group-name{letter-spacing:0!important}
-body.shua-clean #shuaCleanNav .shua-clean-group:not(.is-active) .shua-clean-current{visibility:hidden}
-body.shua-clean #shuaCleanNav .shua-clean-popup{touch-action:pan-y!important}
-body.shua-clean #shuaCleanNav .shua-clean-popup button{font-size:13px!important;min-height:42px!important}
-@media(max-width:700px){
- body.shua-clean #shuaCleanNav .shua-clean-groups,body.shua-clean.phone-mode #shuaCleanNav .shua-clean-groups{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
- body.shua-clean #shuaCleanNav .shua-clean-trigger{padding-inline:2px!important;min-height:48px!important}
- body.shua-clean #shuaCleanNav .shua-clean-group-name{font-size:clamp(10px,2.9vw,12px)!important}
-}
 /* Comparable list identities, without changing large profile/draft-board portraits. */
 body.shua-clean :is(#tableCard .photo-cell .photo,#espnLiveRows .espn-headshot,#shuaAnalyticsSection .st-person .st-face,#shuaStock .stock-face,#poolList .pool-player .photo,#shuaExpandedSearch .shua-search-result .shua-search-avatar){
  width:var(--org-avatar)!important;height:var(--org-avatar)!important;min-width:var(--org-avatar)!important;min-height:var(--org-avatar)!important;flex:0 0 var(--org-avatar)!important;border-radius:50%!important;object-fit:cover!important;object-position:center top!important

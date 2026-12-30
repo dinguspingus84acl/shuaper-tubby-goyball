@@ -1,13 +1,13 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-29T21:23:08Z",
+  "generatedAt": "2026-12-30T02:49:38Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
     {
       "id": "msw-2027-01-01-bal-cin",
       "week": 17,
-      "kickoffUtc": "2027-01-01T01:15:00Z",
+      "kickoffUtc": "2027-01-01T01:16:00Z",
       "away": {
         "abbr": "BAL",
         "name": "Baltimore Ravens",
@@ -80,14 +80,60 @@
             "windDirection": "S"
           }
         ],
-        "nbmHourly": [],
+        "nbmHourly": [
+          {
+            "time": "7 PM",
+            "inGame": false,
+            "precipPct": 0,
+            "tempF": 36,
+            "windMph": 2,
+            "gustMph": 6,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "8 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 35,
+            "windMph": 2,
+            "gustMph": 6,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "9 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 34,
+            "windMph": 2,
+            "gustMph": 6,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "10 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 34,
+            "windMph": 2,
+            "gustMph": 6,
+            "windDirection": "S"
+          },
+          {
+            "time": "11 PM",
+            "inGame": false,
+            "precipPct": 0,
+            "tempF": 34,
+            "windMph": 2,
+            "gustMph": 6,
+            "windDirection": "S"
+          }
+        ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-bal-cin"
       }
     },
     {
       "id": "msw-2027-01-02-was-jax",
       "week": 17,
-      "kickoffUtc": "2027-01-02T21:30:00Z",
+      "kickoffUtc": "2027-01-02T21:31:00Z",
       "away": {
         "abbr": "WAS",
         "name": "Washington Commanders",
@@ -167,7 +213,7 @@
     {
       "id": "msw-2027-01-03-kc-lac",
       "week": 17,
-      "kickoffUtc": "2027-01-03T01:00:00Z",
+      "kickoffUtc": "2027-01-03T01:01:00Z",
       "away": {
         "abbr": "KC",
         "name": "Kansas City Chiefs",
@@ -247,7 +293,7 @@
     {
       "id": "msw-2027-01-03-buf-mia",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:00:00Z",
+      "kickoffUtc": "2027-01-03T18:01:00Z",
       "away": {
         "abbr": "BUF",
         "name": "Buffalo Bills",
@@ -327,7 +373,7 @@
     {
       "id": "msw-2027-01-03-ind-cle",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:00:00Z",
+      "kickoffUtc": "2027-01-03T18:01:00Z",
       "away": {
         "abbr": "IND",
         "name": "Indianapolis Colts",
@@ -407,7 +453,7 @@
     {
       "id": "msw-2027-01-03-lar-tb",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:00:00Z",
+      "kickoffUtc": "2027-01-03T18:01:00Z",
       "away": {
         "abbr": "LAR",
         "name": "Los Angeles Rams",
@@ -487,7 +533,7 @@
     {
       "id": "msw-2027-01-03-min-nyj",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:00:00Z",
+      "kickoffUtc": "2027-01-03T18:01:00Z",
       "away": {
         "abbr": "MIN",
         "name": "Minnesota Vikings",
@@ -567,7 +613,7 @@
     {
       "id": "msw-2027-01-03-no-atl",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:00:00Z",
+      "kickoffUtc": "2027-01-03T18:01:00Z",
       "away": {
         "abbr": "NO",
         "name": "New Orleans Saints",
@@ -647,7 +693,7 @@
     {
       "id": "msw-2027-01-03-nyg-dal",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:00:00Z",
+      "kickoffUtc": "2027-01-03T18:01:00Z",
       "away": {
         "abbr": "NYG",
         "name": "New York Giants",
@@ -727,7 +773,7 @@
     {
       "id": "msw-2027-01-03-pit-ten",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:00:00Z",
+      "kickoffUtc": "2027-01-03T18:01:00Z",
       "away": {
         "abbr": "PIT",
         "name": "Pittsburgh Steelers",
@@ -807,7 +853,7 @@
     {
       "id": "msw-2027-01-03-sea-car",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:00:00Z",
+      "kickoffUtc": "2027-01-03T18:01:00Z",
       "away": {
         "abbr": "SEA",
         "name": "Seattle Seahawks",
@@ -887,7 +933,7 @@
     {
       "id": "msw-2027-01-03-lv-ari",
       "week": 17,
-      "kickoffUtc": "2027-01-03T21:05:00Z",
+      "kickoffUtc": "2027-01-03T21:06:00Z",
       "away": {
         "abbr": "LV",
         "name": "Las Vegas Raiders",
@@ -965,89 +1011,9 @@
       }
     },
     {
-      "id": "msw-2027-01-03-phi-sf",
-      "week": 17,
-      "kickoffUtc": "2027-01-03T21:05:00Z",
-      "away": {
-        "abbr": "PHI",
-        "name": "Philadelphia Eagles",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
-      },
-      "home": {
-        "abbr": "SF",
-        "name": "San Francisco 49ers",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
-      },
-      "venue": "Levi's Stadium",
-      "city": "Santa Clara, CA",
-      "indoor": false,
-      "forecast": {
-        "tempF": 56,
-        "precipPct": 87,
-        "precipType": "Rain",
-        "windMph": 18,
-        "gustMph": 35,
-        "windDirection": "SSE",
-        "hourly": [
-          {
-            "time": "3 PM",
-            "inGame": false,
-            "sky": "storm",
-            "precipPct": 87,
-            "tempF": 55,
-            "windMph": 17,
-            "gustMph": 30,
-            "windDirection": "SSE"
-          },
-          {
-            "time": "4 PM",
-            "inGame": true,
-            "sky": "storm",
-            "precipPct": 87,
-            "tempF": 56,
-            "windMph": 18,
-            "gustMph": 35,
-            "windDirection": "SSE"
-          },
-          {
-            "time": "5 PM",
-            "inGame": true,
-            "sky": "storm",
-            "precipPct": 87,
-            "tempF": 57,
-            "windMph": 18,
-            "gustMph": 35,
-            "windDirection": "SSE"
-          },
-          {
-            "time": "6 PM",
-            "inGame": true,
-            "sky": "storm",
-            "precipPct": 87,
-            "tempF": 57,
-            "windMph": 18,
-            "gustMph": 35,
-            "windDirection": "SSE"
-          },
-          {
-            "time": "7 PM",
-            "inGame": false,
-            "sky": "storm",
-            "precipPct": 88,
-            "tempF": 56,
-            "windMph": 18,
-            "gustMph": 37,
-            "windDirection": "S"
-          }
-        ],
-        "nbmHourly": [],
-        "sourceUrl": "https://mysportsweather.com/nfl#match-phi-sf"
-      }
-    },
-    {
       "id": "msw-2027-01-03-det-chi",
       "week": 17,
-      "kickoffUtc": "2027-01-03T21:25:00Z",
+      "kickoffUtc": "2027-01-03T21:26:00Z",
       "away": {
         "abbr": "DET",
         "name": "Detroit Lions",
@@ -1125,9 +1091,89 @@
       }
     },
     {
+      "id": "msw-2027-01-03-phi-sf",
+      "week": 17,
+      "kickoffUtc": "2027-01-03T21:26:00Z",
+      "away": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+      },
+      "home": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+      },
+      "venue": "Levi's Stadium",
+      "city": "Santa Clara, CA",
+      "indoor": false,
+      "forecast": {
+        "tempF": 57,
+        "precipPct": 87,
+        "precipType": "Rain",
+        "windMph": 18,
+        "gustMph": 35,
+        "windDirection": "SSE",
+        "hourly": [
+          {
+            "time": "3 PM",
+            "inGame": false,
+            "sky": "storm",
+            "precipPct": 87,
+            "tempF": 56,
+            "windMph": 17,
+            "gustMph": 30,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "4 PM",
+            "inGame": true,
+            "sky": "storm",
+            "precipPct": 87,
+            "tempF": 57,
+            "windMph": 18,
+            "gustMph": 35,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "5 PM",
+            "inGame": true,
+            "sky": "storm",
+            "precipPct": 87,
+            "tempF": 57,
+            "windMph": 18,
+            "gustMph": 35,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "6 PM",
+            "inGame": true,
+            "sky": "storm",
+            "precipPct": 87,
+            "tempF": 57,
+            "windMph": 18,
+            "gustMph": 35,
+            "windDirection": "SSE"
+          },
+          {
+            "time": "7 PM",
+            "inGame": false,
+            "sky": "storm",
+            "precipPct": 88,
+            "tempF": 56,
+            "windMph": 18,
+            "gustMph": 37,
+            "windDirection": "S"
+          }
+        ],
+        "nbmHourly": [],
+        "sourceUrl": "https://mysportsweather.com/nfl#match-phi-sf"
+      }
+    },
+    {
       "id": "msw-2027-01-04-den-ne",
       "week": 17,
-      "kickoffUtc": "2027-01-04T01:20:00Z",
+      "kickoffUtc": "2027-01-04T01:21:00Z",
       "away": {
         "abbr": "DEN",
         "name": "Denver Broncos",
@@ -1207,7 +1253,7 @@
     {
       "id": "msw-2027-01-05-hou-gb",
       "week": 17,
-      "kickoffUtc": "2027-01-05T01:15:00Z",
+      "kickoffUtc": "2027-01-05T01:16:00Z",
       "away": {
         "abbr": "HOU",
         "name": "Houston Texans",

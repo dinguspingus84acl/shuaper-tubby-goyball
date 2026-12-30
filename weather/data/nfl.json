@@ -1,13 +1,13 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-30T12:01:25Z",
+  "generatedAt": "2026-12-30T19:47:59Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
     {
       "id": "msw-2027-01-01-bal-cin",
       "week": 17,
-      "kickoffUtc": "2027-01-01T01:16:00Z",
+      "kickoffUtc": "2027-01-01T01:15:00Z",
       "away": {
         "abbr": "BAL",
         "name": "Baltimore Ravens",
@@ -22,7 +22,7 @@
       "city": "Cincinnati, OH",
       "indoor": false,
       "forecast": {
-        "tempF": 35,
+        "tempF": 34,
         "precipPct": 0,
         "precipType": "Rain",
         "windMph": 2,
@@ -34,7 +34,7 @@
             "inGame": false,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 36,
+            "tempF": 37,
             "windMph": 2,
             "gustMph": 6,
             "windDirection": "S"
@@ -44,7 +44,7 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 35,
+            "tempF": 34,
             "windMph": 2,
             "gustMph": 6,
             "windDirection": "S"
@@ -64,7 +64,7 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 34,
+            "tempF": 33,
             "windMph": 2,
             "gustMph": 6,
             "windDirection": "S"
@@ -74,7 +74,7 @@
             "inGame": false,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 33,
+            "tempF": 32,
             "windMph": 2,
             "gustMph": 6,
             "windDirection": "S"
@@ -84,7 +84,7 @@
           {
             "time": "7 PM",
             "inGame": false,
-            "precipPct": 0,
+            "precipPct": 1,
             "tempF": 36,
             "windMph": 2,
             "gustMph": 6,
@@ -93,8 +93,8 @@
           {
             "time": "8 PM",
             "inGame": true,
-            "precipPct": 0,
-            "tempF": 35,
+            "precipPct": 1,
+            "tempF": 34,
             "windMph": 2,
             "gustMph": 6,
             "windDirection": "SSE"
@@ -106,22 +106,22 @@
             "tempF": 34,
             "windMph": 2,
             "gustMph": 6,
-            "windDirection": "S"
+            "windDirection": "SSE"
           },
           {
             "time": "10 PM",
             "inGame": true,
-            "precipPct": 0,
+            "precipPct": 1,
             "tempF": 33,
             "windMph": 2,
             "gustMph": 6,
-            "windDirection": "S"
+            "windDirection": "SSE"
           },
           {
             "time": "11 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 33,
+            "tempF": 32,
             "windMph": 2,
             "gustMph": 6,
             "windDirection": "S"
@@ -133,7 +133,7 @@
     {
       "id": "msw-2027-01-02-was-jax",
       "week": 17,
-      "kickoffUtc": "2027-01-02T21:31:00Z",
+      "kickoffUtc": "2027-01-02T21:30:00Z",
       "away": {
         "abbr": "WAS",
         "name": "Washington Commanders",
@@ -148,11 +148,11 @@
       "city": "Jacksonville, FL",
       "indoor": false,
       "forecast": {
-        "tempF": 62,
+        "tempF": 63,
         "precipPct": 0,
         "precipType": "Rain",
         "windMph": 3,
-        "gustMph": 5,
+        "gustMph": 6,
         "windDirection": "W",
         "hourly": [
           {
@@ -160,9 +160,9 @@
             "inGame": false,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 65,
-            "windMph": 5,
-            "gustMph": 6,
+            "tempF": 64,
+            "windMph": 3,
+            "gustMph": 7,
             "windDirection": "W"
           },
           {
@@ -170,9 +170,9 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 65,
+            "tempF": 64,
             "windMph": 3,
-            "gustMph": 5,
+            "gustMph": 6,
             "windDirection": "W"
           },
           {
@@ -180,9 +180,9 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 62,
+            "tempF": 63,
             "windMph": 3,
-            "gustMph": 3,
+            "gustMph": 5,
             "windDirection": "W"
           },
           {
@@ -200,8 +200,8 @@
             "inGame": false,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 55,
-            "windMph": 1,
+            "tempF": 58,
+            "windMph": 2,
             "gustMph": 2,
             "windDirection": "W"
           }
@@ -213,7 +213,7 @@
     {
       "id": "msw-2027-01-03-kc-lac",
       "week": 17,
-      "kickoffUtc": "2027-01-03T01:01:00Z",
+      "kickoffUtc": "2027-01-03T01:00:00Z",
       "away": {
         "abbr": "KC",
         "name": "Kansas City Chiefs",
@@ -231,8 +231,8 @@
         "tempF": 61,
         "precipPct": 0,
         "precipType": "Rain",
-        "windMph": 10,
-        "gustMph": 16,
+        "windMph": 15,
+        "gustMph": 17,
         "windDirection": "W",
         "hourly": [
           {
@@ -241,8 +241,8 @@
             "sky": "sun",
             "precipPct": 0,
             "tempF": 63,
-            "windMph": 10,
-            "gustMph": 16,
+            "windMph": 15,
+            "gustMph": 17,
             "windDirection": "W"
           },
           {
@@ -251,8 +251,8 @@
             "sky": "sun",
             "precipPct": 0,
             "tempF": 61,
-            "windMph": 10,
-            "gustMph": 16,
+            "windMph": 15,
+            "gustMph": 17,
             "windDirection": "W"
           },
           {
@@ -261,8 +261,8 @@
             "sky": "sun",
             "precipPct": 0,
             "tempF": 59,
-            "windMph": 10,
-            "gustMph": 16,
+            "windMph": 15,
+            "gustMph": 17,
             "windDirection": "W"
           },
           {
@@ -272,7 +272,7 @@
             "precipPct": 0,
             "tempF": 57,
             "windMph": 10,
-            "gustMph": 15,
+            "gustMph": 17,
             "windDirection": "WNW"
           },
           {
@@ -282,7 +282,7 @@
             "precipPct": 0,
             "tempF": 56,
             "windMph": 10,
-            "gustMph": 15,
+            "gustMph": 17,
             "windDirection": "WNW"
           }
         ],
@@ -293,7 +293,7 @@
     {
       "id": "msw-2027-01-03-buf-mia",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:01:00Z",
+      "kickoffUtc": "2027-01-03T18:00:00Z",
       "away": {
         "abbr": "BUF",
         "name": "Buffalo Bills",
@@ -308,7 +308,7 @@
       "city": "Miami Gardens, FL",
       "indoor": false,
       "forecast": {
-        "tempF": 75,
+        "tempF": 74,
         "precipPct": 1,
         "precipType": "Rain",
         "windMph": 8,
@@ -319,18 +319,18 @@
             "time": "12 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 2,
-            "tempF": 74,
+            "precipPct": 1,
+            "tempF": 73,
             "windMph": 7,
             "gustMph": 12,
-            "windDirection": "E"
+            "windDirection": "NE"
           },
           {
             "time": "1 PM",
             "inGame": true,
             "sky": "sun",
             "precipPct": 1,
-            "tempF": 75,
+            "tempF": 74,
             "windMph": 8,
             "gustMph": 13,
             "windDirection": "E"
@@ -340,7 +340,7 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 1,
-            "tempF": 76,
+            "tempF": 75,
             "windMph": 8,
             "gustMph": 13,
             "windDirection": "E"
@@ -350,7 +350,7 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 1,
-            "tempF": 76,
+            "tempF": 75,
             "windMph": 8,
             "gustMph": 13,
             "windDirection": "E"
@@ -373,7 +373,7 @@
     {
       "id": "msw-2027-01-03-ind-cle",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:01:00Z",
+      "kickoffUtc": "2027-01-03T18:00:00Z",
       "away": {
         "abbr": "IND",
         "name": "Indianapolis Colts",
@@ -388,8 +388,8 @@
       "city": "Cleveland, OH",
       "indoor": false,
       "forecast": {
-        "tempF": 41,
-        "precipPct": 1,
+        "tempF": 40,
+        "precipPct": 0,
         "precipType": "Rain",
         "windMph": 7,
         "gustMph": 9,
@@ -399,9 +399,9 @@
             "time": "12 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 1,
-            "tempF": 39,
-            "windMph": 7,
+            "precipPct": 0,
+            "tempF": 38,
+            "windMph": 6,
             "gustMph": 9,
             "windDirection": "E"
           },
@@ -409,8 +409,8 @@
             "time": "1 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 1,
-            "tempF": 41,
+            "precipPct": 0,
+            "tempF": 40,
             "windMph": 7,
             "gustMph": 9,
             "windDirection": "E"
@@ -419,8 +419,8 @@
             "time": "2 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 1,
-            "tempF": 42,
+            "precipPct": 0,
+            "tempF": 41,
             "windMph": 7,
             "gustMph": 10,
             "windDirection": "E"
@@ -429,21 +429,21 @@
             "time": "3 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 1,
+            "precipPct": 0,
             "tempF": 42,
-            "windMph": 8,
+            "windMph": 7,
             "gustMph": 12,
-            "windDirection": "NE"
+            "windDirection": "E"
           },
           {
             "time": "4 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 1,
+            "precipPct": 0,
             "tempF": 42,
             "windMph": 8,
-            "gustMph": 13,
-            "windDirection": "NE"
+            "gustMph": 12,
+            "windDirection": "E"
           }
         ],
         "nbmHourly": [],
@@ -453,7 +453,7 @@
     {
       "id": "msw-2027-01-03-lar-tb",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:01:00Z",
+      "kickoffUtc": "2027-01-03T18:00:00Z",
       "away": {
         "abbr": "LAR",
         "name": "Los Angeles Rams",
@@ -468,7 +468,7 @@
       "city": "Tampa, FL",
       "indoor": false,
       "forecast": {
-        "tempF": 71,
+        "tempF": 70,
         "precipPct": 0,
         "precipType": "Rain",
         "windMph": 7,
@@ -480,9 +480,9 @@
             "inGame": false,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 68,
+            "tempF": 67,
             "windMph": 6,
-            "gustMph": 10,
+            "gustMph": 9,
             "windDirection": "E"
           },
           {
@@ -490,7 +490,7 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 71,
+            "tempF": 70,
             "windMph": 7,
             "gustMph": 10,
             "windDirection": "E"
@@ -500,8 +500,8 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 73,
-            "windMph": 7,
+            "tempF": 72,
+            "windMph": 6,
             "gustMph": 10,
             "windDirection": "E"
           },
@@ -512,7 +512,7 @@
             "precipPct": 0,
             "tempF": 73,
             "windMph": 6,
-            "gustMph": 10,
+            "gustMph": 9,
             "windDirection": "E"
           },
           {
@@ -533,7 +533,7 @@
     {
       "id": "msw-2027-01-03-min-nyj",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:01:00Z",
+      "kickoffUtc": "2027-01-03T18:00:00Z",
       "away": {
         "abbr": "MIN",
         "name": "Minnesota Vikings",
@@ -613,7 +613,7 @@
     {
       "id": "msw-2027-01-03-no-atl",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:01:00Z",
+      "kickoffUtc": "2027-01-03T18:00:00Z",
       "away": {
         "abbr": "NO",
         "name": "New Orleans Saints",
@@ -628,8 +628,8 @@
       "city": "Atlanta, GA",
       "indoor": true,
       "forecast": {
-        "tempF": 55,
-        "precipPct": 1,
+        "tempF": 54,
+        "precipPct": 0,
         "precipType": "Rain",
         "windMph": 10,
         "gustMph": 16,
@@ -639,18 +639,18 @@
             "time": "12 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 1,
-            "tempF": 53,
+            "precipPct": 0,
+            "tempF": 52,
             "windMph": 10,
-            "gustMph": 15,
+            "gustMph": 16,
             "windDirection": "E"
           },
           {
             "time": "1 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 1,
-            "tempF": 55,
+            "precipPct": 0,
+            "tempF": 54,
             "windMph": 10,
             "gustMph": 16,
             "windDirection": "E"
@@ -659,8 +659,8 @@
             "time": "2 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 1,
-            "tempF": 56,
+            "precipPct": 0,
+            "tempF": 55,
             "windMph": 10,
             "gustMph": 16,
             "windDirection": "E"
@@ -669,21 +669,21 @@
             "time": "3 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 1,
-            "tempF": 57,
+            "precipPct": 0,
+            "tempF": 56,
             "windMph": 10,
-            "gustMph": 15,
-            "windDirection": "SE"
+            "gustMph": 16,
+            "windDirection": "E"
           },
           {
             "time": "4 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 1,
-            "tempF": 57,
+            "precipPct": 0,
+            "tempF": 56,
             "windMph": 10,
-            "gustMph": 15,
-            "windDirection": "SE"
+            "gustMph": 16,
+            "windDirection": "E"
           }
         ],
         "nbmHourly": [],
@@ -693,7 +693,7 @@
     {
       "id": "msw-2027-01-03-nyg-dal",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:01:00Z",
+      "kickoffUtc": "2027-01-03T18:00:00Z",
       "away": {
         "abbr": "NYG",
         "name": "New York Giants",
@@ -709,60 +709,60 @@
       "indoor": true,
       "forecast": {
         "tempF": 69,
-        "precipPct": 2,
+        "precipPct": 15,
         "precipType": "Rain",
         "windMph": 15,
-        "gustMph": 28,
+        "gustMph": 23,
         "windDirection": "SW",
         "hourly": [
           {
             "time": "12 PM",
             "inGame": false,
             "sky": "rain",
-            "precipPct": 46,
-            "tempF": 66,
+            "precipPct": 62,
+            "tempF": 67,
             "windMph": 15,
-            "gustMph": 25,
+            "gustMph": 21,
             "windDirection": "SW"
           },
           {
             "time": "1 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 2,
+            "precipPct": 15,
             "tempF": 69,
             "windMph": 15,
-            "gustMph": 28,
+            "gustMph": 23,
             "windDirection": "SW"
           },
           {
             "time": "2 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 2,
+            "precipPct": 15,
             "tempF": 71,
             "windMph": 15,
-            "gustMph": 29,
+            "gustMph": 25,
             "windDirection": "SW"
           },
           {
             "time": "3 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 2,
-            "tempF": 73,
+            "precipPct": 15,
+            "tempF": 72,
             "windMph": 15,
-            "gustMph": 29,
+            "gustMph": 26,
             "windDirection": "SW"
           },
           {
             "time": "4 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 2,
-            "tempF": 73,
+            "precipPct": 15,
+            "tempF": 72,
             "windMph": 15,
-            "gustMph": 26,
+            "gustMph": 25,
             "windDirection": "SW"
           }
         ],
@@ -773,7 +773,7 @@
     {
       "id": "msw-2027-01-03-pit-ten",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:01:00Z",
+      "kickoffUtc": "2027-01-03T18:00:00Z",
       "away": {
         "abbr": "PIT",
         "name": "Pittsburgh Steelers",
@@ -788,39 +788,39 @@
       "city": "Nashville, TN",
       "indoor": false,
       "forecast": {
-        "tempF": 59,
-        "precipPct": 12,
+        "tempF": 60,
+        "precipPct": 9,
         "precipType": "Rain",
         "windMph": 10,
         "gustMph": 16,
-        "windDirection": "SE",
+        "windDirection": "SSE",
         "hourly": [
           {
             "time": "12 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 10,
-            "tempF": 56,
+            "precipPct": 12,
+            "tempF": 57,
             "windMph": 10,
-            "gustMph": 15,
+            "gustMph": 14,
             "windDirection": "SE"
           },
           {
             "time": "1 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 12,
-            "tempF": 59,
+            "precipPct": 9,
+            "tempF": 60,
             "windMph": 10,
             "gustMph": 16,
-            "windDirection": "SE"
+            "windDirection": "SSE"
           },
           {
             "time": "2 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 12,
-            "tempF": 61,
+            "precipPct": 9,
+            "tempF": 62,
             "windMph": 10,
             "gustMph": 17,
             "windDirection": "SSE"
@@ -829,21 +829,21 @@
             "time": "3 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 12,
-            "tempF": 62,
+            "precipPct": 9,
+            "tempF": 63,
             "windMph": 10,
-            "gustMph": 17,
+            "gustMph": 18,
             "windDirection": "SSE"
           },
           {
             "time": "4 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 12,
-            "tempF": 62,
+            "precipPct": 9,
+            "tempF": 63,
             "windMph": 10,
-            "gustMph": 17,
-            "windDirection": "SSE"
+            "gustMph": 18,
+            "windDirection": "SE"
           }
         ],
         "nbmHourly": [],
@@ -853,7 +853,7 @@
     {
       "id": "msw-2027-01-03-sea-car",
       "week": 17,
-      "kickoffUtc": "2027-01-03T18:01:00Z",
+      "kickoffUtc": "2027-01-03T18:00:00Z",
       "away": {
         "abbr": "SEA",
         "name": "Seattle Seahawks",
@@ -868,62 +868,62 @@
       "city": "Charlotte, NC",
       "indoor": false,
       "forecast": {
-        "tempF": 51,
+        "tempF": 49,
         "precipPct": 0,
         "precipType": "Rain",
         "windMph": 3,
         "gustMph": 9,
-        "windDirection": "ENE",
+        "windDirection": "NE",
         "hourly": [
           {
             "time": "12 PM",
             "inGame": false,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 49,
+            "tempF": 47,
             "windMph": 5,
             "gustMph": 9,
-            "windDirection": "ENE"
+            "windDirection": "NE"
           },
           {
             "time": "1 PM",
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 51,
+            "tempF": 49,
             "windMph": 3,
             "gustMph": 9,
-            "windDirection": "ENE"
+            "windDirection": "NE"
           },
           {
             "time": "2 PM",
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 53,
+            "tempF": 51,
             "windMph": 3,
-            "gustMph": 9,
-            "windDirection": "ENE"
+            "gustMph": 8,
+            "windDirection": "NE"
           },
           {
             "time": "3 PM",
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 53,
+            "tempF": 51,
             "windMph": 3,
-            "gustMph": 9,
-            "windDirection": "ENE"
+            "gustMph": 8,
+            "windDirection": "NE"
           },
           {
             "time": "4 PM",
             "inGame": false,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 53,
+            "tempF": 50,
             "windMph": 3,
-            "gustMph": 8,
-            "windDirection": "ENE"
+            "gustMph": 7,
+            "windDirection": "NE"
           }
         ],
         "nbmHourly": [],
@@ -933,7 +933,7 @@
     {
       "id": "msw-2027-01-03-lv-ari",
       "week": 17,
-      "kickoffUtc": "2027-01-03T21:06:00Z",
+      "kickoffUtc": "2027-01-03T21:05:00Z",
       "away": {
         "abbr": "LV",
         "name": "Las Vegas Raiders",
@@ -948,52 +948,52 @@
       "city": "Glendale, AZ",
       "indoor": true,
       "forecast": {
-        "tempF": 61,
-        "precipPct": 1,
+        "tempF": 59,
+        "precipPct": 0,
         "precipType": "Rain",
         "windMph": 2,
         "gustMph": 6,
-        "windDirection": "E",
+        "windDirection": "SE",
         "hourly": [
           {
             "time": "3 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 1,
-            "tempF": 60,
+            "precipPct": 0,
+            "tempF": 58,
             "windMph": 2,
             "gustMph": 6,
-            "windDirection": "E"
+            "windDirection": "SE"
           },
           {
             "time": "4 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 1,
-            "tempF": 61,
+            "precipPct": 0,
+            "tempF": 59,
             "windMph": 2,
             "gustMph": 6,
-            "windDirection": "E"
+            "windDirection": "SE"
           },
           {
             "time": "5 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 1,
-            "tempF": 62,
+            "precipPct": 0,
+            "tempF": 60,
             "windMph": 2,
             "gustMph": 6,
-            "windDirection": "E"
+            "windDirection": "S"
           },
           {
             "time": "6 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 1,
-            "tempF": 61,
+            "precipPct": 0,
+            "tempF": 60,
             "windMph": 2,
             "gustMph": 5,
-            "windDirection": "ESE"
+            "windDirection": "WSW"
           },
           {
             "time": "7 PM",
@@ -1003,7 +1003,7 @@
             "tempF": 60,
             "windMph": 2,
             "gustMph": 3,
-            "windDirection": "ESE"
+            "windDirection": "W"
           }
         ],
         "nbmHourly": [],
@@ -1013,7 +1013,7 @@
     {
       "id": "msw-2027-01-03-det-chi",
       "week": 17,
-      "kickoffUtc": "2027-01-03T21:26:00Z",
+      "kickoffUtc": "2027-01-03T21:25:00Z",
       "away": {
         "abbr": "DET",
         "name": "Detroit Lions",
@@ -1028,39 +1028,39 @@
       "city": "Chicago, IL",
       "indoor": false,
       "forecast": {
-        "tempF": 45,
-        "precipPct": 13,
+        "tempF": 46,
+        "precipPct": 9,
         "precipType": "Rain",
-        "windMph": 10,
-        "gustMph": 21,
+        "windMph": 15,
+        "gustMph": 23,
         "windDirection": "ESE",
         "hourly": [
           {
             "time": "3 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 13,
-            "tempF": 45,
+            "precipPct": 9,
+            "tempF": 46,
             "windMph": 10,
-            "gustMph": 21,
+            "gustMph": 22,
             "windDirection": "ESE"
           },
           {
             "time": "4 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 13,
-            "tempF": 45,
-            "windMph": 10,
-            "gustMph": 21,
+            "precipPct": 9,
+            "tempF": 46,
+            "windMph": 15,
+            "gustMph": 23,
             "windDirection": "ESE"
           },
           {
             "time": "5 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 13,
-            "tempF": 45,
+            "precipPct": 9,
+            "tempF": 46,
             "windMph": 15,
             "gustMph": 23,
             "windDirection": "ESE"
@@ -1069,8 +1069,8 @@
             "time": "6 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 13,
-            "tempF": 44,
+            "precipPct": 9,
+            "tempF": 45,
             "windMph": 15,
             "gustMph": 24,
             "windDirection": "ESE"
@@ -1079,7 +1079,7 @@
             "time": "7 PM",
             "inGame": false,
             "sky": "partly",
-            "precipPct": 28,
+            "precipPct": 21,
             "tempF": 44,
             "windMph": 15,
             "gustMph": 25,
@@ -1093,7 +1093,7 @@
     {
       "id": "msw-2027-01-03-phi-sf",
       "week": 17,
-      "kickoffUtc": "2027-01-03T21:26:00Z",
+      "kickoffUtc": "2027-01-03T21:25:00Z",
       "away": {
         "abbr": "PHI",
         "name": "Philadelphia Eagles",
@@ -1108,62 +1108,62 @@
       "city": "Santa Clara, CA",
       "indoor": false,
       "forecast": {
-        "tempF": 56,
-        "precipPct": 98,
+        "tempF": 57,
+        "precipPct": 99,
         "precipType": "Rain",
-        "windMph": 17,
-        "gustMph": 35,
-        "windDirection": "SSE",
+        "windMph": 15,
+        "gustMph": 31,
+        "windDirection": "S",
         "hourly": [
           {
             "time": "3 PM",
             "inGame": false,
             "sky": "storm",
-            "precipPct": 98,
-            "tempF": 55,
-            "windMph": 17,
-            "gustMph": 32,
+            "precipPct": 99,
+            "tempF": 56,
+            "windMph": 16,
+            "gustMph": 29,
             "windDirection": "SSE"
           },
           {
             "time": "4 PM",
             "inGame": true,
             "sky": "storm",
-            "precipPct": 98,
-            "tempF": 56,
-            "windMph": 17,
-            "gustMph": 35,
-            "windDirection": "SSE"
+            "precipPct": 99,
+            "tempF": 57,
+            "windMph": 15,
+            "gustMph": 31,
+            "windDirection": "S"
           },
           {
             "time": "5 PM",
             "inGame": true,
             "sky": "storm",
-            "precipPct": 98,
-            "tempF": 57,
-            "windMph": 17,
-            "gustMph": 35,
-            "windDirection": "SSE"
+            "precipPct": 99,
+            "tempF": 58,
+            "windMph": 15,
+            "gustMph": 31,
+            "windDirection": "S"
           },
           {
             "time": "6 PM",
             "inGame": true,
             "sky": "storm",
-            "precipPct": 98,
-            "tempF": 57,
-            "windMph": 17,
-            "gustMph": 35,
-            "windDirection": "SSE"
+            "precipPct": 99,
+            "tempF": 58,
+            "windMph": 15,
+            "gustMph": 31,
+            "windDirection": "S"
           },
           {
             "time": "7 PM",
             "inGame": false,
-            "sky": "storm",
-            "precipPct": 71,
-            "tempF": 56,
-            "windMph": 12,
-            "gustMph": 26,
-            "windDirection": "S"
+            "sky": "rain",
+            "precipPct": 49,
+            "tempF": 57,
+            "windMph": 7,
+            "gustMph": 16,
+            "windDirection": "SW"
           }
         ],
         "nbmHourly": [],
@@ -1173,7 +1173,7 @@
     {
       "id": "msw-2027-01-04-den-ne",
       "week": 17,
-      "kickoffUtc": "2027-01-04T01:21:00Z",
+      "kickoffUtc": "2027-01-04T01:20:00Z",
       "away": {
         "abbr": "DEN",
         "name": "Denver Broncos",
@@ -1192,7 +1192,7 @@
         "precipPct": 5,
         "precipType": "Rain",
         "windMph": 6,
-        "gustMph": 14,
+        "gustMph": 12,
         "windDirection": "N",
         "hourly": [
           {
@@ -1202,7 +1202,7 @@
             "precipPct": 6,
             "tempF": 30,
             "windMph": 6,
-            "gustMph": 14,
+            "gustMph": 12,
             "windDirection": "N"
           },
           {
@@ -1212,7 +1212,7 @@
             "precipPct": 5,
             "tempF": 28,
             "windMph": 6,
-            "gustMph": 14,
+            "gustMph": 12,
             "windDirection": "N"
           },
           {
@@ -1222,7 +1222,7 @@
             "precipPct": 5,
             "tempF": 27,
             "windMph": 7,
-            "gustMph": 14,
+            "gustMph": 12,
             "windDirection": "N"
           },
           {
@@ -1232,7 +1232,7 @@
             "precipPct": 4,
             "tempF": 26,
             "windMph": 7,
-            "gustMph": 14,
+            "gustMph": 12,
             "windDirection": "N"
           },
           {
@@ -1242,7 +1242,7 @@
             "precipPct": 5,
             "tempF": 25,
             "windMph": 7,
-            "gustMph": 14,
+            "gustMph": 12,
             "windDirection": "N"
           }
         ],
@@ -1253,7 +1253,7 @@
     {
       "id": "msw-2027-01-05-hou-gb",
       "week": 17,
-      "kickoffUtc": "2027-01-05T01:16:00Z",
+      "kickoffUtc": "2027-01-05T01:15:00Z",
       "away": {
         "abbr": "HOU",
         "name": "Houston Texans",
@@ -1268,62 +1268,62 @@
       "city": "Green Bay, WI",
       "indoor": false,
       "forecast": {
-        "tempF": 41,
-        "precipPct": 49,
+        "tempF": 43,
+        "precipPct": 33,
         "precipType": "Rain",
         "windMph": 12,
-        "gustMph": 22,
-        "windDirection": "ESE",
+        "gustMph": 24,
+        "windDirection": "SE",
         "hourly": [
           {
             "time": "7 PM",
             "inGame": false,
-            "sky": "rain",
-            "precipPct": 49,
-            "tempF": 41,
+            "sky": "partly",
+            "precipPct": 33,
+            "tempF": 44,
             "windMph": 12,
-            "gustMph": 23,
-            "windDirection": "ESE"
+            "gustMph": 24,
+            "windDirection": "SE"
           },
           {
             "time": "8 PM",
             "inGame": true,
-            "sky": "rain",
-            "precipPct": 49,
-            "tempF": 41,
+            "sky": "partly",
+            "precipPct": 33,
+            "tempF": 43,
             "windMph": 12,
-            "gustMph": 22,
-            "windDirection": "ESE"
+            "gustMph": 24,
+            "windDirection": "SE"
           },
           {
             "time": "9 PM",
             "inGame": true,
-            "sky": "rain",
-            "precipPct": 49,
-            "tempF": 41,
+            "sky": "partly",
+            "precipPct": 33,
+            "tempF": 43,
             "windMph": 10,
-            "gustMph": 22,
-            "windDirection": "ESE"
+            "gustMph": 23,
+            "windDirection": "SE"
           },
           {
             "time": "10 PM",
             "inGame": true,
-            "sky": "rain",
-            "precipPct": 49,
-            "tempF": 41,
+            "sky": "partly",
+            "precipPct": 33,
+            "tempF": 42,
             "windMph": 10,
-            "gustMph": 21,
-            "windDirection": "ESE"
+            "gustMph": 22,
+            "windDirection": "SE"
           },
           {
             "time": "11 PM",
             "inGame": false,
-            "sky": "rain",
-            "precipPct": 49,
-            "tempF": 41,
-            "windMph": 10,
+            "sky": "partly",
+            "precipPct": 33,
+            "tempF": 42,
+            "windMph": 9,
             "gustMph": 21,
-            "windDirection": "ESE"
+            "windDirection": "SE"
           }
         ],
         "nbmHourly": [],

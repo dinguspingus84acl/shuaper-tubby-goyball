@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-30T19:47:59Z",
+  "generatedAt": "2026-12-31T01:09:14Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
@@ -84,7 +84,7 @@
           {
             "time": "7 PM",
             "inGame": false,
-            "precipPct": 1,
+            "precipPct": 0,
             "tempF": 36,
             "windMph": 2,
             "gustMph": 6,
@@ -93,8 +93,8 @@
           {
             "time": "8 PM",
             "inGame": true,
-            "precipPct": 1,
-            "tempF": 34,
+            "precipPct": 0,
+            "tempF": 35,
             "windMph": 2,
             "gustMph": 6,
             "windDirection": "SSE"
@@ -120,11 +120,11 @@
           {
             "time": "11 PM",
             "inGame": false,
-            "precipPct": 0,
+            "precipPct": 1,
             "tempF": 32,
             "windMph": 2,
             "gustMph": 6,
-            "windDirection": "S"
+            "windDirection": "SSE"
           }
         ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-bal-cin"
@@ -206,7 +206,44 @@
             "windDirection": "W"
           }
         ],
-        "nbmHourly": [],
+        "nbmHourly": [
+          {
+            "time": "3 PM",
+            "inGame": false,
+            "precipPct": 0,
+            "tempF": 64,
+            "windMph": 4,
+            "gustMph": 6,
+            "windDirection": "W"
+          },
+          {
+            "time": "4 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 64,
+            "windMph": 4,
+            "gustMph": 6,
+            "windDirection": "W"
+          },
+          {
+            "time": "5 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 62,
+            "windMph": 3,
+            "gustMph": 5,
+            "windDirection": "W"
+          },
+          {
+            "time": "6 PM",
+            "inGame": true,
+            "precipPct": 0,
+            "tempF": 58,
+            "windMph": 2,
+            "gustMph": 4,
+            "windDirection": "W"
+          }
+        ],
         "sourceUrl": "https://mysportsweather.com/nfl#match-was-jax"
       }
     },
@@ -549,60 +586,60 @@
       "indoor": false,
       "forecast": {
         "tempF": 39,
-        "precipPct": 1,
+        "precipPct": 2,
         "precipType": "Rain",
-        "windMph": 10,
-        "gustMph": 18,
+        "windMph": 9,
+        "gustMph": 16,
         "windDirection": "N",
         "hourly": [
           {
             "time": "12 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 4,
+            "precipPct": 2,
             "tempF": 38,
             "windMph": 10,
-            "gustMph": 20,
+            "gustMph": 17,
             "windDirection": "N"
           },
           {
             "time": "1 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 1,
+            "precipPct": 2,
             "tempF": 39,
-            "windMph": 10,
-            "gustMph": 18,
+            "windMph": 9,
+            "gustMph": 16,
             "windDirection": "N"
           },
           {
             "time": "2 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 1,
+            "precipPct": 2,
             "tempF": 40,
-            "windMph": 9,
-            "gustMph": 17,
+            "windMph": 8,
+            "gustMph": 15,
             "windDirection": "N"
           },
           {
             "time": "3 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 1,
+            "precipPct": 2,
             "tempF": 40,
-            "windMph": 9,
-            "gustMph": 16,
+            "windMph": 8,
+            "gustMph": 14,
             "windDirection": "N"
           },
           {
             "time": "4 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 1,
+            "precipPct": 2,
             "tempF": 40,
-            "windMph": 8,
-            "gustMph": 15,
+            "windMph": 7,
+            "gustMph": 13,
             "windDirection": "N"
           }
         ],
@@ -1108,10 +1145,10 @@
       "city": "Santa Clara, CA",
       "indoor": false,
       "forecast": {
-        "tempF": 57,
+        "tempF": 56,
         "precipPct": 99,
         "precipType": "Rain",
-        "windMph": 15,
+        "windMph": 18,
         "gustMph": 31,
         "windDirection": "S",
         "hourly": [
@@ -1120,8 +1157,8 @@
             "inGame": false,
             "sky": "storm",
             "precipPct": 99,
-            "tempF": 56,
-            "windMph": 16,
+            "tempF": 54,
+            "windMph": 17,
             "gustMph": 29,
             "windDirection": "SSE"
           },
@@ -1130,8 +1167,8 @@
             "inGame": true,
             "sky": "storm",
             "precipPct": 99,
-            "tempF": 57,
-            "windMph": 15,
+            "tempF": 56,
+            "windMph": 18,
             "gustMph": 31,
             "windDirection": "S"
           },
@@ -1140,8 +1177,8 @@
             "inGame": true,
             "sky": "storm",
             "precipPct": 99,
-            "tempF": 58,
-            "windMph": 15,
+            "tempF": 57,
+            "windMph": 18,
             "gustMph": 31,
             "windDirection": "S"
           },
@@ -1150,8 +1187,8 @@
             "inGame": true,
             "sky": "storm",
             "precipPct": 99,
-            "tempF": 58,
-            "windMph": 15,
+            "tempF": 57,
+            "windMph": 18,
             "gustMph": 31,
             "windDirection": "S"
           },
@@ -1161,8 +1198,8 @@
             "sky": "rain",
             "precipPct": 49,
             "tempF": 57,
-            "windMph": 7,
-            "gustMph": 16,
+            "windMph": 8,
+            "gustMph": 17,
             "windDirection": "SW"
           }
         ],
@@ -1188,10 +1225,10 @@
       "city": "Foxborough, MA",
       "indoor": false,
       "forecast": {
-        "tempF": 28,
-        "precipPct": 5,
+        "tempF": 27,
+        "precipPct": 2,
         "precipType": "Rain",
-        "windMph": 6,
+        "windMph": 5,
         "gustMph": 12,
         "windDirection": "N",
         "hourly": [
@@ -1199,9 +1236,9 @@
             "time": "7 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 6,
-            "tempF": 30,
-            "windMph": 6,
+            "precipPct": 2,
+            "tempF": 29,
+            "windMph": 5,
             "gustMph": 12,
             "windDirection": "N"
           },
@@ -1209,9 +1246,9 @@
             "time": "8 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 5,
-            "tempF": 28,
-            "windMph": 6,
+            "precipPct": 2,
+            "tempF": 27,
+            "windMph": 5,
             "gustMph": 12,
             "windDirection": "N"
           },
@@ -1219,9 +1256,9 @@
             "time": "9 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 5,
-            "tempF": 27,
-            "windMph": 7,
+            "precipPct": 1,
+            "tempF": 26,
+            "windMph": 5,
             "gustMph": 12,
             "windDirection": "N"
           },
@@ -1229,9 +1266,9 @@
             "time": "10 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 4,
-            "tempF": 26,
-            "windMph": 7,
+            "precipPct": 1,
+            "tempF": 25,
+            "windMph": 5,
             "gustMph": 12,
             "windDirection": "N"
           },
@@ -1239,9 +1276,9 @@
             "time": "11 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 5,
-            "tempF": 25,
-            "windMph": 7,
+            "precipPct": 1,
+            "tempF": 24,
+            "windMph": 5,
             "gustMph": 12,
             "windDirection": "N"
           }

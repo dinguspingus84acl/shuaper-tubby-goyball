@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generatedAt": "2026-12-31T09:37:28Z",
+  "generatedAt": "2026-12-31T17:58:14Z",
   "weatherSource": "https://mysportsweather.com/nfl",
   "scheduleSource": "MySportsWeather",
   "games": [
@@ -211,16 +211,16 @@
             "time": "3 PM",
             "inGame": false,
             "precipPct": 0,
-            "tempF": 64,
+            "tempF": 63,
             "windMph": 4,
-            "gustMph": 6,
+            "gustMph": 5,
             "windDirection": "W"
           },
           {
             "time": "4 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 64,
+            "tempF": 63,
             "windMph": 3,
             "gustMph": 5,
             "windDirection": "W"
@@ -229,8 +229,8 @@
             "time": "5 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 62,
-            "windMph": 3,
+            "tempF": 61,
+            "windMph": 2,
             "gustMph": 4,
             "windDirection": "W"
           },
@@ -238,7 +238,7 @@
             "time": "6 PM",
             "inGame": true,
             "precipPct": 0,
-            "tempF": 59,
+            "tempF": 57,
             "windMph": 2,
             "gustMph": 3,
             "windDirection": "W"
@@ -666,60 +666,60 @@
       "indoor": true,
       "forecast": {
         "tempF": 51,
-        "precipPct": 2,
+        "precipPct": 0,
         "precipType": "Rain",
         "windMph": 10,
-        "gustMph": 17,
+        "gustMph": 20,
         "windDirection": "E",
         "hourly": [
           {
             "time": "12 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 4,
+            "precipPct": 0,
             "tempF": 49,
             "windMph": 10,
-            "gustMph": 17,
+            "gustMph": 20,
             "windDirection": "E"
           },
           {
             "time": "1 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 2,
+            "precipPct": 0,
             "tempF": 51,
             "windMph": 10,
-            "gustMph": 17,
+            "gustMph": 20,
             "windDirection": "E"
           },
           {
             "time": "2 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 2,
+            "precipPct": 0,
             "tempF": 52,
             "windMph": 10,
-            "gustMph": 17,
+            "gustMph": 18,
             "windDirection": "E"
           },
           {
             "time": "3 PM",
             "inGame": true,
             "sky": "sun",
-            "precipPct": 2,
+            "precipPct": 0,
             "tempF": 52,
             "windMph": 10,
-            "gustMph": 16,
+            "gustMph": 18,
             "windDirection": "E"
           },
           {
             "time": "4 PM",
             "inGame": false,
             "sky": "sun",
-            "precipPct": 2,
+            "precipPct": 0,
             "tempF": 52,
             "windMph": 10,
-            "gustMph": 16,
+            "gustMph": 17,
             "windDirection": "E"
           }
         ],
@@ -997,7 +997,7 @@
             "inGame": false,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 58,
+            "tempF": 59,
             "windMph": 2,
             "gustMph": 6,
             "windDirection": "SE"
@@ -1017,9 +1017,9 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 61,
+            "tempF": 60,
             "windMph": 2,
-            "gustMph": 6,
+            "gustMph": 5,
             "windDirection": "S"
           },
           {
@@ -1027,10 +1027,10 @@
             "inGame": true,
             "sky": "sun",
             "precipPct": 0,
-            "tempF": 61,
+            "tempF": 60,
             "windMph": 2,
             "gustMph": 5,
-            "windDirection": "SW"
+            "windDirection": "WSW"
           },
           {
             "time": "7 PM",
@@ -1040,7 +1040,7 @@
             "tempF": 59,
             "windMph": 2,
             "gustMph": 3,
-            "windDirection": "WSW"
+            "windDirection": "W"
           }
         ],
         "nbmHourly": [],
@@ -1109,7 +1109,7 @@
             "precipPct": 6,
             "tempF": 44,
             "windMph": 15,
-            "gustMph": 25,
+            "gustMph": 24,
             "windDirection": "ESE"
           },
           {
